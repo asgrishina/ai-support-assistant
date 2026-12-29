@@ -1,0 +1,72 @@
+<h1>An AI assistant for customer support: the final system</h1>
+<p class="lead">This is the final report of the project. It shows the complete system, explains the theory behind its design, and measures it on 100 questions that no part of the project has seen before. You can read it without the five earlier reports.</p>
+
+{{summary}}
+
+<h2>1. The task</h2>
+<p>A support team answers the same questions again and again. The answers are in the help center, but customers do not find them. An assistant can answer the simple questions and give the difficult ones to a person.</p>
+<p>We build this assistant for the help center of Wix, a program for making websites. The data set WixQA [1] contains {{articles}} real help articles and 400 questions with correct answers. We are not connected with Wix.</p>
+<p>The project has three conditions:</p>
+<ul>
+  <li><b>Everything runs on one old laptop.</b> The graphics card has 2 GB of memory. So we use small open models, and the questions stay on the computer. Only the domain check sends something out: the name of the domain.</li>
+  <li><b>A wrong answer is worse than no answer.</b> If the assistant is not sure, it offers to ask a person.</li>
+  <li><b>Each decision needs a measurement.</b> We keep a part only if a test shows that it helps, or if it is the simplest solution.</li>
+</ul>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 A system, not only a model</h3>
+<p>A language model alone does not know the help center, cannot check a domain and does not see its own errors. So modern products join a model with search, tools and rules. This is called a <b>compound AI system</b> [2].</p>
+<p>This design has two advantages. We can improve or replace each part alone. And normal code can guarantee things that a model cannot, for example that no unknown link reaches the customer.</p>
+<p>The price is that errors add up. If the search finds the article for 80 % of the questions, and the model uses a found article correctly for 60 % of them, only about 48 % of the answers can be correct:</p>
+<p class="eq">P(correct) ≈ P(found) · P(correct | found) = 0.8 · 0.6 = 0.48</p>
+<p>So the weakest part limits the complete system, and a better part helps less than its own number suggests.</p>
+
+<h3>2.2 Two paths with different rules</h3>
+<p>Work that is the same for all customers must not happen while a customer waits. So the system has two paths:</p>
+<ul>
+  <li>The <b>offline path</b> prepares the data. It cleans the articles, cuts them into parts, calculates a vector for each part and stores all of them in an index. It can take minutes or hours.</li>
+  <li>The <b>online path</b> answers one question. Each second counts here.</li>
+</ul>
+<p>Both paths must use the <i>same</i> embedding model and the same way to cut texts. If only one path changes, the search still works without an error message, but it finds the wrong texts. In our system, one file contains these settings for both paths.</p>
+
+<h3>2.3 Borders of trust</h3>
+<p>A <b>border of trust</b> is a place where text from an unknown author enters the system. Our system has four such sources: the customer, the screenshot, the articles and the replies of internet services. The answer of the language model is a fifth source, because it can repeat each of the other four.</p>
+<p>The rule is simple: text from outside is information and never an instruction. Our code follows this rule at each border:</p>
+<ul>
+  <li>The model can only <i>ask</i> for a tool. The code checks the name and the arguments, and runs it.</li>
+  <li>No tool can change data. A ticket needs a click of the customer.</li>
+  <li>The customer sees only three kinds of text: a fixed text, the result of a live check, or an answer that passed two checks.</li>
+</ul>
+
+<h3>2.4 When is it better not to answer?</h3>
+<p>The self-check gives each draft a value <i>p</i> between 0 and 1. The system sends the draft only if <i>p</i> is above a <b>limit</b>. This idea is older than language models. It is called the <b>reject option</b> [3] or selective classification [4].</p>
+<p>The limit is a business decision. Suppose that a correct answer has the value 1, and a wrong answer costs <i>c</i>. Then sending is useful only if the expected value is positive:</p>
+<p class="eq">p · 1 − (1 − p) · c &gt; 0 &nbsp; ⇔ &nbsp; p &gt; c / (1 + c)</p>
+<p>If a wrong answer costs three times the value of a correct one, the system must send only answers that are correct with a probability above 75 %. This formula needs a <i>p</i> that is a true probability. The self-check of a small model is not so exact. It only sorts the answers from doubtful to good. So we must measure the best limit on graded answers.</p>
+
+<h3>2.5 The release check</h3>
+<p>In a normal program, a change has a limited effect. In a system with a model, each part depends on the others, and a small change of a prompt can change all answers. A well-known paper calls this rule “changing anything changes everything” [5].</p>
+<p>So each new version needs a <b>release check</b>: a fixed set of tests that runs before customers see the version [6]. It differs from a normal software test in two points:</p>
+<ul>
+  <li><b>It has no single correct result.</b> A judge model grades each answer with a value between 0 and 1. (Sprint 5 showed that this judge agrees well with manual grades.)</li>
+  <li><b>It compares, instead of only testing.</b> The old and the new version answer the same questions. The check fails if the new version is worse, and if chance cannot explain the difference.</li>
+</ul>
+<p>A release check can fail in two ways. It can miss a bad version, and it can stop a good one (<b>false alarm</b>). So we must also test the test: we build versions with a deliberate error and see if the check finds them.</p>
+
+<h3>2.6 Promises that we can measure</h3>
+<p>“The service must be good” is not a plan. A <b>service objective</b> [7] has a number and a time, for example: 95 % of the customers get a reply within 48 s. The measured value is the <b>indicator</b>. The difference between 100 % and the objective is the <b>error budget</b>: as long as the team has not used it, it can try new ideas. When the budget is empty, stability comes first.</p>
+<p>An objective needs three things: a number that matters for the customer, an automatic measurement, and an alert with a clear next step.</p>
+
+{{results}}
+
+<h2>References</h2>
+<ol>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise Retrieval-Augmented Generation. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+  <li>Zaharia et al. (2024). The Shift from Models to Compound AI Systems. <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">bair.berkeley.edu</a></li>
+  <li>Chow (1970). On optimum recognition error and reject tradeoff. IEEE Transactions on Information Theory 16(1), 41–46. <a href="https://doi.org/10.1109/TIT.1970.1054406">doi:10.1109/TIT.1970.1054406</a></li>
+  <li>Geifman and El-Yaniv (2017). Selective Classification for Deep Neural Networks. <a href="https://arxiv.org/abs/1705.08500">arXiv:1705.08500</a></li>
+  <li>Sculley et al. (2015). Hidden Technical Debt in Machine Learning Systems. NeurIPS 2015. <a href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html">papers.nips.cc</a></li>
+  <li>Breck et al. (2017). The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction. <a href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/">research.google</a></li>
+  <li>Beyer et al. (2016). Site Reliability Engineering, chapter 4: Service Level Objectives. <a href="https://sre.google/sre-book/service-level-objectives/">sre.google</a></li>
+</ol>

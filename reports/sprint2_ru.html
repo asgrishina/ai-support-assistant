@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спринт 2: RAG</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f5f5f4; --line: #dededb; --text: #191919; --muted: #5f5f5f;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --link: #1b64be; --mid: #d4d4d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+header.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.bar div { max-width: 820px; margin: auto; padding: 8px 20px; display: flex; gap: 16px; align-items: center; font-size: 14px; }
+header.bar span { flex: 1; font-weight: 600; }
+select { font: inherit; color: var(--text); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+main { max-width: 820px; margin: auto; padding: 24px 20px 80px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 16px 0 8px; }
+h2 { font-size: 24px; line-height: 1.3; margin: 56px 0 12px; }
+h3 { font-size: 18px; margin: 32px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+a { color: var(--link); }
+code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+pre code { padding: 0; background: none; }
+.eq { text-align: center; font: italic 19px/1.8 Georgia, "Times New Roman", serif; margin: 6px 0 14px; overflow-x: auto; }
+.lead { color: var(--muted); }
+figure { margin: 28px 0; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption, caption { font-size: 15px; line-height: 1.5; color: var(--muted); text-align: left; }
+figcaption { margin-top: 8px; }
+figcaption b, caption b { color: var(--text); }
+.scroll { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { padding-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+details > :nth-child(2) { margin-top: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg text { font: 13px system-ui, "Segoe UI", Roboto, sans-serif; fill: var(--muted); }
+svg text.v { fill: var(--text); font-weight: 600; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .ci { stroke: var(--text); stroke-width: 1.5; }
+.f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); }
+.g0 { fill: var(--s1); background: var(--s1); } .g1 { fill: var(--mid); background: var(--mid); } .g2 { fill: var(--s2); background: var(--s2); }
+svg text.g0t { fill: #fff; font-weight: 600; } svg text.g1t { fill: var(--text); font-weight: 600; } svg text.g2t { fill: #191919; font-weight: 600; }
+circle { stroke: var(--bg); stroke-width: 2; }
+#tip { position: fixed; pointer-events: none; background: var(--text); color: var(--bg); font-size: 13px; padding: 4px 8px; border-radius: 6px; display: none; max-width: 280px; z-index: 3; }
+.token { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin: 2px; font: 15px ui-monospace, Menlo, monospace; white-space: pre; }
+.prob { display: grid; grid-template-columns: 90px 1fr 56px; gap: 6px 10px; align-items: center; font-size: 15px; }
+.prob div { height: 16px; border-radius: 0 4px 4px 0; background: var(--s1); min-width: 1px; transition: width .15s; }
+.prob span:nth-child(3n) { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+@media (prefers-reduced-motion: reduce) { .prob div { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <span>Спринт 2: RAG</span>
+  <a href="sprint2_en.html">English</a>
+  <label>Тема <select id="theme">
+    <option value="">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+  </select></label>
+</div></header>
+<main>
+<h1>Спринт 2: ответы по справочному центру (RAG)</h1>
+<p class="lead">Отчёт объясняет, как система находит верную статью справки и отвечает по ней. Он сравнивает методы поиска на 200 вопросах поддержки и измеряет всю систему целиком.</p>
+
+<h2>Главные результаты</h2>
+<ul>
+  <li><b>Вся система пока недостаточно хороша.</b> Она даёт полностью верный ответ в 23 % случаев. Со статьёй, которую выбрал человек, это 43 %. Без статьи — 10 %, и наш небольшой тест не показывает надёжного выигрыша относительно этого варианта.</li>
+  <li><b>Главная причина потерь — поиск.</b> Когда он находит статью, надёжной разницы с выбранной статьёй нет. Когда не находит, полностью верных ответов только 1 из 14.</li>
+  <li><b>Эмбеддинги лучше ключевых слов.</b> Верная статья входит в первые 3 для 61,5 % вопросов, а с BM25 — только для 48,0 %.</li>
+  <li><b>Многие популярные решения не дали надёжного эффекта:</b> более крупная модель эмбеддингов, другой размер фрагмента, гибридный поиск и приближённый индекс.</li>
+  <li><b>Один хороший результат не подтвердился.</b> Реранкер выглядел лучше в первом тесте. Второй тест на новых вопросах этого не подтвердил.</li>
+</ul>
+<p>Система не готова отвечать клиентам без контроля. Следующее улучшение нужно делать в поиске.</p>
+
+
+<h2>1. Цель</h2>
+<p>В спринте 1 локальная модель дала полностью верный ответ в 43 % случаев с верной статьёй и только в 10 % без неё. Статью выбирал человек. Теперь система должна найти её сама среди 6 221 статей.</p>
+<p>В справочном центре 2,97 млн токенов, поэтому в промпт он не помещается. Система должна выбрать несколько коротких фрагментов для каждого вопроса. Этот метод называется <b>RAG</b> (retrieval-augmented generation) [1].</p>
+
+<h2>2. Теория</h2>
+
+<h3>2.1 Части системы RAG</h3>
+<p>Языковая модель хранит знания в весах. Эти знания трудно обновить и проверить. RAG хранит знания вне модели, в поисковом индексе. Части системы показаны на рисунке 1. Это даёт три преимущества:</p>
+<ul>
+  <li><b>Актуальность:</b> измените статью, и следующий ответ использует новый текст.</li>
+  <li><b>Источники:</b> ответ может показать статьи, на которых он основан.</li>
+  <li><b>Меньше выдумок:</b> модель читает факты, а не вспоминает их.</li>
+</ul>
+<figure>
+  <svg viewBox="0 0 760 176" role="img"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--muted)"/></marker></defs><text class="v" x="2" y="16">Один раз</text><rect x="2" y="26" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="68" y="53" text-anchor="middle" style="fill:var(--text)">Статьи справки</text><rect x="158" y="26" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="224" y="53" text-anchor="middle" style="fill:var(--text)">Очистка, нарезка</text><line x1="135" y1="48" x2="156" y2="48" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="314" y="26" width="132" height="44" rx="6" fill="var(--s1)" stroke="var(--s1)"/><text x="380" y="53" text-anchor="middle" style="fill:#fff">Модель эмбеддингов</text><line x1="291" y1="48" x2="312" y2="48" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="470" y="26" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="536" y="53" text-anchor="middle" style="fill:var(--text)">Векторная база</text><line x1="447" y1="48" x2="468" y2="48" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><text class="v" x="158" y="116">Для каждого вопроса</text><rect x="158" y="126" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="224" y="153" text-anchor="middle" style="fill:var(--text)">Вопрос</text><rect x="314" y="126" width="132" height="44" rx="6" fill="var(--s1)" stroke="var(--s1)"/><text x="380" y="153" text-anchor="middle" style="fill:#fff">Модель эмбеддингов</text><line x1="291" y1="148" x2="312" y2="148" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="470" y="126" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="536" y="153" text-anchor="middle" style="fill:var(--text)">Поиск: лучшие k</text><line x1="447" y1="148" x2="468" y2="148" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="626" y="126" width="132" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="692" y="153" text-anchor="middle" style="fill:var(--text)">LLM пишет ответ</text><line x1="603" y1="148" x2="624" y2="148" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><line x1="536" y1="71" x2="536" y2="124" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/></svg>
+  <figcaption><b>Рисунок 1. Две фазы системы RAG.</b> Читайте каждый ряд слева направо. Верхний ряд выполняется один раз: он делит статьи на фрагменты, считает векторы и сохраняет их. Нижний ряд выполняется для каждого вопроса. Обратите внимание: оба ряда используют одну и ту же модель эмбеддингов (синие блоки). Векторы вопросов и фрагментов можно сравнивать, только если их создала одна модель.</figcaption>
+</figure>
+
+<h3>2.2 Подготовка данных и фрагменты</h3>
+<p><b>Фрагмент</b> (chunk) — это короткий отрывок статьи. Его размер — это компромисс:</p>
+<ul>
+  <li><b>Маленькие фрагменты</b> имеют одну ясную тему, поэтому поиск точнее. Но фрагмент может потерять контекст, который его объясняет.</li>
+  <li><b>Большие фрагменты</b> сохраняют контекст. Но тогда один вектор описывает несколько тем, а промпт становится длиннее.</li>
+</ul>
+<p>Два метода уменьшают потерю контекста. <b>Перекрытие</b> (overlap) повторяет последние предложения фрагмента в начале следующего. <b>Заголовок</b> статьи в начале каждого фрагмента подсказывает поиску, о каком продукте идёт речь.</p>
+<p>У модели эмбеддингов тоже есть предел длины входа. Сервер обрезает более длинный текст без предупреждения. Например, <code>all-minilm</code> читает только 256 токенов. Всегда сравнивайте размер фрагмента с этим пределом.</p>
+
+<h3>2.3 Эмбеддинги: поиск по смыслу</h3>
+<p><b>Эмбеддинг</b> — это вектор, который описывает смысл текста. Тексты с похожим смыслом получают векторы с похожим направлением [2]. Это измеряет <b>косинусная близость</b>:</p>
+<p class="eq">sim(q, d) = q · d / (|q| |d|)</p>
+<p>Значение равно 1 для одинакового направления и близко к 0 для не связанных текстов. Поиск считает близость вопроса к каждому фрагменту и возвращает фрагменты с наибольшими значениями.</p>
+<p>Модель учится на парах «вопрос — верный отрывок». Обучение повышает близость верной пары и снижает близость к остальным отрывкам <i>d<sub>j</sub></i> в батче [3]:</p>
+<p class="eq">L = − log [ exp(sim(q, d<sup>+</sup>) / τ) / Σ<sub>j</sub> exp(sim(q, d<sub>j</sub>) / τ) ]</p>
+<p>Здесь <i>d<sup>+</sup></i> — верный отрывок, а τ — температура, как в спринте 1. Многим моделям нужен короткий префикс: он сообщает, что перед ними — вопрос или документ. Для <code>nomic-embed-text</code> [4] это <code>search_query:</code> и <code>search_document:</code>.</p>
+<p>На рисунке 2 — реальные векторы из нашего справочного центра.</p>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Домены</span><span><i style="background:var(--s2)"></i>Бронирования</span><span><i style="background:var(--s3)"></i>Возвраты</span></div><svg viewBox="0 0 760 350" role="img"><circle class="f1" cx="74.2" cy="123.6" r="5" data-tip="Moving a Connected Domain (Purchased Elsewhere) from One Wix Account to Another"/><circle class="f1" cx="60.2" cy="144.0" r="5" data-tip="Connecting a Norwegian (.no) Domain to Your Wix Site"/><circle class="f1" cx="20.0" cy="169.9" r="5" data-tip="Connecting a Domain to the Wix Name Servers"/><circle class="f1" cx="134.4" cy="152.1" r="5" data-tip="Enterprise Solution: About Domains"/><circle class="f1" cx="251.6" cy="50.9" r="5" data-tip="Wix Domain Renewal Payment Failure"/><circle class="f1" cx="41.9" cy="181.7" r="5" data-tip="Connecting a Wix Domain to an External Site"/><circle class="f1" cx="137.2" cy="182.1" r="5" data-tip="Email Marketing: Authenticating Your Custom Email Domain"/><circle class="f1" cx="137.1" cy="104.0" r="5" data-tip="Troubleshooting a Failed Domain Transfer to Wix"/><circle class="f1" cx="111.0" cy="139.9" r="5" data-tip="Accessing Your Domains Page"/><circle class="f1" cx="170.1" cy="134.6" r="5" data-tip="Domain Structure after Purchasing a Site Plan"/><circle class="f1" cx="78.9" cy="128.7" r="5" data-tip="Request: Transferring a Swiss (.ch) Domain to Wix"/><circle class="f1" cx="21.5" cy="153.9" r="5" data-tip="About Domains"/><circle class="f1" cx="170.7" cy="143.9" r="5" data-tip="List of Available Domain Extensions"/><circle class="f1" cx="138.7" cy="173.9" r="5" data-tip="Connecting a Domain to Wix Using the Pointing Method"/><circle class="f1" cx="172.5" cy="114.3" r="5" data-tip="Using Your Free 1 Year Domain Voucher"/><circle class="f1" cx="70.3" cy="129.7" r="5" data-tip="Domain is Connected to Your Wix Site, but the Site is Not Live"/><circle class="f1" cx="189.6" cy="91.2" r="5" data-tip="Removing a Domain from Your Wix Account"/><circle class="f1" cx="52.9" cy="150.5" r="5" data-tip="Setting Up a 301 Redirect from One Domain to Another"/><circle class="f1" cx="119.0" cy="117.9" r="5" data-tip="Transferring a Domain Purchased Elsewhere to Wix"/><circle class="f1" cx="120.3" cy="140.4" r="5" data-tip="Activating Private Registration for a Wix Domain"/><circle class="f1" cx="52.8" cy="157.7" r="5" data-tip="Connecting a Domain to Wix Using the Pointing Method"/><circle class="f1" cx="176.0" cy="131.5" r="5" data-tip="Resolving a Security Warning for a Domain"/><circle class="f1" cx="191.0" cy="69.0" r="5" data-tip="Domain Life Cycle"/><circle class="f1" cx="131.3" cy="169.9" r="5" data-tip="Checking Your Domain&#x27;s DNS Records Using whatsmydns.net"/><circle class="f1" cx="110.1" cy="115.1" r="5" data-tip="Transferring a .co.uk Domain Away from Wix"/><circle class="f1" cx="51.9" cy="153.3" r="5" data-tip="About Domain Propagation"/><circle class="f1" cx="100.1" cy="148.6" r="5" data-tip="Wix Multilingual: Troubleshooting Subdomain Issues"/><circle class="f1" cx="220.9" cy="60.5" r="5" data-tip="Domain Life Cycle"/><circle class="f1" cx="245.0" cy="175.4" r="5" data-tip="About Domain Voucher Roles &amp; Permissions"/><circle class="f1" cx="187.4" cy="144.5" r="5" data-tip="Viewing and Updating Your Wix Domain Contact Information"/><circle class="f1" cx="218.1" cy="117.3" r="5" data-tip="About Your Free Domain Voucher"/><circle class="f1" cx="151.7" cy="153.4" r="5" data-tip="Activating DNSSEC for a Wix Domain"/><circle class="f1" cx="41.7" cy="128.1" r="5" data-tip="Transferring vs. Connecting Your Domain to Wix"/><circle class="f1" cx="111.9" cy="167.7" r="5" data-tip="About Domain Privacy and Protection"/><circle class="f1" cx="54.9" cy="139.7" r="5" data-tip="Replacing Your Site URL with Another Domain Name"/><circle class="f1" cx="256.6" cy="89.2" r="5" data-tip="Checking Your Domain Subscription Renewal Date"/><circle class="f1" cx="119.8" cy="181.0" r="5" data-tip="Email Marketing: Using a Custom Email Domain to Send Your Campaigns"/><circle class="f1" cx="109.5" cy="109.1" r="5" data-tip="Transferring Your Wix Domain Away from Wix"/><circle class="f1" cx="42.2" cy="185.0" r="5" data-tip="Connecting a Subdomain to an External Resource"/><circle class="f1" cx="291.5" cy="84.2" r="5" data-tip="Wix Domains: Canceling Your Domain"/><circle class="f1" cx="182.2" cy="158.5" r="5" data-tip="Updating Contact Information for a .at Domain"/><circle class="f1" cx="53.2" cy="180.0" r="5" data-tip="Connecting Your GoDaddy Domain to Wix via Pointing"/><circle class="f1" cx="122.3" cy="167.4" r="5" data-tip="Email Marketing: Authenticating Your Custom Email Domain"/><circle class="f1" cx="55.1" cy="147.3" r="5" data-tip="Connecting Your GoDaddy Domain to the Wix Name Servers"/><circle class="f1" cx="90.9" cy="152.6" r="5" data-tip="Switching Your Primary and Redirected Domains"/><circle class="f1" cx="33.5" cy="127.8" r="5" data-tip="Connecting or Transferring a Domain Purchased Elsewhere to Your Wix Account"/><circle class="f1" cx="95.3" cy="136.9" r="5" data-tip="Error Message: &#x27;This Domain Is Associated with Another Wix account&#x27;"/><circle class="f1" cx="83.3" cy="167.9" r="5" data-tip="Connecting a Wix Domain to an External Site"/><circle class="f1" cx="26.2" cy="148.7" r="5" data-tip="Connecting a Domain You Own to Your Wix Site"/><circle class="f1" cx="194.5" cy="117.5" r="5" data-tip="Purchasing a Domain from Wix"/><circle class="f2" cx="486.0" cy="285.6" r="5" data-tip="Wix Bookings: Scheduling Recurring Appointments"/><circle class="f2" cx="547.8" cy="247.6" r="5" data-tip="Wix Bookings: Adding and Setting Your Booking Policies from the Wix App"/><circle class="f2" cx="519.5" cy="191.8" r="5" data-tip="Wix Bookings: Saving and Charging Clients&#x27; Credit Cards"/><circle class="f2" cx="438.8" cy="273.4" r="5" data-tip="Wix Bookings: Setting Up Your Service List"/><circle class="f2" cx="451.4" cy="258.3" r="5" data-tip="Wix Bookings: About the Orders Tab"/><circle class="f2" cx="404.4" cy="254.3" r="5" data-tip="Wix Bookings: Creating Bookings Automations"/><circle class="f2" cx="420.6" cy="290.9" r="5" data-tip="Wix Bookings: Adding and Setting up Waitlists"/><circle class="f2" cx="516.4" cy="250.9" r="5" data-tip="Wix Bookings: Creating Classes Using the Wix Mobile Apps"/><circle class="f2" cx="507.2" cy="188.8" r="5" data-tip="Wix Bookings POS: Accepting Payment for Booked Services at a Mobile Point of Sale"/><circle class="f2" cx="329.0" cy="278.2" r="5" data-tip="Wix Bookings: Managing Multiple Video Conferencing Links"/><circle class="f2" cx="678.3" cy="213.4" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f2" cx="293.1" cy="244.7" r="5" data-tip="Wix Bookings: Adding Your Business and Regional Details"/><circle class="f2" cx="465.0" cy="265.1" r="5" data-tip="Wix Bookings: Installing and Setting up the Client Check in App"/><circle class="f2" cx="443.4" cy="281.7" r="5" data-tip="Wix Bookings: Managing Email Notifications You Send to Clients"/><circle class="f2" cx="468.4" cy="250.8" r="5" data-tip="Wix Bookings: Adding and Setting Up the Payroll Calculator"/><circle class="f2" cx="537.6" cy="282.6" r="5" data-tip="Wix Bookings: Viewing Your Upcoming Sessions in the Wix App"/><circle class="f2" cx="318.4" cy="282.0" r="5" data-tip="Wix Bookings: Creating an Online Service"/><circle class="f2" cx="389.8" cy="311.0" r="5" data-tip="Wix Bookings: About Bookings Pages"/><circle class="f2" cx="382.1" cy="246.3" r="5" data-tip="Wix Bookings: Syncing Bookings and Google Calendars"/><circle class="f2" cx="498.2" cy="314.2" r="5" data-tip="Wix Bookings: Creating Classes Using the Wix Mobile Apps"/><circle class="f2" cx="416.7" cy="278.4" r="5" data-tip="Wix Bookings: About Syncing Personal Calendars with Wix Bookings"/><circle class="f2" cx="455.0" cy="257.7" r="5" data-tip="Wix Bookings: Managing Email Notifications You Receive"/><circle class="f2" cx="385.4" cy="246.7" r="5" data-tip="Wix Bookings: Setting Up a Waiver"/><circle class="f2" cx="407.8" cy="262.2" r="5" data-tip="Wix Bookings: Customizing Your Staff Members Widget"/><circle class="f2" cx="471.6" cy="295.9" r="5" data-tip="Wix Bookings: Creating Classes Using the Wix Mobile Apps"/><circle class="f2" cx="362.0" cy="291.1" r="5" data-tip="Wix Bookings Request: Setting Separate Video Conferencing Availability"/><circle class="f2" cx="424.6" cy="216.7" r="5" data-tip="Wix Bookings: Customizing Your Thank You Page"/><circle class="f2" cx="371.1" cy="260.3" r="5" data-tip="Wix Bookings Request: Displaying Available Spots for Classes"/><circle class="f2" cx="305.2" cy="282.9" r="5" data-tip="Wix Bookings: Managing Multiple Video Conferencing Links"/><circle class="f2" cx="369.1" cy="269.9" r="5" data-tip="Wix Bookings: Adding and Setting Up a Google &#x27;Book&#x27; Button"/><circle class="f2" cx="397.8" cy="330.0" r="5" data-tip="Wix Bookings: Creating a Course"/><circle class="f2" cx="398.7" cy="311.1" r="5" data-tip="Wix Bookings: Creating a Class"/><circle class="f2" cx="259.6" cy="191.5" r="5" data-tip="Wix Bookings Troubleshooting: Emails Not Received"/><circle class="f2" cx="341.1" cy="271.7" r="5" data-tip="Wix Bookings: Creating Bookings Automations"/><circle class="f2" cx="408.7" cy="301.5" r="5" data-tip="Wix Bookings Request: Adding a Participant to Multiple Recurring Class Sessions from the Booking Calendar"/><circle class="f2" cx="402.5" cy="276.2" r="5" data-tip="Wix Bookings: Syncing Staff Members&#x27; Personal Calendars with the Bookings Calendar"/><circle class="f2" cx="514.8" cy="182.4" r="5" data-tip="Wix Bookings: Saving and Charging Clients&#x27; Credit Cards"/><circle class="f2" cx="403.4" cy="299.2" r="5" data-tip="Wix Bookings: Creating a Multi-Day Service"/><circle class="f2" cx="553.6" cy="263.2" r="5" data-tip="Wix Bookings: Managing Bookings Clients in the Wix App as a Staff Member"/><circle class="f2" cx="428.9" cy="190.4" r="5" data-tip="Wix Bookings: Setting Up Tax"/><circle class="f2" cx="545.8" cy="252.7" r="5" data-tip="Wix Bookings: Manually Scheduling Bookings for Clients Using the Wix App"/><circle class="f2" cx="431.9" cy="317.5" r="5" data-tip="Wix Bookings: Creating Appointments Using the Wix App"/><circle class="f2" cx="566.2" cy="209.5" r="5" data-tip="Wix Bookings POS: Booking Services and Accepting Payments with the Wix App"/><circle class="f2" cx="335.0" cy="290.7" r="5" data-tip="Wix Bookings: Managing Multiple Video Conferencing Links"/><circle class="f2" cx="478.2" cy="288.1" r="5" data-tip="Wix Bookings: Requiring Approval for Appointment Bookings"/><circle class="f2" cx="358.6" cy="318.6" r="5" data-tip="Wix Bookings: Adding Staff Members"/><circle class="f2" cx="399.4" cy="211.8" r="5" data-tip="Wix Bookings: About Getting Paid Online"/><circle class="f2" cx="431.4" cy="250.6" r="5" data-tip="Wix Bookings: Viewing a Client&#x27;s Booking and Payment History"/><circle class="f2" cx="327.8" cy="301.2" r="5" data-tip="Wix Bookings: Creating a Course"/><circle class="f2" cx="327.7" cy="207.1" r="5" data-tip="Wix Bookings: Translating Your Site"/><circle class="f3" cx="640.3" cy="160.3" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="505.2" cy="41.8" r="5" data-tip="Customer Didn&#x27;t Receive Refund Issued for a Wix Payments Transaction"/><circle class="f3" cx="672.3" cy="186.8" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="697.9" cy="184.7" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="586.6" cy="91.0" r="5" data-tip="Wix Events Request: Refunding Ticket Purchases"/><circle class="f3" cx="502.1" cy="103.9" r="5" data-tip="Facebook &amp; Instagram Ads: About the Refund Policy"/><circle class="f3" cx="561.2" cy="92.8" r="5" data-tip="Request: Ability to Refund Orders Processed through Additional Payment Providers"/><circle class="f3" cx="533.3" cy="68.8" r="5" data-tip="Facebook &amp; Instagram Ads: About the Refund Policy"/><circle class="f3" cx="477.0" cy="93.4" r="5" data-tip="Google Ads with Wix: Refund Policy"/><circle class="f3" cx="575.1" cy="96.0" r="5" data-tip="Wix Retail POS: Issuing Refunds"/><circle class="f3" cx="518.3" cy="95.0" r="5" data-tip="Wix Invoices Request: Creating a Negative Balance Invoice for Refunded/Returned Products or Services"/><circle class="f3" cx="410.5" cy="48.6" r="5" data-tip="Requesting a Refund for a Premium or Studio Plan"/><circle class="f3" cx="514.2" cy="114.9" r="5" data-tip="Requesting a Refund for a Premium or Studio Plan"/><circle class="f3" cx="571.1" cy="84.5" r="5" data-tip="Branded App: Refund Policy"/><circle class="f3" cx="634.8" cy="97.5" r="5" data-tip="Refunding Customers &amp; Cancelling Orders"/><circle class="f3" cx="557.6" cy="42.5" r="5" data-tip="Wix Payments: Refunding Customers"/><circle class="f3" cx="498.2" cy="61.5" r="5" data-tip="Facebook Ads: Wix&#x27;s Facebook Ads Refund Policy"/><circle class="f3" cx="672.3" cy="99.0" r="5" data-tip="Wix Stores: Canceling and Refunding Orders Using the Wix App"/><circle class="f3" cx="590.5" cy="99.4" r="5" data-tip="Wix Retail POS: Issuing Refunds"/><circle class="f3" cx="720.0" cy="167.7" r="5" data-tip="Wix Bookings: Canceling and Refunding Bookings Using the Wix App"/><circle class="f3" cx="521.3" cy="66.0" r="5" data-tip="Refunding Your Customers with Third Party Payment Providers"/><circle class="f3" cx="713.4" cy="160.5" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="678.3" cy="213.4" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="483.9" cy="52.4" r="5" data-tip="Didn&#x27;t Receive Refund After Request Was Approved"/><circle class="f3" cx="661.7" cy="181.8" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="482.3" cy="50.9" r="5" data-tip="Facebook Ads: Wix&#x27;s Facebook Ads Refund Policy"/><circle class="f3" cx="706.2" cy="163.8" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="478.7" cy="131.1" r="5" data-tip="Google Workspace: Refund Policy for Business Emails and Add-Ons"/><circle class="f3" cx="668.3" cy="147.7" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="516.5" cy="105.1" r="5" data-tip="Wix Loyalty Program Request: Automatically Adjusting Points Balances When Refunds Are Issued"/><circle class="f3" cx="604.8" cy="130.6" r="5" data-tip="Wix Events: Canceling and Refunding Orders for Events with Tickets"/><circle class="f3" cx="632.0" cy="84.6" r="5" data-tip="Refunding Customers &amp; Cancelling Orders"/><circle class="f3" cx="684.8" cy="90.4" r="5" data-tip="Wix Stores: Canceling and Refunding Orders Using the Wix App"/><circle class="f3" cx="657.1" cy="198.1" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="474.2" cy="80.3" r="5" data-tip="Google Ads with Wix: Refund Policy"/><circle class="f3" cx="558.6" cy="145.3" r="5" data-tip="Refunding Your Customers with Third Party Payment Providers"/><circle class="f3" cx="631.3" cy="84.6" r="5" data-tip="Canceling and Refunding Orders"/><circle class="f3" cx="583.8" cy="78.7" r="5" data-tip="Canceling and Refunding Orders"/><circle class="f3" cx="595.7" cy="90.1" r="5" data-tip="Ascend by Wix: Refund Policy"/><circle class="f3" cx="688.6" cy="145.6" r="5" data-tip="Wix Bookings: Canceling and Refunding Sessions"/><circle class="f3" cx="524.5" cy="30.0" r="5" data-tip="Wix Payments: Refunding Customers"/><circle class="f3" cx="584.3" cy="69.8" r="5" data-tip="Canceling and Refunding Orders"/><circle class="f3" cx="571.7" cy="51.8" r="5" data-tip="Wix Payments: Refunding Customers"/><circle class="f3" cx="567.5" cy="79.3" r="5" data-tip="Refunding Your Customers with Third Party Payment Providers"/><circle class="f3" cx="639.1" cy="84.1" r="5" data-tip="Refunding Customers &amp; Cancelling Orders"/><circle class="f3" cx="486.1" cy="81.6" r="5" data-tip="Wix Logo: Refund Policy in the Wix Logo Maker"/><circle class="f3" cx="665.1" cy="160.2" r="5" data-tip="Wix Bookings: Refunding Clients"/><circle class="f3" cx="605.8" cy="130.9" r="5" data-tip="Wix Events: Canceling and Refunding Orders for Events with Tickets"/><circle class="f3" cx="630.0" cy="123.9" r="5" data-tip="Wix Bookings: Refunding Clients"/><circle class="f3" cx="548.0" cy="77.4" r="5" data-tip="Requesting a Refund for a Premium or Studio Plan"/><path d="M448.4,75.4l9,9l-9,9l-9,-9z" fill="var(--text)" stroke="var(--bg)" stroke-width="2" data-tip="I want my money back"/><text class="v" x="434.4" y="88.4" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">I want my money back</text><path d="M163.5,185.6l9,9l-9,9l-9,-9z" fill="var(--text)" stroke="var(--bg)" stroke-width="2" data-tip="How do I point my web address to my site?"/><text class="v" x="177.5" y="198.6" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">How do I point my web address to my site?</text></svg>
+  <figcaption><b>Рисунок 2. Карта реальных фрагментов.</b> Каждая точка — один фрагмент статьи. Карта показывает два главных направления из 384 чисел. Близкие точки похожи по смыслу, у осей нет единиц. Модель не знала тем, но каждая тема образует свою группу. Ромбы — два вопроса клиентов. Обратите внимание: каждый вопрос лежит рядом с группой, которая может на него ответить. Наведите указатель на точку, чтобы прочитать текст.</figcaption>
+</figure>
+
+<h3>2.4 BM25: поиск по словам</h3>
+<p><b>BM25</b> [5] — классический метод поиска по ключевым словам. Он даёт фрагменту <i>d</i> баллы за каждое слово <i>w</i> из вопроса:</p>
+<p class="eq">score(q, d) = Σ<sub>w ∈ q</sub> IDF(w) · f<sub>w</sub> (k<sub>1</sub> + 1) / ( f<sub>w</sub> + k<sub>1</sub> (1 − b + b |d| / avgdl) )</p>
+<ul>
+  <li><b>IDF(w)</b> велико для редких слов. «MX» — лучшая подсказка, чем «site».</li>
+  <li><b>f<sub>w</sub></b> — сколько раз слово встречается во фрагменте. Формула ограничивает его влияние.</li>
+  <li><b>|d| / avgdl</b> сравнивает длину фрагмента со средней, поэтому длинные фрагменты не получают преимущества.</li>
+  <li><b>k<sub>1</sub> = 1,2</b> и <b>b = 0,75</b> — обычные значения.</li>
+</ul>
+<p>BM25 силён для точных названий, кодов и сообщений об ошибках. Он не работает, когда клиент и статья используют разные слова, например “money back” и “refund”. У эмбеддингов сильные стороны противоположные.</p>
+
+<h3>2.5 Гибридный поиск объединяет оба списка</h3>
+<p>Баллы BM25 и косинусная близость имеют разные шкалы, поэтому их нельзя складывать. Метод <b>RRF</b> (reciprocal rank fusion) [6] использует только места в двух списках:</p>
+<p class="eq">RRF(d) = Σ<sub>списки</sub> 1 / (k + rank(d))</p>
+<p>Фрагмент, который хорош в обоих списках, побеждает фрагмент, который хорош только в одном. Константа k управляет тем, насколько важны первые места.</p>
+
+<h3>2.6 Векторная база и её индекс</h3>
+<p><b>Точный</b> поиск сравнивает вопрос со всеми векторами. Время растёт пропорционально их числу. Для миллионов векторов это слишком медленно.</p>
+<p><b>HNSW</b> [7] — приближённый индекс. Он соединяет каждый вектор с близкими соседями и добавляет редкие верхние слои для длинных шагов. Поиск начинается сверху и слой за слоем переходит к лучшим соседям. Число шагов растёт только как логарифм числа векторов.</p>
+<p>Такой поиск может пропустить часть настоящих соседей. Параметр <code>ef</code> задаёт, сколько кандидатов он хранит: большее значение находит больше, но требует больше времени.</p>
+<p>Проект использует Qdrant — открытую векторную базу. Она хранит вместе векторы, веса BM25 и текст и умеет объединять оба поиска через RRF.</p>
+
+<h3>2.7 Как оценивать RAG</h3>
+<p>Оценивайте поиск и ответ отдельно. У неверного ответа две возможные причины: поиск не нашёл статью или модель неверно её использовала. Исправлять их нужно по-разному. Метрики для обоих шагов — в таблице 1.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 1. Метрики для двух шагов.</b> Читайте каждую строку как вопрос, на который отвечает метрика. Обратите внимание: первым трём строкам не нужна языковая модель. Они быстрые, поэтому можно проверить много вариантов поиска.</caption>
+<tr><th>Шаг</th><th>Метрика</th><th>На какой вопрос отвечает</th></tr>
+<tr><td>Поиск</td><td>Hit@k</td><td>Есть ли хотя бы одна верная статья среди первых k?</td></tr>
+<tr><td>Поиск</td><td>Recall@k</td><td>Какая доля всех верных статей попала в первые k?</td></tr>
+<tr><td>Поиск</td><td>MRR</td><td>Насколько высоко стоит первая верная статья? Это среднее от 1 / место.</td></tr>
+<tr><td>Ответ</td><td>Правильность</td><td>Согласуется ли ответ с эталонным?</td></tr>
+<tr><td>Ответ</td><td>Обоснованность (faithfulness) [8]</td><td>Подтверждают ли найденные фрагменты все утверждения ответа?</td></tr>
+</table></div>
+
+<h2>3. Данные и метод</h2>
+<p><b>Статьи.</b> Справочный центр — это текстовая выгрузка веб-страниц. Примерно в 39 000 мест выгрузка склеила заголовок с предыдущим предложением (“…your campaign.How Facebook Decides…”). Очистка разделяет их. Тест подтверждает, что очистка и нарезка не теряют слов.</p>
+<p><b>Вопросы.</b> Тесты поиска используют 200 вопросов для разработки: 100 simulated-вопросов и 100 реальных обращений с ответами экспертов. Остальные 200 вопросов не используются до спринта 5.</p>
+<p><b>Два шага.</b> Первый шаг сравнивает варианты на меньшем наборе из 1 261 статей. В нём все верные статьи, статьи, с которыми их путает поиск по словам, и 500 случайных. Второй шаг использует весь справочный центр: 20 530 фрагментов.</p>
+<p><b>Разметка неполная.</b> Для вопроса “how to delete an entire Wix site” набор данных называет только статью “Moving a Site to Trash”. Поиск нашёл “Deleting or Restoring a Site”, которая тоже отвечает на вопрос, но это считается ошибкой. Поэтому реальное качество, вероятно, выше значений в отчёте.</p>
+<p>Все диапазоны — 95 % доверительные интервалы, полученные бутстрепом, как в спринте 1.</p>
+
+<h2>4. Результаты</h2>
+
+<h3>4.1 Три модели эмбеддингов одинаково хороши</h3>
+<div class="scroll"><table>
+<caption><b>Таблица 2. Модели эмбеддингов на меньшем наборе, фрагменты по 160 слов.</b> Сравните столбец времени с тремя столбцами качества справа. Время отличается почти в 7 раз, а качество равно в пределах погрешности около ±6 пунктов. Более крупная и известная модель не даёт преимущества на наших данных.</caption>
+<tr><th>Модель</th><th class="n">Чисел в векторе</th><th class="n">Предел входа, токены</th><th class="n">Время индекса, с</th><th class="n">Hit@3, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th></tr>
+<tr><td>all-minilm</td><td class=n>384</td><td class=n>256</td><td class=n>83</td><td class=n>71,0</td><td class=n>91,0</td><td class=n>0,59</td></tr><tr><td>snowflake-arctic-embed</td><td class=n>384</td><td class=n>512</td><td class=n>139</td><td class=n>70,5</td><td class=n>93,0</td><td class=n>0,62</td></tr><tr><td>nomic-embed-text</td><td class=n>768</td><td class=n>2 048</td><td class=n>555</td><td class=n>69,0</td><td class=n>91,0</td><td class=n>0,59</td></tr>
+</table></div>
+<p>Таблица 2 не показывает надёжной разницы в качестве. Мы выбираем <code>snowflake-arctic-embed</code>. Она примерно в 4 раза быстрее, чем <code>nomic-embed-text</code>. Её предел в 512 токенов безопасен для наших фрагментов, а предел в 256 токенов — нет.</p>
+
+<h3>4.2 Размер фрагмента влияет слабо</h3>
+<div class="scroll"><table>
+<caption><b>Таблица 3. Размеры фрагментов для выбранной модели.</b> Каждая строка — один размер; чем больше фрагменты, тем меньше их в базе. Столбцы качества не показывают ясного направления от маленьких фрагментов к большим. Поэтому выбирать можно по стоимости промпта.</caption>
+<tr><th>Слов во фрагменте</th><th class="n">Фрагментов</th><th class="n">Hit@3, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th></tr>
+<tr><td>80</td><td class=n>10 496</td><td class=n>74,5</td><td class=n>91,0</td><td class=n>0,59</td></tr><tr><td>160</td><td class=n>5 461</td><td class=n>70,5</td><td class=n>93,0</td><td class=n>0,62</td></tr><tr><td>320</td><td class=n>2 995</td><td class=n>75,0</td><td class=n>90,0</td><td class=n>0,62</td></tr>
+</table></div>
+<p>Таблица 3 тоже не показывает надёжной разницы. Мы выбираем 160 слов. При том же числе фрагментов промпт вдвое короче, чем при 320 словах. Спринт 1 показал, что каждая 1 000 токенов промпта добавляет около 1,9 с ожидания.</p>
+
+<h3>4.3 Эмбеддинги лучше ключевых слов на всём справочном центре</h3>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Ключевые слова (BM25)</span><span><i style="background:var(--s2)"></i>Эмбеддинги</span><span><i style="background:var(--s3)"></i>Гибрид + реранкер (10)</span></div><svg viewBox="0 0 760 324" role="img"><text x="44" y="20">Вопросы с верной статьёй среди первых k, %</text><line class="grid" x1="44" x2="684" y1="274.0" y2="274.0"/><text x="36" y="278.0" text-anchor="end">0</text><line class="grid" x1="44" x2="684" y1="214.0" y2="214.0"/><text x="36" y="218.0" text-anchor="end">25</text><line class="grid" x1="44" x2="684" y1="154.0" y2="154.0"/><text x="36" y="158.0" text-anchor="end">50</text><line class="grid" x1="44" x2="684" y1="94.0" y2="94.0"/><text x="36" y="98.0" text-anchor="end">75</text><line class="grid" x1="44" x2="684" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">100</text><text x="64.0" y="294" text-anchor="middle">1</text><text x="264.0" y="294" text-anchor="middle">3</text><text x="464.0" y="294" text-anchor="middle">5</text><text x="664.0" y="294" text-anchor="middle">10</text><polyline fill="none" stroke="var(--s1)" stroke-width="2" points="64.0,205.6 264.0,158.8 464.0,131.2 664.0,110.8"/><circle class="f1" cx="64.0" cy="205.6" r="5" data-tip="Ключевые слова (BM25), k = 1: 28 %"/><circle class="f1" cx="264.0" cy="158.8" r="5" data-tip="Ключевые слова (BM25), k = 3: 48 %"/><circle class="f1" cx="464.0" cy="131.2" r="5" data-tip="Ключевые слова (BM25), k = 5: 60 %"/><circle class="f1" cx="664.0" cy="110.8" r="5" data-tip="Ключевые слова (BM25), k = 10: 68 %"/><text class="v" x="676.0" y="114.8">68 %</text><polyline fill="none" stroke="var(--s2)" stroke-width="2" points="64.0,174.4 264.0,126.4 464.0,101.2 664.0,73.6"/><circle class="f2" cx="64.0" cy="174.4" r="5" data-tip="Эмбеддинги, k = 1: 42 %"/><circle class="f2" cx="264.0" cy="126.4" r="5" data-tip="Эмбеддинги, k = 3: 62 %"/><circle class="f2" cx="464.0" cy="101.2" r="5" data-tip="Эмбеддинги, k = 5: 72 %"/><circle class="f2" cx="664.0" cy="73.6" r="5" data-tip="Эмбеддинги, k = 10: 84 %"/><text class="v" x="676.0" y="77.6">84 %</text><polyline fill="none" stroke="var(--s3)" stroke-width="2" points="64.0,174.4 264.0,110.8 464.0,90.4 664.0,73.6"/><circle class="f3" cx="64.0" cy="174.4" r="5" data-tip="Гибрид + реранкер (10), k = 1: 42 %"/><circle class="f3" cx="264.0" cy="110.8" r="5" data-tip="Гибрид + реранкер (10), k = 3: 68 %"/><circle class="f3" cx="464.0" cy="90.4" r="5" data-tip="Гибрид + реранкер (10), k = 5: 76 %"/><circle class="f3" cx="664.0" cy="73.6" r="5" data-tip="Гибрид + реранкер (10), k = 10: 84 %"/><text class="v" x="676.0" y="77.6">84 %</text><text x="364.0" y="316" text-anchor="middle">k, число статей</text></svg>
+  <figcaption><b>Рисунок 3. Качество поиска на всём справочном центре.</b> По горизонтали — сколько статей вы просматриваете; шаги оси не равны. По вертикали — доля из 200 вопросов, для которых среди них есть верная статья. Чем выше линия, тем лучше. Эмбеддинги всегда выше ключевых слов. Третья линия, с реранкером, выше лишь немного; раздел 4.4 объясняет, почему мы его не используем. Обратите внимание на наклон: много верных статей стоит на местах с 4 по 10.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Таблица 4. Все методы поиска на всём справочном центре.</b> Сравните каждую строку со строкой «Эмбеддинги». BM25 явно хуже. Остальные методы меняют качество на несколько пунктов, но реранкер требует в 14–27 раз больше времени.</caption>
+<tr><th>Метод</th><th class="n">Hit@1, %</th><th class="n">Hit@3, %</th><th class="n">Hit@5, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th><th class="n">Время, мс</th></tr>
+<tr><td>Ключевые слова (BM25)</td><td class=n>28,5</td><td class=n>48,0</td><td class=n>59,5</td><td class=n>68,0</td><td class=n>0,41</td><td class=n>5</td></tr><tr><td>Эмбеддинги</td><td class=n>41,5</td><td class=n>61,5</td><td class=n>72,0</td><td class=n>83,5</td><td class=n>0,55</td><td class=n>26</td></tr><tr><td>Гибрид (RRF)</td><td class=n>41,5</td><td class=n>63,5</td><td class=n>70,5</td><td class=n>84,0</td><td class=n>0,55</td><td class=n>28</td></tr><tr><td>Эмбеддинги + реранкер (20)</td><td class=n>41,5</td><td class=n>63,5</td><td class=n>73,0</td><td class=n>82,5</td><td class=n>0,55</td><td class=n>692</td></tr><tr><td>Гибрид + реранкер (10)</td><td class=n>41,5</td><td class=n>68,0</td><td class=n>76,5</td><td class=n>83,5</td><td class=n>0,56</td><td class=n>361</td></tr>
+</table></div>
+<p>Рисунок 3 и таблица 4 дают одинаковый порядок методов. По Hit@3 эмбеддинги лучше BM25 на 13,5 (от 6,5 до 20,5) пункта, это надёжная разница. Гибридный поиск меняет значение только на 2,0 (от −2,0 до 6,0) пункта.</p>
+<p>Со всеми статьями задача труднее: Hit@3 падает с 70,5 % на меньшем наборе до 61,5 %. Вопросы экспертов легче (72,0 %), чем короткие simulated-вопросы (51,0 %), вероятно, потому что в них больше деталей.</p>
+<p>Треть статей описывает функции, которых ещё нет. Они почти никогда не бывают верными, поэтому мы проверили и поиск без них. Результат не изменился (61,5 %): такие статьи занимают только 5 % первых трёх мест.</p>
+
+<h3>4.4 Хороший результат, который мы не приняли</h3>
+<p><b>Реранкер</b> — это вторая модель. Она читает вопрос и один фрагмент вместе и даёт более точную оценку, но работает медленно. Мы проверили шесть вариантов. Лучший изменил Hit@3 на 6,5 (от 0,5 до 12,5) пункта, и этот диапазон не включает ноль.</p>
+<p>Но при проверке многих вариантов один часто оказывается хорошим случайно. Поэтому мы провели второй тест на 300 новых вопросах, которые языковая модель написала по статьям [9]. Мы также измерили то, что важно для ответа: есть ли верная статья в 3 фрагментах промпта?</p>
+<ul>
+  <li>200 вопросов для разработки: 58,5 % без реранкера и 63,5 % с ним, изменение 5,0 (от −1,5 до 11,0) пункта.</li>
+  <li>300 новых вопросов: 94,7 % без реранкера и 96,0 % с ним, изменение 1,3 (от −0,7 до 3,7) пункта.</li>
+</ul>
+<p>Оба диапазона включают ноль. Новые вопросы к тому же намного легче, потому что повторяют слова статей. Мы оставляем простой поиск и проверим реранкер снова в спринте 5.</p>
+
+<h3>4.5 При таком размере приближённый индекс не нужен</h3>
+<div class="scroll"><table>
+<caption><b>Таблица 5. Точный поиск и HNSW для 20 530 векторов.</b> Второй столбец показывает, сколько из 10 настоящих соседей находит поиск. Большее ef находит больше. Обратите внимание на столбец времени: HNSW экономит меньше 2 мс, потому что точный поиск уже быстрый. Два запуска этого теста дали экономию около 1 мс и 1,6 мс. Время включает сетевой вызов базы.</caption>
+<tr><th>ef</th><th class="n">Найдено настоящих соседей, %</th><th class="n">Время, мс</th></tr>
+<tr><td>точный</td><td class=n>100,0</td><td class=n>6,4</td></tr><tr><td>10</td><td class=n>94,5</td><td class=n>4,9</td></tr><tr><td>20</td><td class=n>98,2</td><td class=n>4,8</td></tr><tr><td>40</td><td class=n>99,2</td><td class=n>5,0</td></tr><tr><td>80</td><td class=n>99,6</td><td class=n>4,9</td></tr><tr><td>160</td><td class=n>99,9</td><td class=n>5,0</td></tr>
+</table></div>
+<p>Таблица 5 показывает: при 20 тысячах векторов можно использовать точный поиск. HNSW становится важен при миллионах векторов, потому что время точного поиска растёт пропорционально их числу.</p>
+
+<h3>4.6 Вся система теряет большую часть выигрыша от верной статьи</h3>
+<p>Вся система ответила на 30 simulated-вопросов спринта 1 с той же моделью (Qwen2.5-1.5B). Тот же рецензент оценил ответы, не видя названий вариантов.</p>
+<figure>
+  <div class='legend'><span><i class='g0'></i>Верно</span><span><i class='g1'></i>Частично верно</span><span><i class='g2'></i>Неверно или выдумано</span></div><svg viewBox="0 0 760 132" role="img"><text x="238" y="25" text-anchor="end">Дана верная статья</text><rect class="g0" x="250.0" y="6" width="214.7" height="28" rx="4" data-tip="Дана верная статья: Верно, 13 / 30"/><text class="g0t" x="260.0" y="25">13</text><rect class="g1" x="466.7" y="6" width="181.3" height="28" rx="4" data-tip="Дана верная статья: Частично верно, 11 / 30"/><text class="g1t" x="476.7" y="25">11</text><rect class="g2" x="650.0" y="6" width="98.0" height="28" rx="4" data-tip="Дана верная статья: Неверно или выдумано, 6 / 30"/><text class="g2t" x="660.0" y="25">6</text><text x="238" y="69" text-anchor="end">RAG, 3 фрагмента</text><rect class="g0" x="250.0" y="50" width="114.7" height="28" rx="4" data-tip="RAG, 3 фрагмента: Верно, 7 / 30"/><text class="g0t" x="260.0" y="69">7</text><rect class="g1" x="366.7" y="50" width="98.0" height="28" rx="4" data-tip="RAG, 3 фрагмента: Частично верно, 6 / 30"/><text class="g1t" x="376.7" y="69">6</text><rect class="g2" x="466.7" y="50" width="281.3" height="28" rx="4" data-tip="RAG, 3 фрагмента: Неверно или выдумано, 17 / 30"/><text class="g2t" x="476.7" y="69">17</text><text x="238" y="113" text-anchor="end">RAG, 5 фрагментов</text><rect class="g0" x="250.0" y="94" width="98.0" height="28" rx="4" data-tip="RAG, 5 фрагментов: Верно, 6 / 30"/><text class="g0t" x="260.0" y="113">6</text><rect class="g1" x="350.0" y="94" width="148.0" height="28" rx="4" data-tip="RAG, 5 фрагментов: Частично верно, 9 / 30"/><text class="g1t" x="360.0" y="113">9</text><rect class="g2" x="500.0" y="94" width="248.0" height="28" rx="4" data-tip="RAG, 5 фрагментов: Неверно или выдумано, 15 / 30"/><text class="g2t" x="510.0" y="113">15</text></svg>
+  <figcaption><b>Рисунок 4. Оценки 30 ответов для каждого варианта.</b> Каждая полоса — это 30 ответов, числа — их количество. Сравните левые (верно) и правые (неверно) части полос. С верной статьёй полностью верны 13 ответов. Когда система должна найти статью сама, их только 7 или 6. Две полосы RAG почти равны, поэтому 5 фрагментов не дают ясного выигрыша.</figcaption>
+</figure>
+<p>Рисунок 4 показывает явную потерю. По шкале от 0 до 2 RAG с 3 фрагментами меняет среднюю оценку на −0,57 (от −0,93 до −0,20) относительно верной статьи. Это надёжная потеря. Пять фрагментов вместо 3 меняют её на 0,03 (от −0,20 до 0,23), это ненадёжная разница.</p>
+<p><b>Лучше ли RAG, чем ответ без статьи?</b> В спринте 1 та же модель без статьи дала 3 полностью верных и 19 неверных ответов. RAG с 3 фрагментами дал 7 и 17. Средняя оценка меняется на 0,20 (от −0,23 до 0,60). Этот диапазон включает ноль, поэтому 30 вопросов не доказывают выигрыша.</p>
+<p>Token F1 согласуется с этим результатом: 0,39 (от 0,33 до 0,45) с верной статьёй и 0,30 (от 0,26 до 0,33) без статьи. RAG даёт 0,30 (от 0,25 до 0,35) с 3 фрагментами и 0,32 (от 0,26 до 0,37) с 5 фрагментами. Авторы набора данных сообщают от 0,21 до 0,30 для simulated-вопросов [9]. Наша выборка слишком мала для точного сравнения, но наше значение в том же диапазоне.</p>
+<p>Полный ответ с 3 фрагментами занимает 4,8 с (медиана). С 5 фрагментами первое слово появляется через 1,8 с вместо 1,3 с. Мы выбираем 3 фрагмента.</p>
+<details><summary>Почему для сравнения времени понадобился отдельный тест</summary>
+<p>В первом запуске вариант с 5 фрагментами казался быстрее. Причина — кэш промптов на сервере: в нём ещё были первые 3 фрагмента из предыдущего запуска. В новом тесте каждый промпт начинается с другой строки, поэтому сервер не может использовать кэш.</p>
+</details>
+
+<h3>4.7 Главная причина потерь — поиск</h3>
+<figure>
+  <div class='legend'><span><i class='g0'></i>Верно</span><span><i class='g1'></i>Частично верно</span><span><i class='g2'></i>Неверно или выдумано</span></div><svg viewBox="0 0 760 176" role="img"><text x="238" y="25" text-anchor="end">Найдена (16): RAG</text><rect class="g0" x="250.0" y="6" width="185.5" height="28" rx="4" data-tip="Найдена (16): RAG: Верно, 6 / 16"/><text class="g0t" x="260.0" y="25">6</text><rect class="g1" x="437.5" y="6" width="60.5" height="28" rx="4" data-tip="Найдена (16): RAG: Частично верно, 2 / 16"/><text class="g1t" x="447.5" y="25">2</text><rect class="g2" x="500.0" y="6" width="248.0" height="28" rx="4" data-tip="Найдена (16): RAG: Неверно или выдумано, 8 / 16"/><text class="g2t" x="510.0" y="25">8</text><text x="238" y="69" text-anchor="end">Найдена (16): дана статья</text><rect class="g0" x="250.0" y="50" width="123.0" height="28" rx="4" data-tip="Найдена (16): дана статья: Верно, 4 / 16"/><text class="g0t" x="260.0" y="69">4</text><rect class="g1" x="375.0" y="50" width="248.0" height="28" rx="4" data-tip="Найдена (16): дана статья: Частично верно, 8 / 16"/><text class="g1t" x="385.0" y="69">8</text><rect class="g2" x="625.0" y="50" width="123.0" height="28" rx="4" data-tip="Найдена (16): дана статья: Неверно или выдумано, 4 / 16"/><text class="g2t" x="635.0" y="69">4</text><text x="238" y="113" text-anchor="end">Не найдена (14): RAG</text><rect class="g0" x="250.0" y="94" width="33.7" height="28" rx="4" data-tip="Не найдена (14): RAG: Верно, 1 / 14"/><text class="g0t" x="260.0" y="113">1</text><rect class="g1" x="285.7" y="94" width="140.9" height="28" rx="4" data-tip="Не найдена (14): RAG: Частично верно, 4 / 14"/><text class="g1t" x="295.7" y="113">4</text><rect class="g2" x="428.6" y="94" width="319.4" height="28" rx="4" data-tip="Не найдена (14): RAG: Неверно или выдумано, 9 / 14"/><text class="g2t" x="438.6" y="113">9</text><text x="238" y="157" text-anchor="end">Не найдена (14): дана статья</text><rect class="g0" x="250.0" y="138" width="319.4" height="28" rx="4" data-tip="Не найдена (14): дана статья: Верно, 9 / 14"/><text class="g0t" x="260.0" y="157">9</text><rect class="g1" x="571.4" y="138" width="105.1" height="28" rx="4" data-tip="Не найдена (14): дана статья: Частично верно, 3 / 14"/><text class="g1t" x="581.4" y="157">3</text><rect class="g2" x="678.6" y="138" width="69.4" height="28" rx="4" data-tip="Не найдена (14): дана статья: Неверно или выдумано, 2 / 14"/><text class="g2t" x="688.6" y="157">2</text></svg>
+  <figcaption><b>Рисунок 5. Те же ответы, разделённые по результату поиска.</b> Две верхние полосы — 16 вопросов, для которых верная статья была в промпте. Две нижние — остальные 14 вопросов. Все полосы одной длины, числа — количество ответов. Сравните полосы внутри каждой пары. В верхней паре доли верных ответов близки, но у RAG больше неверных. В нижней паре без верной статьи доля верных ответов почти исчезает.</figcaption>
+</figure>
+<p>Рисунок 5 разделяет две причины. Когда поиск находит статью, средняя оценка отличается на −0,12 (от −0,44 до 0,25) от варианта с выбранной статьёй. Этот диапазон включает ноль. Когда поиск не находит статью, оценка отличается на −1,07 (от −1,57 до −0,50).</p>
+<p>Две причины ошибок требуют разных исправлений:</p>
+<ul>
+  <li><b>Поиск не находит статью.</b> Для “need to purchase another email address from Wix” поиск нашёл “Changing the Email Address of Your Wix Account”. Слова похожи, но намерение другое. Ответ неверен.</li>
+  <li><b>Модель неправильно использует статью.</b> Для “can i temporarily unpublish my website and stop billing” поиск нашёл верную статью. Но модель всё равно говорит, что оплата прекращается, а это ложь. Из 16 вопросов с найденной статьёй неверный ответ получили 8.</li>
+</ul>
+<p>Итак, лучший поиск может вернуть большую часть потерь с рисунка 4. Чтобы превысить 43 %, нужна также более сильная модель или лучший промпт.</p>
+
+<h2>5. Выбранные настройки</h2>
+<div class="scroll"><table>
+<caption><b>Таблица 6. Настройки для следующих спринтов.</b> Каждая строка — одно решение и его причина. Обратите внимание: чаще всего выбран самый простой или дешёвый вариант, потому что более сложные не дали подтверждённого выигрыша.</caption>
+<tr><th>Настройка</th><th>Значение</th><th>Причина</th></tr>
+<tr><td>Модель эмбеддингов</td><td>snowflake-arctic-embed:33m</td><td>Равное качество, в 4 раза быстрее nomic-embed-text (таблица 2)</td></tr>
+<tr><td>Размер фрагмента</td><td>160 слов, перекрытие 32 слова</td><td>Равное качество, промпт вдвое короче, чем при 320 словах (таблица 3)</td></tr>
+<tr><td>Поиск</td><td>Только эмбеддинги</td><td>Лучше BM25; гибридный поиск не даёт надёжного выигрыша (таблица 4)</td></tr>
+<tr><td>Реранкер</td><td>Нет</td><td>Выигрыш не подтвердился (раздел 4.4)</td></tr>
+<tr><td>Фрагментов в промпте</td><td>3</td><td>5 фрагментов не дают надёжного выигрыша, а пользователь ждёт дольше (раздел 4.6)</td></tr>
+<tr><td>Источники</td><td>Показывать всегда</td><td>Человек может быстро проверить ответ</td></tr>
+</table></div>
+
+<h2>6. Ограничения и следующий шаг</h2>
+<ul>
+  <li>В тесте ответов только 30 вопросов, все simulated. Для поиска они труднее, чем вопросы экспертов (раздел 4.3).</li>
+  <li>Ответы оценил один ИИ-рецензент, Claude. Он же создал этот проект. Человек оценки ещё не проверял.</li>
+  <li>Рецензент оценил 30 ответов с верной статьёй второй раз, и 25 из 30 оценок не изменились. Остальные изменились на одну ступень. Поэтому разница в один-два ответа ничего не значит.</li>
+  <li>Ответы RAG могли иметь 250 токенов, а ответы из спринта 1 — только 160. Этот предел обрезал 4 из 30 ответов с верной статьёй. Это различие помогает RAG, поэтому не объясняет потери.</li>
+  <li>Разделение на рисунке 5 использует неполную разметку, и его группы малы.</li>
+  <li>Мы не измеряли обоснованность (таблица 1). Судья для неё появится в спринте 5.</li>
+</ul>
+<p>В спринте 3 агент использует этот поиск как инструмент. Он может написать лучший поисковый запрос, искать второй раз или задать клиенту вопрос. Это может исправить главную причину ошибок с рисунка 5.</p>
+
+
+<h2>Литература</h2>
+<ol>
+  <li>Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></li>
+  <li>Reimers and Gurevych (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. <a href="https://arxiv.org/abs/1908.10084">arXiv:1908.10084</a></li>
+  <li>Karpukhin et al. (2020). Dense Passage Retrieval for Open-Domain Question Answering. <a href="https://arxiv.org/abs/2004.04906">arXiv:2004.04906</a></li>
+  <li>Nussbaum et al. (2024). Nomic Embed: Training a Reproducible Long Context Text Embedder. <a href="https://arxiv.org/abs/2402.01613">arXiv:2402.01613</a></li>
+  <li>Robertson and Zaragoza (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval 3(4).</li>
+  <li>Cormack, Clarke and Büttcher (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR 2009.</li>
+  <li>Malkov and Yashunin (2016). Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs. <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a></li>
+  <li>Es et al. (2023). Ragas: Automated Evaluation of Retrieval Augmented Generation. <a href="https://arxiv.org/abs/2309.15217">arXiv:2309.15217</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>
+
+</main>
+<div id="tip"></div>
+<script>
+const theme = document.getElementById('theme');
+const setTheme = v => v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+try { theme.value = localStorage.getItem('theme') || ''; } catch {}
+setTheme(theme.value);
+theme.onchange = () => { setTheme(theme.value); try { localStorage.setItem('theme', theme.value); } catch {} };
+
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', e => {
+  const mark = e.target.closest('[data-tip]');
+  tip.style.display = mark ? 'block' : 'none';
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = e.clientY + 14 + 'px';
+});
+
+const slider = document.getElementById('temp');
+if (slider) {
+  const data = JSON.parse(document.getElementById('probs').dataset.logprobs);
+  const draw = () => {
+    const t = +slider.value;
+    document.getElementById('tempval').textContent = t.toFixed(1);
+    const w = data.map(d => Math.exp((d[1] - data[0][1]) / t)), sum = w.reduce((a, b) => a + b);
+    document.querySelectorAll('#probs div').forEach((bar, i) => {
+      bar.style.width = 100 * w[i] / sum + '%';
+      bar.nextElementSibling.textContent = (100 * w[i] / sum).toFixed(1) + ' %';
+    });
+  };
+  slider.oninput = draw;
+  draw();
+}
+</script>
+</body>
+</html>

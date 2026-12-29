@@ -1,0 +1,200 @@
+{"system": "first", "question": "I want to make a duplicate version in the dashboard of my site for testing and trying new things.", "f1": 0.6153846153846154, "judge": 0.412706713991686}
+{"system": "first", "question": "I am experiencing issues with fonts not displaying correctly on the mobile version of my website. The fonts I am using are default fonts provided by Wix.", "f1": 0.3714285714285715, "judge": 0.21308773932236125}
+{"system": "first", "question": "I have created pages in the Wix editor, but they are not showing up on the live site even though I have hit publish. I have made sure the pages are not hidden and they are published, but they are still not showing up on the live site.", "f1": 0.28901734104046245, "judge": 0.2985540105069112}
+{"system": "first", "question": "Im encountering an issue with my payment settings on my unpublished website. The error message says that payouts are on hold.", "f1": 0.13372093023255813, "judge": 0.3847094482737268}
+{"system": "first", "question": "I would like to know how to customize the text in automated emails for Wix Bookings (confirmation, cancellation and reminders for users)", "f1": 0.5836909871244634, "judge": 0.2016180074104884}
+{"system": "first", "question": "Im troubleshooting why my automated email isnt being sent after a form submission. Ive confirmed that Ive checked the automation statistics.", "f1": 0.07523510971786834, "judge": 0.27658781915423386}
+{"system": "first", "question": "I need to know if more information is required for Wix payment verification status for my business account.", "f1": 0.15, "judge": 0.4377085660152786}
+{"system": "first", "question": "Im using Wix Payments and Im trying to figure out where my payments are going.", "f1": 0.06993006993006992, "judge": 0.06946293482444839}
+{"system": "first", "question": "How users can check my calendar on the website?", "f1": 0.1111111111111111, "judge": 0.02737751299251964}
+{"system": "first", "question": "Im having trouble updating a PDF on my website using the dashboard CMS. After replacing the PDF in the collection, it doesnt update on the website. I need guidance on enabling sandbox collections and syncing them with live collections to resolve this issue.", "f1": 0.3644859813084112, "judge": 0.4552396459103924}
+{"system": "first", "question": "Im looking to create an automation for a standard Wix form.", "f1": 0.28054298642533937, "judge": 0.5875238684860297}
+{"system": "first", "question": "Im having trouble with my URL not indexing on Google. The URL inspection says the URL is available to Google and can be indexed, but its still not indexing.", "f1": 0.3076923076923077, "judge": 0.681788872054423}
+{"system": "first", "question": "I want to customize a booking form.", "f1": 0.12025316455696203, "judge": 0.2883330438869229}
+{"system": "first", "question": "I need info on third-party POS solutions that would work for businesses in the UK.", "f1": 0.15384615384615385, "judge": 0.3015524808129017}
+{"system": "first", "question": "I would like to know how to customize the content in automated emails for Wix Bookings (confirmation, cancellation and reminders for users)", "f1": 0.5321100917431193, "judge": 0.1605826041765487}
+{"system": "first", "question": "Im looking for the autoplay toggle for a video.", "f1": 0.03305785123966942, "judge": 0.013810541797392181}
+{"system": "first", "question": "I want to delete other payment methods and keep Square as my only payment processor.", "f1": 0.06060606060606061, "judge": 0.25723539401942097}
+{"system": "first", "question": "I am inquiring about purchasing the yearly premium plan for $17.00, which includes a free domain for 1 year. However, the voucher does not show up at checkout. Do I need to purchase the plan first and then will the voucher be available to activate?", "f1": 0.35555555555555557, "judge": 0.7607095092001139}
+{"system": "first", "question": "Im having trouble figuring out which PayPal account is connected to my site and where a payment went after connecting a second account.", "f1": 0.45217391304347826, "judge": 0.6944584276514676}
+{"system": "first", "question": "Im encountering an Error 403 \"We Looked Everywhere For This Page\" while trying to modify my website.", "f1": 0.2040816326530612, "judge": 0.05621425181222436}
+{"system": "first", "question": "User is inquiring about adding more menu titles to show in the header on their website.", "f1": 0.42622950819672134, "judge": 0.3212047974256237}
+{"system": "first", "question": "I would like to know how many sites I can have.", "f1": 0.4057971014492754, "judge": 0.9496832754029233}
+{"system": "first", "question": "My website stopped working, and I received a DNS_PROBE_FINISHED_NXDOMAIN error. I havent made any changes to the domain, and its connected to Wix. I also encountered an error with ID 7809 and the opcode QUERY.", "f1": 0.11320754716981132, "judge": 0.021768440554041753}
+{"system": "first", "question": "How does the pricing for Google Ads work?", "f1": 0.24203821656050953, "judge": 0.04349341346322362}
+{"system": "first", "question": "How can I edit a published website?", "f1": 0.1188118811881188, "judge": 0.137078687960312}
+{"system": "first", "question": "I want to transfer my domain to another host.", "f1": 0.33112582781456956, "judge": 0.5334800176294522}
+{"system": "first", "question": "I created a website using the Wix Editor, but it\u2019s not responsive.", "f1": 0.27586206896551724, "judge": 0.49952994483225843}
+{"system": "first", "question": "Im having a glitch on my site where the text on one of my menu items wont update.", "f1": 0.15789473684210528, "judge": 0.011363808956087235}
+{"system": "first", "question": "Im having trouble adjusting the page height in the Wix Editor for a page without a footer. The section will not moving as expected.", "f1": 0.32911392405063294, "judge": 0.061647378366638375}
+{"system": "first", "question": "I need to know how to clear my browser cache.", "f1": 0.5136186770428016, "judge": 0.42515898042421557}
+{"system": "first", "question": "I would like to know the cost of 1 business starter Google Workspace email.", "f1": 0.11940298507462686, "judge": 0.01186769632042318}
+{"system": "first", "question": "I would like to know how many options Wix offers per product.", "f1": 0.5555555555555556, "judge": 0.04462567568816775}
+{"system": "first", "question": "I need to know if more information is required for Wix payment verification status for my individual account.", "f1": 0.13157894736842105, "judge": 0.07970794979651756}
+{"system": "first", "question": "I am trying to verify my domain with Google Workspace. I need to add a TXT record to my domains DNS settings. I have confirmed that my domain is connected to Wix via pointing. What to do now?", "f1": 0.16666666666666669, "judge": 0.09857070019658173}
+{"system": "first", "question": "I cant access my old email address to change my password. I have a recovery phone number added to my Wix account.", "f1": 0.09574468085106384, "judge": 0.021903362001978826}
+{"system": "first", "question": "My Wix Payments account verification documents have been denied, specifically the company details.", "f1": 0.2541436464088398, "judge": 0.12041431276671628}
+{"system": "first", "question": "Im having trouble adding a page to the horizontal menu on my website.", "f1": 0.27692307692307694, "judge": 0.14275601150420827}
+{"system": "first", "question": "I need to know how to change the order of my products.", "f1": 0.46341463414634143, "judge": 0.9353928153679798}
+{"system": "first", "question": "I need help setting up an email for website messages to go to instead of mine.", "f1": 0.39999999999999997, "judge": 0.04343746883108455}
+{"system": "first", "question": "How can I get a printed receipt for Wix Mobile POS.", "f1": 0.2155688622754491, "judge": 0.14116148316389857}
+{"system": "first", "question": "How can I restore some deleted products?", "f1": 0.5454545454545455, "judge": 0.14355280666096035}
+{"system": "first", "question": "Im experiencing an issue with a strangely large space between the footer and the bottom of the page that cannot be fixed.", "f1": 0.13924050632911394, "judge": 0.05686175664814889}
+{"system": "first", "question": "How can I add delivery information to my product page?", "f1": 0.2550335570469799, "judge": 0.014630757733482913}
+{"system": "first", "question": "I would like to know how to set up a policy agreement checkbox during checkout in Wix Stores.", "f1": 0.16666666666666666, "judge": 0.00786599698604242}
+{"system": "first", "question": "I'm attempting to redesign the product page of my Wix Store. I need guidance on customizing the layout, image display & button text.", "f1": 0.30303030303030304, "judge": 0.2454974336477872}
+{"system": "first", "question": "Im having trouble applying a 50% off coupon in Wix Stores. Its not applying the discount, and I need assistance with this issue.", "f1": 0.2528735632183908, "judge": 0.24056324535121162}
+{"system": "first", "question": "Im having trouble removing the collapsible text in the Wix Editor. I need help with identifying the Layers icon.", "f1": 0.10769230769230768, "judge": 0.0344240363295887}
+{"system": "first", "question": "How do I sync the hotel app with my calendars ical link to allow visitors to book available dates on my site?", "f1": 0.40528634361233473, "judge": 0.15924314410333704}
+{"system": "first", "question": "How can I set up an automation for a clients birthday to send an email offering a free class?", "f1": 0.17156862745098037, "judge": 0.4912781127446915}
+{"system": "first", "question": "Im using the Wix website editor and Im experiencing free space on the edges of my site on larger screens. I need to understand why this is happening and how to correct it.", "f1": 0.19642857142857142, "judge": 0.031053473922357615}
+{"system": "first", "question": "How can I make my image fit in the space correctly on my homepage in Wix Editor?", "f1": 0.3773584905660377, "judge": 0.0726725763457914}
+{"system": "first", "question": "How can I get a refund for a renewal payment I did not want to renew?", "f1": 0.04878048780487805, "judge": 0.08013361817153239}
+{"system": "first", "question": "not getting notifications when store orders are placed", "f1": 0.18181818181818182, "judge": 0.03387087206975682}
+{"system": "first", "question": "how to change search bar from tile to description", "f1": 0.05555555555555555, "judge": 0.10166663562160932}
+{"system": "first", "question": "How can I allow users to enter the amount they want to pay on my Wix website?", "f1": 0.26530612244897955, "judge": 0.2285143234330496}
+{"system": "first", "question": "I would like to cancel my premium membership and get a refund", "f1": 0.07999999999999999, "judge": 0.07804549982376685}
+{"system": "first", "question": "I need help adding a picture to my lightbox background", "f1": 0.3380281690140845, "judge": 0.044479531497381083}
+{"system": "first", "question": "how to cancel a Wix Premium plan", "f1": 0.6551724137931034, "judge": 0.09830084460752551}
+{"system": "first", "question": "I am unable to manually add a site member to a private group on the Wix dashboard without sending an invitation. I tried making the group public temporarily and adding the member, but it did not work.", "f1": 0.4, "judge": 0.11332448136303842}
+{"system": "first", "question": "can I get a refund on the domain", "f1": 0.23076923076923078, "judge": 0.3553764029002368}
+{"system": "first", "question": "how to handle multiple bookings for same registrant", "f1": 0.37837837837837834, "judge": 0.4980588207128444}
+{"system": "first", "question": "is there no way to get a domain name and set up a simple website for free", "f1": 0.16216216216216217, "judge": 0.36453387496820255}
+{"system": "first", "question": "Can I use last year's tax return for the verification process of my Wix Payments account until I receive the letter of determination from the IRS?", "f1": 0.3829787234042553, "judge": 0.08709365568305062}
+{"system": "first", "question": "How can I forward a domain I purchased to a specific page on my existing domain?", "f1": 0.4923076923076923, "judge": 0.1625000732884467}
+{"system": "first", "question": "how to remove one seat from Google Workspace and update billing", "f1": 0.1951219512195122, "judge": 0.14796129688310208}
+{"system": "first", "question": "how to direct a Wix domain back to a Wix site from Squarespace", "f1": 0.023809523809523808, "judge": 0.2828966591085047}
+{"system": "first", "question": "What are the refund policies for domain purchases?", "f1": 0.11764705882352941, "judge": 0.042456985461087206}
+{"system": "first", "question": "how can i connect google reviews to website", "f1": 0.7450980392156863, "judge": 0.8898874475652994}
+{"system": "first", "question": "i want to transfer my google workspace account from wix to myself", "f1": 0.3428571428571428, "judge": 0.03271987465360003}
+{"system": "first", "question": "How can I change my Premium plan on Wix?", "f1": 0.5952380952380952, "judge": 0.5082739482286089}
+{"system": "first", "question": "I want to use a button that people can click and it will reveal info without linking to another page", "f1": 0.2, "judge": 0.0031605400169188013}
+{"system": "first", "question": "How can I make my booking hours live for the public on my site?", "f1": 0.29629629629629634, "judge": 0.3425202399255497}
+{"system": "first", "question": "Is domain privacy included in the price of purchasing the domain and the yearly charge?", "f1": 0.43478260869565216, "judge": 0.8767214998384754}
+{"system": "first", "question": "I need help getting an extension on my payment date for my Wix premium subscription", "f1": 0.15555555555555553, "judge": 0.01690011905790375}
+{"system": "first", "question": "how do I unsync and resync my Google Calendar with Wix Bookings", "f1": 0.6168224299065421, "judge": 0.048994391485315064}
+{"system": "first", "question": "how to cancel premium", "f1": 0.6923076923076924, "judge": 0.8504330187642671}
+{"system": "first", "question": "how do you scroll sections over other sections", "f1": 0.37931034482758624, "judge": 0.3760369137401582}
+{"system": "first", "question": "do you provide SEO services to websites not hosted on Wix", "f1": 0.35714285714285715, "judge": 0.22033403493975903}
+{"system": "first", "question": "how can I download all my ebooks as digital products from my Wix Store", "f1": 0.32, "judge": 0.049321318090836154}
+{"system": "first", "question": "How can I remove my credit card information entirely from my Wix account?", "f1": 0.4, "judge": 0.035964000473795464}
+{"system": "first", "question": "how to report someone infringing on copyright", "f1": 0.13043478260869565, "judge": 0.201363223643544}
+{"system": "first", "question": "Why is the UI in the tutorial different from mine, and what is the Wix Studio Editor?", "f1": 0.25641025641025644, "judge": 0.1144787853410639}
+{"system": "first", "question": "How can I preview my dynamic pages and see how they connect to the buttons?", "f1": 0.5128205128205128, "judge": 0.1429672952057023}
+{"system": "first", "question": "I bought two domains I want to cancel one of them", "f1": 0.4691358024691358, "judge": 0.07476096453787097}
+{"system": "first", "question": "can you change the text for the service descriptions", "f1": 0.3225806451612903, "judge": 0.13119244360052207}
+{"system": "first", "question": "Why is the video not playing sound even when sound is enabled?", "f1": 0.13333333333333333, "judge": 0.033265843861800454}
+{"system": "first", "question": "how can i delete a copy site", "f1": 0.34782608695652173, "judge": 0.2527841148193279}
+{"system": "first", "question": "how to add a card to Wix account", "f1": 0.339622641509434, "judge": 0.028562001048615678}
+{"system": "first", "question": "how can I switch from AI-generated site to custom", "f1": 0.40816326530612246, "judge": 0.028820606538696898}
+{"system": "first", "question": "What will I lose from moving from a Business plan to a Core plan?", "f1": 0.17307692307692307, "judge": 0.20838282207897654}
+{"system": "first", "question": "how to edit the book a room", "f1": 0.48648648648648646, "judge": 0.7380220552147472}
+{"system": "first", "question": "how to update my last name in Wix bills and domain contact information", "f1": 0.37288135593220345, "judge": 0.015712093481311567}
+{"system": "first", "question": "i want to cancel my domain but i am unable to do it", "f1": 0.6486486486486487, "judge": 0.8272440419955537}
+{"system": "first", "question": "how to get the same view for mobile and desktop website", "f1": 0.2686567164179104, "judge": 0.00538149963549899}
+{"system": "first", "question": "how can I update the payment method for my premium plan after being charged on the wrong credit card", "f1": 0.4390243902439025, "judge": 0.689716590927876}
+{"system": "first", "question": "Why is VAT not included on my Wix bill in the UAE?", "f1": 0.41509433962264153, "judge": 0.4848856493868813}
+{"system": "first", "question": "how to apply an upgraded plan to the correct domain", "f1": 0.3137254901960784, "judge": 0.0670244664069372}
+{"system": "first", "question": "How can I access analytics as a collaborator on a Wix site?", "f1": 0.23333333333333334, "judge": 0.06972394713564356}
+{"system": "first", "question": "how to edit texts of each language on a Wix site", "f1": 0.32608695652173914, "judge": 0.17867023968916051}
+{"system": "first", "question": "how to stop email notifications for bookings even after turning them off", "f1": 0.13636363636363635, "judge": 0.04441222251983915}
+{"system": "new", "question": "I want to make a duplicate version in the dashboard of my site for testing and trying new things.", "f1": 0.45070422535211263, "judge": 0.9705489440416079}
+{"system": "new", "question": "I am experiencing issues with fonts not displaying correctly on the mobile version of my website. The fonts I am using are default fonts provided by Wix.", "f1": 0.33136094674556216, "judge": 0.4329193928160249}
+{"system": "new", "question": "I have created pages in the Wix editor, but they are not showing up on the live site even though I have hit publish. I have made sure the pages are not hidden and they are published, but they are still not showing up on the live site.", "f1": 0.41441441441441446, "judge": 0.1343758245364265}
+{"system": "new", "question": "Im encountering an issue with my payment settings on my unpublished website. The error message says that payouts are on hold.", "f1": 0.1340782122905028, "judge": 0.08655249706843351}
+{"system": "new", "question": "I would like to know how to customize the text in automated emails for Wix Bookings (confirmation, cancellation and reminders for users)", "f1": 0.38866396761133604, "judge": 0.1781823200440188}
+{"system": "new", "question": "Im troubleshooting why my automated email isnt being sent after a form submission. Ive confirmed that Ive checked the automation statistics.", "f1": 0.32820512820512826, "judge": 0.3460598862457355}
+{"system": "new", "question": "I need to know if more information is required for Wix payment verification status for my business account.", "f1": 0.4306569343065693, "judge": 0.3776475290180729}
+{"system": "new", "question": "Im using Wix Payments and Im trying to figure out where my payments are going.", "f1": 0.2222222222222222, "judge": 0.06940485556846467}
+{"system": "new", "question": "How users can check my calendar on the website?", "f1": 0.13186813186813187, "judge": 0.05625781036132393}
+{"system": "new", "question": "Im having trouble updating a PDF on my website using the dashboard CMS. After replacing the PDF in the collection, it doesnt update on the website. I need guidance on enabling sandbox collections and syncing them with live collections to resolve this issue.", "f1": 0.41228070175438597, "judge": 0.33190386017405193}
+{"system": "new", "question": "Im looking to create an automation for a standard Wix form.", "f1": 0.47619047619047616, "judge": 0.19510896385253682}
+{"system": "new", "question": "Im having trouble with my URL not indexing on Google. The URL inspection says the URL is available to Google and can be indexed, but its still not indexing.", "f1": 0.3659574468085106, "judge": 0.854836834259368}
+{"system": "new", "question": "I want to customize a booking form.", "f1": 0.31382978723404253, "judge": 0.5256167553556692}
+{"system": "new", "question": "I need info on third-party POS solutions that would work for businesses in the UK.", "f1": 0.34, "judge": 0.7857927638756739}
+{"system": "new", "question": "I would like to know how to customize the content in automated emails for Wix Bookings (confirmation, cancellation and reminders for users)", "f1": 0.4472049689440994, "judge": 0.2437915094872151}
+{"system": "new", "question": "Im looking for the autoplay toggle for a video.", "f1": 0.4142857142857143, "judge": 0.6027803538991464}
+{"system": "new", "question": "I want to delete other payment methods and keep Square as my only payment processor.", "f1": 0.3902439024390244, "judge": 0.34306849858722405}
+{"system": "new", "question": "I am inquiring about purchasing the yearly premium plan for $17.00, which includes a free domain for 1 year. However, the voucher does not show up at checkout. Do I need to purchase the plan first and then will the voucher be available to activate?", "f1": 0.33070866141732286, "judge": 0.8086511353730617}
+{"system": "new", "question": "Im having trouble figuring out which PayPal account is connected to my site and where a payment went after connecting a second account.", "f1": 0.4247787610619469, "judge": 0.8734615270673368}
+{"system": "new", "question": "Im encountering an Error 403 \"We Looked Everywhere For This Page\" while trying to modify my website.", "f1": 0.36734693877551017, "judge": 0.19659625192560304}
+{"system": "new", "question": "User is inquiring about adding more menu titles to show in the header on their website.", "f1": 0.08421052631578949, "judge": 0.024777106174738467}
+{"system": "new", "question": "I would like to know how many sites I can have.", "f1": 0.42553191489361697, "judge": 0.33698987181061424}
+{"system": "new", "question": "My website stopped working, and I received a DNS_PROBE_FINISHED_NXDOMAIN error. I havent made any changes to the domain, and its connected to Wix. I also encountered an error with ID 7809 and the opcode QUERY.", "f1": 0.21875, "judge": 0.08113679895798659}
+{"system": "new", "question": "How does the pricing for Google Ads work?", "f1": 0.40404040404040403, "judge": 0.8338045122659904}
+{"system": "new", "question": "How can I edit a published website?", "f1": 0.2833333333333333, "judge": 0.28577809820830224}
+{"system": "new", "question": "I want to transfer my domain to another host.", "f1": 0.5851063829787234, "judge": 0.8891921933957553}
+{"system": "new", "question": "I created a website using the Wix Editor, but it\u2019s not responsive.", "f1": 0.25641025641025644, "judge": 0.12491290421844944}
+{"system": "new", "question": "Im having a glitch on my site where the text on one of my menu items wont update.", "f1": 0.17204301075268816, "judge": 0.1060925661114155}
+{"system": "new", "question": "Im having trouble adjusting the page height in the Wix Editor for a page without a footer. The section will not moving as expected.", "f1": 0.5945945945945946, "judge": 0.6665539155247372}
+{"system": "new", "question": "I need to know how to clear my browser cache.", "f1": 0.5947955390334572, "judge": 0.29732029888823075}
+{"system": "new", "question": "I would like to know the cost of 1 business starter Google Workspace email.", "f1": 0.3333333333333333, "judge": 0.03870930514995679}
+{"system": "new", "question": "I would like to know how many options Wix offers per product.", "f1": 0.2978723404255319, "judge": 0.5860604343861959}
+{"system": "new", "question": "I need to know if more information is required for Wix payment verification status for my individual account.", "f1": 0.5314009661835748, "judge": 0.8728134131074479}
+{"system": "new", "question": "I am trying to verify my domain with Google Workspace. I need to add a TXT record to my domains DNS settings. I have confirmed that my domain is connected to Wix via pointing. What to do now?", "f1": 0.5864661654135338, "judge": 0.47004862879116727}
+{"system": "new", "question": "I cant access my old email address to change my password. I have a recovery phone number added to my Wix account.", "f1": 0.5433070866141733, "judge": 0.28581282505160205}
+{"system": "new", "question": "My Wix Payments account verification documents have been denied, specifically the company details.", "f1": 0.33636363636363636, "judge": 0.15046159158503344}
+{"system": "new", "question": "Im having trouble adding a page to the horizontal menu on my website.", "f1": 0.32989690721649484, "judge": 0.07726989426598072}
+{"system": "new", "question": "I need to know how to change the order of my products.", "f1": 0.5934065934065934, "judge": 0.8636129955575295}
+{"system": "new", "question": "I need help setting up an email for website messages to go to instead of mine.", "f1": 0.31137724550898205, "judge": 0.08062562788319745}
+{"system": "new", "question": "How can I get a printed receipt for Wix Mobile POS.", "f1": 0.5486725663716814, "judge": 0.6949981338731314}
+{"system": "new", "question": "How can I restore some deleted products?", "f1": 0.28571428571428575, "judge": 0.15605455709793045}
+{"system": "new", "question": "Im experiencing an issue with a strangely large space between the footer and the bottom of the page that cannot be fixed.", "f1": 0.36363636363636365, "judge": 0.4799918250903}
+{"system": "new", "question": "How can I add delivery information to my product page?", "f1": 0.49214659685863876, "judge": 0.10386381891336548}
+{"system": "new", "question": "I would like to know how to set up a policy agreement checkbox during checkout in Wix Stores.", "f1": 0.3440860215053763, "judge": 0.8600123578811514}
+{"system": "new", "question": "I'm attempting to redesign the product page of my Wix Store. I need guidance on customizing the layout, image display & button text.", "f1": 0.4533333333333333, "judge": 0.1458680111217494}
+{"system": "new", "question": "Im having trouble applying a 50% off coupon in Wix Stores. Its not applying the discount, and I need assistance with this issue.", "f1": 0.33175355450236965, "judge": 0.7623828702414156}
+{"system": "new", "question": "Im having trouble removing the collapsible text in the Wix Editor. I need help with identifying the Layers icon.", "f1": 0.19310344827586204, "judge": 0.3409363954728897}
+{"system": "new", "question": "How do I sync the hotel app with my calendars ical link to allow visitors to book available dates on my site?", "f1": 0.3933054393305439, "judge": 0.15593629713596288}
+{"system": "new", "question": "How can I set up an automation for a clients birthday to send an email offering a free class?", "f1": 0.10052910052910052, "judge": 0.6651183817036355}
+{"system": "new", "question": "Im using the Wix website editor and Im experiencing free space on the edges of my site on larger screens. I need to understand why this is happening and how to correct it.", "f1": 0.16560509554140126, "judge": 0.13089936321446005}
+{"system": "new", "question": "How can I make my image fit in the space correctly on my homepage in Wix Editor?", "f1": 0.3307086614173228, "judge": 0.2844577782031362}
+{"system": "new", "question": "How can I get a refund for a renewal payment I did not want to renew?", "f1": 0.05970149253731343, "judge": 0.11398131546853832}
+{"system": "new", "question": "not getting notifications when store orders are placed", "f1": 0.2608695652173913, "judge": 0.21192685214170837}
+{"system": "new", "question": "how to change search bar from tile to description", "f1": 0.06896551724137931, "judge": 0.1335493446630866}
+{"system": "new", "question": "How can I allow users to enter the amount they want to pay on my Wix website?", "f1": 0.4050632911392405, "judge": 0.04493510283187137}
+{"system": "new", "question": "I would like to cancel my premium membership and get a refund", "f1": 0.08988764044943821, "judge": 0.2103760918709092}
+{"system": "new", "question": "I need help adding a picture to my lightbox background", "f1": 0.4615384615384615, "judge": 0.29493144374601554}
+{"system": "new", "question": "how to cancel a Wix Premium plan", "f1": 0.6829268292682927, "judge": 0.6556986707114179}
+{"system": "new", "question": "I am unable to manually add a site member to a private group on the Wix dashboard without sending an invitation. I tried making the group public temporarily and adding the member, but it did not work.", "f1": 0.24074074074074073, "judge": 0.09276803143449647}
+{"system": "new", "question": "can I get a refund on the domain", "f1": 0.1176470588235294, "judge": 0.16607328035790533}
+{"system": "new", "question": "how to handle multiple bookings for same registrant", "f1": 0.6857142857142857, "judge": 0.5725391849007845}
+{"system": "new", "question": "is there no way to get a domain name and set up a simple website for free", "f1": 0.3835616438356165, "judge": 0.4412240678814232}
+{"system": "new", "question": "Can I use last year's tax return for the verification process of my Wix Payments account until I receive the letter of determination from the IRS?", "f1": 0.0303030303030303, "judge": 0.035355236942616414}
+{"system": "new", "question": "How can I forward a domain I purchased to a specific page on my existing domain?", "f1": 0.36170212765957455, "judge": 0.2827342301186977}
+{"system": "new", "question": "how to remove one seat from Google Workspace and update billing", "f1": 0.3846153846153846, "judge": 0.14145106102028956}
+{"system": "new", "question": "how to direct a Wix domain back to a Wix site from Squarespace", "f1": 0.05263157894736841, "judge": 0.2288545130362488}
+{"system": "new", "question": "What are the refund policies for domain purchases?", "f1": 0.12, "judge": 0.06909524663153746}
+{"system": "new", "question": "how can i connect google reviews to website", "f1": 0.5454545454545455, "judge": 0.8140014239606317}
+{"system": "new", "question": "i want to transfer my google workspace account from wix to myself", "f1": 0.4477611940298507, "judge": 0.09252346304128828}
+{"system": "new", "question": "How can I change my Premium plan on Wix?", "f1": 0.5346534653465346, "judge": 0.2809788102756064}
+{"system": "new", "question": "I want to use a button that people can click and it will reveal info without linking to another page", "f1": 0.29629629629629634, "judge": 0.05557061995325214}
+{"system": "new", "question": "How can I make my booking hours live for the public on my site?", "f1": 0.20833333333333331, "judge": 0.22801534450613858}
+{"system": "new", "question": "Is domain privacy included in the price of purchasing the domain and the yearly charge?", "f1": 0.2978723404255319, "judge": 0.7961248737681316}
+{"system": "new", "question": "I need help getting an extension on my payment date for my Wix premium subscription", "f1": 0.14814814814814814, "judge": 0.14742762205590026}
+{"system": "new", "question": "how do I unsync and resync my Google Calendar with Wix Bookings", "f1": 0.577319587628866, "judge": 0.1299276527056375}
+{"system": "new", "question": "how to cancel premium", "f1": 0.5753424657534247, "judge": 0.5273658057112128}
+{"system": "new", "question": "how do you scroll sections over other sections", "f1": 0.2820512820512821, "judge": 0.22279616408970926}
+{"system": "new", "question": "do you provide SEO services to websites not hosted on Wix", "f1": 0.4666666666666667, "judge": 0.43788050181345395}
+{"system": "new", "question": "how can I download all my ebooks as digital products from my Wix Store", "f1": 0.3440860215053763, "judge": 0.02530071910704087}
+{"system": "new", "question": "How can I remove my credit card information entirely from my Wix account?", "f1": 0.5405405405405405, "judge": 0.8709338888150489}
+{"system": "new", "question": "how to report someone infringing on copyright", "f1": 0.16129032258064516, "judge": 0.4538356511495777}
+{"system": "new", "question": "Why is the UI in the tutorial different from mine, and what is the Wix Studio Editor?", "f1": 0.3404255319148936, "judge": 0.13968443430407004}
+{"system": "new", "question": "How can I preview my dynamic pages and see how they connect to the buttons?", "f1": 0.2916666666666667, "judge": 0.46325349280282535}
+{"system": "new", "question": "I bought two domains I want to cancel one of them", "f1": 0.6170212765957447, "judge": 0.9177497123450027}
+{"system": "new", "question": "can you change the text for the service descriptions", "f1": 0.43137254901960786, "judge": 0.3874283122246605}
+{"system": "new", "question": "Why is the video not playing sound even when sound is enabled?", "f1": 0.22988505747126434, "judge": 0.17658851044754095}
+{"system": "new", "question": "how can i delete a copy site", "f1": 0.5151515151515151, "judge": 0.3766151501658166}
+{"system": "new", "question": "how to add a card to Wix account", "f1": 0.5, "judge": 0.9717425116736812}
+{"system": "new", "question": "how can I switch from AI-generated site to custom", "f1": 0.3880597014925373, "judge": 0.17424829083906745}
+{"system": "new", "question": "What will I lose from moving from a Business plan to a Core plan?", "f1": 0.21686746987951808, "judge": 0.04353355914504843}
+{"system": "new", "question": "how to edit the book a room", "f1": 0.46376811594202894, "judge": 0.5473175212417112}
+{"system": "new", "question": "how to update my last name in Wix bills and domain contact information", "f1": 0.4418604651162791, "judge": 0.1092820663427049}
+{"system": "new", "question": "i want to cancel my domain but i am unable to do it", "f1": 0.3883495145631068, "judge": 0.18016773699028624}
+{"system": "new", "question": "how to get the same view for mobile and desktop website", "f1": 0.4788732394366197, "judge": 0.08797028853258043}
+{"system": "new", "question": "how can I update the payment method for my premium plan after being charged on the wrong credit card", "f1": 0.5897435897435898, "judge": 0.9268425881376411}
+{"system": "new", "question": "Why is VAT not included on my Wix bill in the UAE?", "f1": 0.38596491228070173, "judge": 0.1679079508616967}
+{"system": "new", "question": "how to apply an upgraded plan to the correct domain", "f1": 0.3170731707317073, "judge": 0.049342561977379934}
+{"system": "new", "question": "How can I access analytics as a collaborator on a Wix site?", "f1": 0.19277108433734938, "judge": 0.37805343768639}
+{"system": "new", "question": "how to edit texts of each language on a Wix site", "f1": 0.4210526315789473, "judge": 0.5875781921552266}
+{"system": "new", "question": "how to stop email notifications for bookings even after turning them off", "f1": 0.16666666666666669, "judge": 0.4439028085033118}

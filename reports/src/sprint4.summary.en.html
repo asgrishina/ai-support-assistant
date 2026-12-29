@@ -1,0 +1,10 @@
+<h2>Key results</h2>
+<ul>
+  <li><b>The assistant is now a complete service.</b> It has a web page for customers, tickets for the support team, a dashboard and alerts. Two commands start it.</li>
+  <li><b>One laptop serves about 5 customers per minute.</b> In the test of a normal hour, all {{normal_ok}} customers got an answer. Half of them waited less than {{normal_s}} s.</li>
+  <li><b>A rush does not stop the service.</b> It refused {{rush_refused}} of {{rush_n}} customers at once. The others waited less than {{rush_max}} s.</li>
+  <li><b>A queue is better than threads.</b> We tested 60 customers at the same time with a simulated model. A ticket now needs less than 0.1 s instead of {{ticket_old}} s. The price is that the service refuses {{threads_busy}} of the 60 customers at once.</li>
+  <li><b>More parallel work helps less than we expected.</b> Two parallel answers increase the capacity by {{gain_2}} %. Four parallel answers bring almost nothing more. The main reason is probably that the model spends about half of its time on reading.</li>
+  <li><b>Each failure gives a clear reply.</b> We stopped the database, the model server and the service. The customer always gets a way to a person, or a message that there is no connection.</li>
+</ul>
+<p>This sprint makes the assistant stable, but not smarter. The quality of its answers is the same as in Sprint 3, so it still needs people behind it. No real customer has used it yet.</p>

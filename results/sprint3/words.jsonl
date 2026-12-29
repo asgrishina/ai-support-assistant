@@ -1,0 +1,90 @@
+{"label": "rag", "question": "Connect my domain to external site", "word": "yes"}
+{"label": "agent", "question": "Connect my domain to external site", "word": "yes"}
+{"label": "team", "question": "Connect my domain to external site", "word": "yes"}
+{"label": "rag", "question": "how long will it take to approve my number after I resubmit my registration", "word": "no"}
+{"label": "agent", "question": "how long will it take to approve my number after I resubmit my registration", "word": "no"}
+{"label": "team", "question": "how long will it take to approve my number after I resubmit my registration", "word": "no"}
+{"label": "rag", "question": "What should I do if I'm having issues making a payment for a Wix service?", "word": "yes"}
+{"label": "agent", "question": "What should I do if I'm having issues making a payment for a Wix service?", "word": "yes"}
+{"label": "team", "question": "What should I do if I'm having issues making a payment for a Wix service?", "word": "yes"}
+{"label": "rag", "question": "If I cancel my subscription will I get a refund, like Wordpress does?", "word": "no"}
+{"label": "agent", "question": "If I cancel my subscription will I get a refund, like Wordpress does?", "word": "no"}
+{"label": "team", "question": "If I cancel my subscription will I get a refund, like Wordpress does?", "word": "no"}
+{"label": "rag", "question": "Can we update both GST rates according to the product in Wix Stores?", "word": "no"}
+{"label": "agent", "question": "Can we update both GST rates according to the product in Wix Stores?", "word": "no"}
+{"label": "team", "question": "Can we update both GST rates according to the product in Wix Stores?", "word": "no"}
+{"label": "rag", "question": "how long does it take for my website to go live/be accessible?", "word": "no"}
+{"label": "agent", "question": "how long does it take for my website to go live/be accessible?", "word": "no"}
+{"label": "team", "question": "how long does it take for my website to go live/be accessible?", "word": "no"}
+{"label": "rag", "question": "How can I redirect users to the website language based on their geographic location?", "word": "no"}
+{"label": "agent", "question": "How can I redirect users to the website language based on their geographic location?", "word": "no"}
+{"label": "team", "question": "How can I redirect users to the website language based on their geographic location?", "word": "no"}
+{"label": "rag", "question": "how to remove a gap on the mobile site version between the logo and elements below it", "word": "no"}
+{"label": "agent", "question": "how to remove a gap on the mobile site version between the logo and elements below it", "word": "no"}
+{"label": "team", "question": "how to remove a gap on the mobile site version between the logo and elements below it", "word": "no"}
+{"label": "rag", "question": "how to insert images in a slide", "word": "no"}
+{"label": "agent", "question": "how to insert images in a slide", "word": "no"}
+{"label": "team", "question": "how to insert images in a slide", "word": "no"}
+{"label": "rag", "question": "can i temporarily unpublish my website and stop billing, then access it later", "word": "no"}
+{"label": "agent", "question": "can i temporarily unpublish my website and stop billing, then access it later", "word": "no"}
+{"label": "team", "question": "can i temporarily unpublish my website and stop billing, then access it later", "word": "no"}
+{"label": "rag", "question": "Can you offer me any discounts for Wix hosting?", "word": "no"}
+{"label": "agent", "question": "Can you offer me any discounts for Wix hosting?", "word": "no"}
+{"label": "team", "question": "Can you offer me any discounts for Wix hosting?", "word": "no"}
+{"label": "rag", "question": "how can I renew my Premium plan subscription and get a new invoice for a refund error", "word": "no"}
+{"label": "agent", "question": "how can I renew my Premium plan subscription and get a new invoice for a refund error", "word": "no"}
+{"label": "team", "question": "how can I renew my Premium plan subscription and get a new invoice for a refund error", "word": "no"}
+{"label": "rag", "question": "how can I find my domain information purchased from Wix", "word": "yes"}
+{"label": "agent", "question": "how can I find my domain information purchased from Wix", "word": "no"}
+{"label": "team", "question": "how can I find my domain information purchased from Wix", "word": "no"}
+{"label": "rag", "question": "how can I reduce the price of a one-time payment plan", "word": "no"}
+{"label": "agent", "question": "how can I reduce the price of a one-time payment plan", "word": "no"}
+{"label": "team", "question": "how can I reduce the price of a one-time payment plan", "word": "no"}
+{"label": "rag", "question": "how can I rename my existing Wix site", "word": "no"}
+{"label": "agent", "question": "how can I rename my existing Wix site", "word": "no"}
+{"label": "team", "question": "how can I rename my existing Wix site", "word": "no"}
+{"label": "rag", "question": "how to delete an entire Wix site", "word": "no"}
+{"label": "agent", "question": "how to delete an entire Wix site", "word": "no"}
+{"label": "team", "question": "how to delete an entire Wix site", "word": "no"}
+{"label": "rag", "question": "need to purchase another email address from Wix", "word": "no"}
+{"label": "agent", "question": "need to purchase another email address from Wix", "word": "no"}
+{"label": "team", "question": "need to purchase another email address from Wix", "word": "no"}
+{"label": "rag", "question": "how to disconnect a Google Developer account from a Wix mobile app", "word": "no"}
+{"label": "agent", "question": "how to disconnect a Google Developer account from a Wix mobile app", "word": "no"}
+{"label": "team", "question": "how to disconnect a Google Developer account from a Wix mobile app", "word": "no"}
+{"label": "rag", "question": "How to shorten or narrow a hover box and make a slanted text box horizontal in Wix Editor", "word": "no"}
+{"label": "agent", "question": "How to shorten or narrow a hover box and make a slanted text box horizontal in Wix Editor", "word": "no"}
+{"label": "team", "question": "How to shorten or narrow a hover box and make a slanted text box horizontal in Wix Editor", "word": "no"}
+{"label": "rag", "question": "How can I save a lightbox for next year?", "word": "no"}
+{"label": "agent", "question": "How can I save a lightbox for next year?", "word": "no"}
+{"label": "team", "question": "How can I save a lightbox for next year?", "word": "no"}
+{"label": "rag", "question": "how do I connect my existing business email to my website", "word": "no"}
+{"label": "agent", "question": "how do I connect my existing business email to my website", "word": "no"}
+{"label": "team", "question": "how do I connect my existing business email to my website", "word": "no"}
+{"label": "rag", "question": "how to take my site off live", "word": "no"}
+{"label": "agent", "question": "how to take my site off live", "word": "no"}
+{"label": "team", "question": "how to take my site off live", "word": "no"}
+{"label": "rag", "question": "How can I add an MX record to Wix for a domain connected via name servers?", "word": "no"}
+{"label": "agent", "question": "How can I add an MX record to Wix for a domain connected via name servers?", "word": "no"}
+{"label": "team", "question": "How can I add an MX record to Wix for a domain connected via name servers?", "word": "no"}
+{"label": "rag", "question": "how to change on checkout page the telephone number that customer is putting", "word": "no"}
+{"label": "agent", "question": "how to change on checkout page the telephone number that customer is putting", "word": "no"}
+{"label": "team", "question": "how to change on checkout page the telephone number that customer is putting", "word": "no"}
+{"label": "rag", "question": "how to reconnect a domain without affecting email after accidentally changing the CNAME record", "word": "no"}
+{"label": "agent", "question": "how to reconnect a domain without affecting email after accidentally changing the CNAME record", "word": "no"}
+{"label": "team", "question": "how to reconnect a domain without affecting email after accidentally changing the CNAME record", "word": "no"}
+{"label": "rag", "question": "how do I move the language bar on mobile view", "word": "no"}
+{"label": "agent", "question": "how do I move the language bar on mobile view", "word": "no"}
+{"label": "team", "question": "how do I move the language bar on mobile view", "word": "no"}
+{"label": "rag", "question": "how to double-check that my website is pointing correctly", "word": "no"}
+{"label": "agent", "question": "how to double-check that my website is pointing correctly", "word": "no"}
+{"label": "team", "question": "how to double-check that my website is pointing correctly", "word": "no"}
+{"label": "rag", "question": "i want to change my plan", "word": "no"}
+{"label": "agent", "question": "i want to change my plan", "word": "no"}
+{"label": "team", "question": "i want to change my plan", "word": "no"}
+{"label": "rag", "question": "Can I get a refund for the domain I purchased yesterday?", "word": "no"}
+{"label": "agent", "question": "Can I get a refund for the domain I purchased yesterday?", "word": "no"}
+{"label": "team", "question": "Can I get a refund for the domain I purchased yesterday?", "word": "no"}
+{"label": "rag", "question": "how can I downgrade my email plan and pay for one email instead of two", "word": "no"}
+{"label": "agent", "question": "how can I downgrade my email plan and pay for one email instead of two", "word": "no"}
+{"label": "team", "question": "how can I downgrade my email plan and pay for one email instead of two", "word": "no"}

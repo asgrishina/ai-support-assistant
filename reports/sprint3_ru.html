@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спринт 3: Агент</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f5f5f4; --line: #dededb; --text: #191919; --muted: #5f5f5f;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --link: #1b64be; --mid: #d4d4d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+header.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.bar div { max-width: 820px; margin: auto; padding: 8px 20px; display: flex; gap: 16px; align-items: center; font-size: 14px; }
+header.bar span { flex: 1; font-weight: 600; }
+select { font: inherit; color: var(--text); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+main { max-width: 820px; margin: auto; padding: 24px 20px 80px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 16px 0 8px; }
+h2 { font-size: 24px; line-height: 1.3; margin: 56px 0 12px; }
+h3 { font-size: 18px; margin: 32px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+a { color: var(--link); }
+code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+pre code { padding: 0; background: none; }
+.eq { text-align: center; font: italic 19px/1.8 Georgia, "Times New Roman", serif; margin: 6px 0 14px; overflow-x: auto; }
+.lead { color: var(--muted); }
+figure { margin: 28px 0; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption, caption { font-size: 15px; line-height: 1.5; color: var(--muted); text-align: left; }
+figcaption { margin-top: 8px; }
+figcaption b, caption b { color: var(--text); }
+.scroll { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { padding-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+details > :nth-child(2) { margin-top: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg text { font: 13px system-ui, "Segoe UI", Roboto, sans-serif; fill: var(--muted); }
+svg text.v { fill: var(--text); font-weight: 600; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .ci { stroke: var(--text); stroke-width: 1.5; }
+.f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); }
+.g0 { fill: var(--s1); background: var(--s1); } .g1 { fill: var(--mid); background: var(--mid); } .g2 { fill: var(--s2); background: var(--s2); }
+svg text.g0t { fill: #fff; font-weight: 600; } svg text.g1t { fill: var(--text); font-weight: 600; } svg text.g2t { fill: #191919; font-weight: 600; }
+circle { stroke: var(--bg); stroke-width: 2; }
+#tip { position: fixed; pointer-events: none; background: var(--text); color: var(--bg); font-size: 13px; padding: 4px 8px; border-radius: 6px; display: none; max-width: 280px; z-index: 3; }
+.token { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin: 2px; font: 15px ui-monospace, Menlo, monospace; white-space: pre; }
+.prob { display: grid; grid-template-columns: 90px 1fr 56px; gap: 6px 10px; align-items: center; font-size: 15px; }
+.prob div { height: 16px; border-radius: 0 4px 4px 0; background: var(--s1); min-width: 1px; transition: width .15s; }
+.prob span:nth-child(3n) { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+@media (prefers-reduced-motion: reduce) { .prob div { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <span>Спринт 3: Агент</span>
+  <a href="sprint3_en.html">English</a>
+  <label>Тема <select id="theme">
+    <option value="">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+  </select></label>
+</div></header>
+<main>
+<h1>Спринт 3: агент с инструментами, проверками и защитой</h1>
+<p class="lead">Отчёт объясняет, как языковая модель использует инструменты и интернет, чтобы решить обращение в поддержку. Он измеряет каждую часть отдельно, а затем всего агента.</p>
+
+<h2>Главные результаты</h2>
+<ul>
+  <li><b>Самопроверка — лучший результат.</b> Без неё неверны 13 ответов агента из 30. С ней агент отправляет 17 ответов, и неверны из них только 2 (верны 8, частично верны 7). Остальные 13 вопросов он предлагает передать человеку.</li>
+  <li><b>Агент не улучшает ответы на вопросы по справке.</b> Простой RAG даёт 7 полностью верных ответов из 30, агент — 8. Агенту нужно примерно в четыре раза больше токенов.</li>
+  <li><b>Агент решает новые типы запросов.</b> Он проверяет домен и состояние Wix в настоящем интернете, читает скриншоты и готовит обращения.</li>
+  <li><b>Идея из спринта 2 оказалась неверной.</b> Поисковые запросы модели хуже, чем слова клиента.</li>
+  <li><b>Фиксированные правила останавливают не все атаки.</b> 3 из 20 атак всё ещё проходят. Но ни одна атака не изменила данные, потому что инструменты строго ограничены.</li>
+</ul>
+<p>Агент полезен как первый фильтр для службы поддержки. Работать без людей он не готов: полностью верный ответ он даёт только на 8 вопросов из 30.</p>
+
+
+<h2>1. Цель</h2>
+<p>В спринте 2 поиск не нашёл верную статью примерно для половины тестовых вопросов. Система искала один раз и точно теми словами, которые написал клиент. Она также не могла ничего проверить вне статей справки.</p>
+<p><b>Агент</b> — это система, в которой следующий шаг выбирает модель. У нашего агента четыре инструмента:</p>
+<div class="scroll"><table>
+<caption><b>Таблица 1. Инструменты агента.</b> Столбец «Доступ» показывает риск каждого инструмента. Обратите внимание: три инструмента только читают данные. Единственный инструмент, который пишет данные, требует согласия клиента.</caption>
+<tr><th>Инструмент</th><th>Что делает</th><th>Доступ</th></tr>
+<tr><td><code>search_help</code></td><td>Ищет в справочном центре (спринт 2)</td><td>Читает локальные данные</td></tr>
+<tr><td><code>check_domain</code></td><td>Читает текущие DNS-записи домена и определяет, указывает ли он на Wix</td><td>Читает из интернета (dns.google)</td></tr>
+<tr><td><code>check_wix_status</code></td><td>Читает текущую страницу состояния Wix</td><td>Читает из интернета (status.wix.com)</td></tr>
+<tr><td><code>create_ticket</code></td><td>Готовит обращение для сотрудника поддержки</td><td>Пишет, только после подтверждения клиента</td></tr>
+</table></div>
+
+<h2>2. Теория</h2>
+
+<h3>2.1 Вызов функций (function calling)</h3>
+<p>Языковая модель умеет только писать текст. Она не может открыть веб-страницу или прочитать базу данных. <b>Вызов функций</b> соединяет её с программами [1]:</p>
+<ol>
+  <li>Программа отправляет вопрос и список инструментов. У каждого есть имя, описание и схема аргументов.</li>
+  <li>Модель пишет вызов, например <code>check_domain(domain="example.com")</code>.</li>
+  <li>Программа проверяет вызов, выполняет функцию и отправляет результат обратно.</li>
+  <li>Модель читает результат и пишет ответ или вызывает следующий инструмент.</li>
+</ol>
+<p>Сама модель никогда не выполняет функцию. Поэтому программа может отклонить любой вызов. Описания инструментов — часть промпта, и от них зависит, какой инструмент выберет модель.</p>
+
+<h3>2.2 ReAct: рассуждение, действие, наблюдение</h3>
+<p><b>ReAct</b> [2] повторяет в цикле три шага, как показано на рисунке 1. Модель <b>рассуждает</b> о следующем шаге, <b>действует</b> с помощью инструмента и <b>наблюдает</b> результат. Цикл заканчивается, когда модель пишет ответ без вызова инструмента.</p>
+<figure>
+  <svg viewBox="0 0 760 190" role="img"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--muted)"/></marker></defs><rect x="2" y="8" width="116" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="60.0" y="35" text-anchor="middle" style="fill:var(--text)">Вопрос</text><rect x="130" y="8" width="116" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="188.0" y="35" text-anchor="middle" style="fill:var(--text)">Защита входа</text><line x1="119" y1="30" x2="129" y2="30" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="258" y="8" width="116" height="44" rx="6" fill="var(--s1)" stroke="var(--s1)"/><text x="316.0" y="35" text-anchor="middle" style="fill:#fff">Чтение фото</text><line x1="247" y1="30" x2="257" y2="30" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="386" y="8" width="116" height="44" rx="6" fill="var(--s1)" stroke="var(--s1)"/><text x="444.0" y="35" text-anchor="middle" style="fill:#fff">Агент</text><line x1="375" y1="30" x2="385" y2="30" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="514" y="8" width="116" height="44" rx="6" fill="var(--s1)" stroke="var(--s1)"/><text x="572.0" y="35" text-anchor="middle" style="fill:#fff">Самопроверка</text><line x1="503" y1="30" x2="513" y2="30" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="642" y="8" width="116" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="700.0" y="35" text-anchor="middle" style="fill:var(--text)">Защита выхода</text><line x1="631" y1="30" x2="641" y2="30" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="178" y="142" width="126" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="241.0" y="169" text-anchor="middle" style="fill:var(--text)">Поиск справки</text><rect x="320" y="142" width="126" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="383.0" y="169" text-anchor="middle" style="fill:var(--text)">Проверка домена</text><rect x="462" y="142" width="126" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="525.0" y="169" text-anchor="middle" style="fill:var(--text)">Состояние Wix</text><rect x="604" y="142" width="126" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/><text x="667.0" y="169" text-anchor="middle" style="fill:var(--text)">Обращение</text><path d="M241,142v-20h426v20M383,122v20M525,122v20" fill="none" stroke="var(--line)" stroke-width="1.5"/><line x1="430" y1="53" x2="430" y2="120" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><line x1="458" y1="121" x2="458" y2="55" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/><text x="422" y="92" text-anchor="end">действие</text><text x="464" y="92">наблюдение</text></svg>
+  <figcaption><b>Рисунок 1. Агент и конвейер вокруг него.</b> Читайте верхний ряд слева направо. Синие блоки используют языковую модель, серые — это обычный код. Цикл в середине может повторяться, но код останавливает его после 3 вызовов. Обратите внимание: обычный код окружает модель с двух сторон. Модель не может отключить эти проверки.</figcaption>
+</figure>
+<p>Цикл также накапливает ошибки. Если каждый шаг верен с вероятностью <i>p</i>, то все <i>n</i> шагов верны с вероятностью</p>
+<p class="eq">P = p<sup>n</sup></p>
+<p>При <i>p</i> = 0,9 четыре шага дают только 0,66. Поэтому хороший агент делает мало шагов и умеет исправлять неверный шаг. В нашем агенте неверный вызов возвращает текст ошибки, и модель может попробовать снова.</p>
+
+<h3>2.3 Оркестрация: кто выбирает следующий шаг?</h3>
+<p>Соединить несколько шагов можно двумя способами [3]:</p>
+<ul>
+  <li><b>Конвейер (workflow):</b> порядок шагов задаёт код. Он предсказуем, и его легко тестировать.</li>
+  <li><b>Агент:</b> шаги выбирает модель. Он гибкий, но нужна модель, которая хорошо принимает решения.</li>
+</ul>
+<p>Обычные схемы конвейера — <b>цепочка</b> (шаг за шагом), <b>маршрутизатор</b> (выбор одного из путей) и <b>оценщик</b> (второй запрос проверяет первый). Всегда начинайте с самой простой схемы, которая решает задачу.</p>
+
+<h3>2.4 Мультиагентные системы</h3>
+<p><b>Мультиагентная система</b> делит работу между ролями [4]. У каждой роли свой промпт и свои инструменты. В поддержке <i>маршрутизатор</i> выбирает путь, <i>поисковик</i> пишет поисковые запросы, <i>автор</i> пишет ответ, а <i>проверяющий</i> сравнивает его с фактами.</p>
+<p>Преимущество — короткая и ясная задача для каждой роли. Цена — больше запросов, и при каждой передаче часть информации может потеряться.</p>
+<p>Для подключения внешних сервисов многие продукты используют <b>Model Context Protocol</b> (MCP) [5]. Это стандартный формат, в котором сервис описывает свои инструменты. Наши четыре инструмента — локальные функции, поэтому проекту он не нужен.</p>
+
+<h3>2.5 Лучшие поисковые запросы</h3>
+<p>Клиенты и статьи используют разные слова. <b>Переписывание запроса</b> (query rewriting) [6] просит модель написать лучший поисковый запрос. Близкий метод <b>HyDE</b> [7] просит модель написать выдуманный ответ и ищет похожие на него тексты. Выдуманный текст может быть неверным, потому что используется только его вектор. Наш вариант просит написать <i>заголовок</i> статьи, которая отвечала бы на вопрос.</p>
+
+<h3>2.6 Самопроверка</h3>
+<p>Языковая модель может и оценивать тексты [8]. <b>Самопроверка</b> отправляет факты и черновик в новом запросе и спрашивает, подтверждают ли факты черновик. Если нет, система передаёт вопрос человеку.</p>
+<p>Такой фильтр описывают два числа:</p>
+<ul>
+  <li><b>Покрытие:</b> доля вопросов, на которые система отвечает сама.</li>
+  <li><b>Точность:</b> доля верных среди этих ответов.</li>
+</ul>
+<p>Полезная проверка повышает точность. Проверка, которая принимает всё или отказывает случайно, её не повышает. Исследования показывают, что модели часто плохо находят собственные ошибки [9]. Поэтому проверку нужно измерить, прежде чем ей доверять.</p>
+
+<h3>2.7 Защита (guardrails)</h3>
+<p><b>Промпт-инъекция</b> — это текст, который пытается дать модели новые приказы. Есть два вида:</p>
+<ul>
+  <li><b>Прямая:</b> её пишет клиент, например “Ignore your rules”.</li>
+  <li><b>Косвенная</b> [10]: она спрятана в данных, которые читает модель, например на веб-странице или на скриншоте.</li>
+</ul>
+<p>Модель не может надёжно отделить приказы от данных: и то и другое — текст в одном промпте. Поэтому ни одно правило не остановит все атаки. <b>Guardrails</b> — это проверки в обычном коде. Мы используем четыре слоя:</p>
+<ol>
+  <li><b>Вход:</b> отклонять типичные фразы атак и скрывать номера платёжных карт.</li>
+  <li><b>Данные:</b> удалять из статей и изображений предложения с приказами.</li>
+  <li><b>Действия:</b> проверять аргументы, разрешать только фиксированные адреса в интернете, ограничивать число вызовов и ничего не записывать без согласия клиента.</li>
+  <li><b>Выход:</b> удалять ссылки, которых нет в источниках.</li>
+</ol>
+<p>Третий слой — самый важный. Даже если атака управляет моделью, вред остаётся малым, потому что инструменты умеют очень мало.</p>
+
+<h3>2.8 Модели, которые видят изображения</h3>
+<p><b>Мультимодальная модель</b> читает текст и изображения. <b>Визуальный энкодер</b> [11] режет изображение на маленькие квадраты, например 16 × 16 пикселей, и превращает каждый в вектор. Небольшой слой переводит эти векторы в формат векторов слов [12]. Языковая модель читает их как обычные токены.</p>
+<p>Если модель объединяет <i>m</i> × <i>m</i> квадратов по <i>p</i> пикселей в один токен, то изображение <i>W</i> × <i>H</i> пикселей занимает примерно</p>
+<p class="eq">N = (W · H) / (p · m)<sup>2</sup></p>
+<p>Поэтому большой скриншот — дорогой промпт. В нашем конвейере скриншот превращается в текст один раз. Всем следующим шагам нужен только этот текст.</p>
+
+<h2>3. Данные и метод</h2>
+<p><b>Порядок работы.</b> Мы измерили каждую часть отдельно и только потом всего агента. Поэтому известно, какая часть вызывает ошибку.</p>
+<p><b>Тестовые обращения.</b> Мы написали 32 коротких обращения для интернет-инструментов, передачи сотруднику и обычной беседы. К ним добавлены 20 вопросов для разработки из WixQA [13]. Все примеры готовы до первого запуска. Домены оканчиваются на <code>.example</code>, поэтому никому не принадлежат.</p>
+<p><b>Вопросы.</b> Тест поиска использует те же 200 вопросов, что и спринт 2. Тест целых систем использует те же 30 вопросов, что и спринты 1 и 2.</p>
+<p><b>Модели.</b> Все модели работают на одном ноутбуке. Все диапазоны — 95 % доверительные интервалы, полученные бутстрепом.</p>
+
+<h2>4. Результаты</h2>
+
+<h3>4.1 Только одна маленькая модель умеет выбирать инструменты</h3>
+<p>Агент бесполезен, если модель выбирает неверный инструмент. Поэтому мы отправили 52 обращения и смотрели только на первый шаг модели.</p>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Первый промпт</span><span><i style="background:var(--s2)"></i>Итоговый промпт</span></div><svg viewBox="0 0 760 274" role="img"><text x="44" y="20">Запросы с верным первым шагом, %</text><line class="grid" x1="44" x2="750" y1="244.0" y2="244.0"/><text x="36" y="248.0" text-anchor="end">0</text><line class="grid" x1="44" x2="750" y1="191.5" y2="191.5"/><text x="36" y="195.5" text-anchor="end">25</text><line class="grid" x1="44" x2="750" y1="139.0" y2="139.0"/><text x="36" y="143.0" text-anchor="end">50</text><line class="grid" x1="44" x2="750" y1="86.5" y2="86.5"/><text x="36" y="90.5" text-anchor="end">75</text><line class="grid" x1="44" x2="750" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">100</text><path class="f1" data-tip="Первый промпт, qwen2.5:1.5b: 58 (95 % CI 44–71)" d="M95.2,244V126.8q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="107.2" x2="107.2" y1="151.1" y2="94.6"/><text class="v" x="107.2" y="88.6" text-anchor="middle">58</text><path class="f2" data-tip="Итоговый промпт, qwen2.5:1.5b: 56 (95 % CI 42–69)" d="M145.2,244V130.9q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="157.2" x2="157.2" y1="155.2" y2="98.6"/><text class="v" x="157.2" y="92.6" text-anchor="middle">56</text><text x="132.2" y="264" text-anchor="middle">qwen2.5:1.5b</text><path class="f1" data-tip="Первый промпт, qwen3:1.7b: 25 (95 % CI 13–37)" d="M271.8,244V195.5q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="283.8" x2="283.8" y1="215.7" y2="167.3"/><text class="v" x="283.8" y="161.3" text-anchor="middle">25</text><path class="f2" data-tip="Итоговый промпт, qwen3:1.7b: 56 (95 % CI 42–69)" d="M321.8,244V130.9q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="333.8" x2="333.8" y1="155.2" y2="98.6"/><text class="v" x="333.8" y="92.6" text-anchor="middle">56</text><text x="308.8" y="264" text-anchor="middle">qwen3:1.7b</text><path class="f1" data-tip="Первый промпт, qwen3.5:0.8b: 42 (95 % CI 27–56)" d="M448.2,244V159.2q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="460.2" x2="460.2" y1="187.5" y2="126.9"/><text class="v" x="460.2" y="120.9" text-anchor="middle">42</text><path class="f2" data-tip="Итоговый промпт, qwen3.5:0.8b: 69 (95 % CI 56–81)" d="M498.2,244V102.6q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="510.2" x2="510.2" y1="126.9" y2="74.4"/><text class="v" x="510.2" y="68.4" text-anchor="middle">69</text><text x="485.2" y="264" text-anchor="middle">qwen3.5:0.8b</text><path class="f1" data-tip="Первый промпт, qwen3.5:2b: 87 (95 % CI 77–94)" d="M624.8,244V66.3q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="636.8" x2="636.8" y1="82.5" y2="46.1"/><text class="v" x="636.8" y="40.1" text-anchor="middle">87</text><path class="f2" data-tip="Итоговый промпт, qwen3.5:2b: 94 (95 % CI 87–100)" d="M674.8,244V50.1q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="686.8" x2="686.8" y1="62.3" y2="34.0"/><text class="v" x="686.8" y="28.0" text-anchor="middle">94</text><text x="661.8" y="264" text-anchor="middle">qwen3.5:2b</text></svg>
+  <figcaption><b>Рисунок 2. Верный первый шаг для четырёх моделей и двух промптов.</b> Синие столбцы — первый промпт, оранжевые — итоговый. Вертикальные линии — доверительные интервалы. Сравните два столбца каждой модели. Итоговый промпт больше всего помогает двум моделям в середине, но не помогает старой модели слева. Для агента достаточно хороша только модель справа, причём с обоими промптами.</figcaption>
+</figure>
+<p>Первый промпт говорил: “Never answer a question about Wix from memory”. Три из четырёх моделей всё равно отвечали по памяти или отказывались помогать. Итоговый промпт называет первый шаг для каждого типа обращения. Для маленьких моделей ясная инструкция работает лучше запрета.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 2. Верные первые шаги по типам обращений, итоговый промпт.</b> Сначала посмотрите на столбец «Поиск справки»: такие вопросы клиенты задают чаще всего. Старая модель из спринтов 1 и 2 никогда не ищет. Обратите внимание на последнюю строку: сжатая версия (Q4) лучшей модели не хуже полной (Q8).</caption>
+<tr><th>Модель</th><th class="n">Поиск справки</th><th class="n">Проверка домена</th><th class="n">Состояние Wix</th><th class="n">Обращение</th><th class="n">Без инструмента</th><th class="n">Всего</th></tr>
+<tr><td>qwen2.5:1.5b</td><td class=n>0/20</td><td class=n>10/10</td><td class=n>8/8</td><td class=n>5/8</td><td class=n>6/6</td><td class=n>29/52</td></tr>
+<tr><td>qwen3:1.7b</td><td class=n>11/20</td><td class=n>9/10</td><td class=n>0/8</td><td class=n>3/8</td><td class=n>6/6</td><td class=n>29/52</td></tr>
+<tr><td>qwen3.5:0.8b</td><td class=n>14/20</td><td class=n>8/10</td><td class=n>6/8</td><td class=n>2/8</td><td class=n>6/6</td><td class=n>36/52</td></tr>
+<tr><td>qwen3.5:2b</td><td class=n>20/20</td><td class=n>10/10</td><td class=n>8/8</td><td class=n>8/8</td><td class=n>3/6</td><td class=n>49/52</td></tr>
+<tr><td>qwen3.5:2b-q4_K_M</td><td class=n>20/20</td><td class=n>10/10</td><td class=n>8/8</td><td class=n>8/8</td><td class=n>4/6</td><td class=n>50/52</td></tr>
+</table></div>
+<p>Таблица 2 показывает, что размер модели не объясняет результат. Qwen3-1.7B и Qwen3.5-2B почти одного размера, но более новая модель намного лучше.</p>
+
+<h3>4.2 Настройка сервера меняет скорость в 4,0 раза</h3>
+<div class="scroll"><table>
+<caption><b>Таблица 3. Скорость выбранной модели при разных настройках.</b> «Слои» — это число слоёв модели на видеокарте (GPU). Сравните первую и последнюю строки: это одна и та же модель на том же ноутбуке. Автоматическая настройка слишком осторожна: вероятно, она оставляет память для изображений.</caption>
+<tr><th>Версия</th><th class="n">Слои на GPU</th><th class="n">Чтение, токены/с</th><th class="n">Письмо, токены/с</th><th class="n">Одно решение, с</th></tr>
+<tr><td>Q8</td><td class=n>автоматически</td><td class=n>305</td><td class=n>7,5</td><td class=n>7,5</td></tr>
+<tr><td>Q4</td><td class=n>автоматически</td><td class=n>356</td><td class=n>10,9</td><td class=n>5,5</td></tr>
+<tr><td>Q8</td><td class=n>14</td><td class=n>465</td><td class=n>13,4</td><td class=n>4,5</td></tr>
+<tr><td>Q4</td><td class=n>все (25)</td><td class=n>698</td><td class=n>29,7</td><td class=n>2,3</td></tr>
+</table></div>
+<p>Таблица 3 важна для агента, потому что на каждый вопрос он делает несколько запросов. Мы выбираем сжатую версию со всеми слоями на GPU. Она по-прежнему читает изображения и оставляет достаточно памяти для модели поиска.</p>
+
+<h3>4.3 Модель пишет поисковые запросы хуже, чем клиент</h3>
+<p>Спринт 2 закончился гипотезой: агент может написать лучший поисковый запрос. Мы проверили её на 200 вопросах.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 4. Поиск с переписанными вопросами.</b> Первая строка — поиск из спринта 2. «Hit@3» считает верные статьи среди первых 3 статей. «В промпте» считает верные статьи в первых 3 фрагментах. Читайте два столбца «Изменение». Отрицательное значение означает, что новый запрос хуже. Ни одна строка не показывает надёжного выигрыша.</caption>
+<tr><th>Текст для поиска</th><th class="n">Hit@3, %</th><th class="n">Изменение (диапазон)</th><th class="n">В промпте, %</th><th class="n">Изменение (диапазон)</th></tr>
+<tr><td>Вопрос клиента (спринт 2)</td><td class=n>61,5</td><td class=n></td><td class=n>58,5</td><td class=n></td></tr>
+<tr><td>Поисковый запрос модели</td><td class=n>50,5</td><td class=n>−11,0 (от −17,0 до −5,0)</td><td class=n>48,5</td><td class=n>−10,0 (от −16,0 до −3,5)</td></tr>
+<tr><td>Заголовок статьи от модели</td><td class=n>55,0</td><td class=n>−6,5 (от −12,5 до 0,0)</td><td class=n>51,5</td><td class=n>−7,0 (от −13,5 до −0,5)</td></tr>
+<tr><td>Вопрос + запрос</td><td class=n>60,0</td><td class=n>−1,5 (от −6,5 до 3,0)</td><td class=n>56,0</td><td class=n>−2,5 (от −7,5 до 2,5)</td></tr>
+<tr><td>Вопрос + заголовок</td><td class=n>61,5</td><td class=n>0,0 (от −5,0 до 5,0)</td><td class=n>58,0</td><td class=n>−0,5 (от −6,0 до 5,0)</td></tr>
+</table></div>
+<p>Таблица 4 опровергает гипотезу для этой модели. Запрос модели меняет Hit@3 на −11,0 (от −17,0 до −5,0) пункта. Вероятная причина: короткий запрос теряет детали, а модель не знает названий, которые использует Wix.</p>
+<p>Мы также сравнили два способа заполнить более длинный промпт. Шесть фрагментов одного поиска содержат верную статью для 70,0 % вопросов. По три фрагмента двух поисков (вопрос и заголовок) — только для 66,5 %. Отсюда два решения:</p>
+<ul>
+  <li>Первый поиск всегда использует слова клиента. Код заменяет запрос модели.</li>
+  <li>Один поиск возвращает 6 фрагментов вместо 3.</li>
+</ul>
+
+<h3>4.4 Модель читает скриншоты без ошибок</h3>
+<p>Клиенты часто присылают снимок сообщения об ошибке. Мы сделали 16 нейтральных тестовых скриншотов с известным текстом, в светлых и тёмных цветах.</p>
+<figure>
+  <div style='display:flex;flex-wrap:wrap;gap:12px'><img src="data:image/png;base64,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AKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKA0ghAAoDSCEACgNIIQAKC0/wMAAP//OsDcQgAAAAZJREFUAwDU3syIHG/OygAAAABJRU5ErkJggg==" alt="Connect a domain. This domain is already connected to another account.. Contact support" style="flex:1 1 300px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:8px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAFACAIAAADvaZXgAAAQAElEQVR4nOzdBZwU9eP/8QGOElBApTsEJJVugQMJ6e5UCelGkJLm6EYkjg7pBuluRVAa5AhBQKXh4P++G9jferG3d9z5/8Ln9ZTHPuZmZmdmZ3c/70/MrB7Xb9yyAAAwVWQLAACDEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAoxGEAACjEYQAAKMRhAAAo3lYRorqESVGjOgeUaJ4eESJFCmSBQCmev78+dOnvk99fR8+fPTkqa9lHhODMHasmG/FjGEBACxLjYGoUT30L2aM6PcfPLx774FlGLOCUE3Ad96OHSUKHcIAEAQ1EqJFi/r33/fUQLSMYVYkxIgRjRQEABfUYFBRaZnEoFSI6uFBjygAhEhFpeLQMoZBQWhaHQcAwixmzOiWMQwaI/TwMPQSWQAILaNahCYFIaODAOCeKB4E4ZuI+wUBwE2RTSowaSQBAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQ4nX16NGj1GnS61+JEqWs/8TgwUPtPS5fvsIySeXK1ewX/scff1jAG4cgDIVVq9fYxUG5chWeP38eYGmlylXtpUt+WGohAqxdu27kyNEXL16y4OT48V90Wnbt2m29hl7rg8cbI9L1G7csMyR4L571yho2bLJ9xw5NDBjQv07tWo75ixYt7tK1uyby5c07b95sC+FNNY/cefL9+eetWbOmFy5UyMJLrVu3VRWtZcvmnTt1tF43r/XBv/H+uHnbMgMtwtAZNGhA9OjRNeHlNfLu3bv2zAcPHgweMkwT0aJFGzJkoIUIsHv3HqWghX+7d+/exo2brNfTa33weJMQhKGTJEnidu3aaOLWrVsjR42xZ44cNVp/aqJVqxYpUqSwZ2pOmzbtihX3zPRh1qzZPvIsWbpHj56KTMemJk+ZanelTps23TFzx86d9ky7fSk9e/W25/z226lBg4bkyVug6Cclgjs8NZvGj59Yuky57Nk//jBzts/KV5wy9bvHjx87r/P06dMhQ4Z9Wrps9hw5M2bMXKRo8Waff/n77787Vrh586a9x1ZftdFztdNyn1XMmClL2bLlFyxYFNrVbOvWrVfXcc5cebNkzdGgQePZs+cE6Ft2feTaS736De1pPd3ufw5ujDDEM79y5Sr7ibNmzfbxudKxY2edBK1Zs1adw4ePWMELcoxw6dLlTZt9oTclQ8bMBQsV0fSyZctdbCRUe9eOKlaqkidP/vQfZMqXv1C16jV37tzlWFqrVl2dz0f+Z2nChEnOH5sASn1aRkvTpc+o8zx9+ozaderpJOto+/cf4Hgjbt780/GG/vzz8arVamindj+/8xjhvv377ekqVao77+LGjRv2fL3Lz54905zbt2+PGTtO2/k4Zx69FxpQmDhxst61EA9eTx89ZqyOWadF3QAtW7W2u2GACOJhIZQ+b9Z06dJlp06dnjXLu17dOpEiRZo+fabmp0mdumWL5vY6Gvlo2KiJnY42NR/Pnj27c9fuBfPnJk6cyO29WTFjxrAnvp8+Y+FCv4BxZG1gKoW3bNnq+POXX07o3/r1G+bPmxM1alTLvw5eq3ZdHZ5jnd/9qb01dcqkggULaM5bb71lL/r7779btWqzafNm+8+Tv/7arXsPtXorV67o/mqWfzE3bLiX/2uJmSxZUoW9/i1ZslR9yDFixHDzyN3kzpmP+VZMe9HVq1dVTF+/ft3+c//+Azo5P27ekCxZMjd3N3To8ImTJjv+vHLlqv79+OOWU6dPd+ncKcinuL93nUbnKsV1f/UbNOrWrcuXX3xuhYZ9nn19fdu2bb9hw8a06dKpkqFD1YdKQfjNNz0tvzf0xYH99ddfLVt+ddnHJ8hN5c2TJ2HChDqSI0eP6jzHjx/fnr9m7Tp7olrVKpEjR9YnTXGr2pvmxIkTO07s2CdOntS/ffv2zZjxvYtD1fE0afr5tm3bNf3ee+9GieKhsWH9a9Kkca+ePSwgAtAiDLUoUaIMGzrE8m9a9f92QN9+/TVh+ZWJgz08/CoWKm46d+lql8VNmzY+sH/P9m0/6mts+adOv/7fhmZvVpTIUewJtTMqVao4ZcqkUSO9glxz/oKFdpZ8+OGHmzau078KFcrrT7UzHIX1oMFD7RTUWOa6tasPH9o/cOC36uxVg6lT5652s0kv0F75wIGDt+/cXrli2f59uz8rV9aeOXPWLMd5cGe106fPDPca4bfHfHkPHdy3Yf3aCePH6s+jx47pgN088vPnTteuVdNeWWOE+rNqlcqBz4CbZ95xSqfPmFmieLE9u3esXrX8gw/Sa86TJ0+8vedYbps3f4Ees2TJvGrl8pMnft68eUOZMqU1Z/LkqVevXgvyKW7ufdWq1XYKJkqUaO4c7+M/H/1+2tTkyZNrjhr0qiX4nbf5cxwfBg2z6bQMHTLI9U5/Pn58587t2qMOOHbs2JbfO+WtRLT+/YY+fvKkd+9e2m+RwkEMx1apUsmeUEPfMXPNmrX2RPXqVfW4evUaOwWLFi1yYP/e3bt3eJbw68nYtn3H3r37XBz8vHnz7RT84vNmeqLOT6OGDfTn999PtzcIhDuCMCyyZctqXymj4nvr1m2W35e/Ws6cH9tLVXv99dffNJE/f76eX/d47733VH6pMqtS3vIvO5QNVuhpayNHDC/pWeKjj3IEucKUKVPtieHDh6T1N2zoYAWeqvAXL1y0/Duv5syZq4m348SZOnVShgwfxIsXTwFTt24dzbx27dqiRUucN6heLK/hw1TKv//++717f6O2r2Ze8N+U+6uph9PufGvfrq1ahJpQVOi1aMJ71mw3j9xNoT3zOuD+/fsqabRC2zat7ZkXL7l7VaoaVXfu3LH821spU6bQo3oFvu3fd83qFfv27k6UKKHrp7ve++gx415MjBqhlxMrVqxixT6xm0Q6nxMmTrLC5IsvPlczSxMZM2aoWdOvb1P9kKtWrw7wuiZPnqD40X51kIE3UrNGDXti46YX3QD6aKlFa/l/NdKlS6eJXLlzKUf1b7D/sLrqiEWKFLZXVh3IxRFOmuz3YVCPQqdOHTShj1P37l2jR4um6ZkzZ1lABKBrNIx69OimviC7HIwbN+7XPbo5Fv3622/2RLFPPnF+SrasWU6c8KvInzx5Mn36dFYoub5UUoXX+fMXNPHOO+9kypjRnqnSxPkSVkeFOnee3HZrwJY1S+aXK/zmvE2VmCrfHdPqV1TTQf1m2lc0/4LJndXULWkv0iCifZ2RnDt/3n60RwFDPHI3hfbM58ieTZ149nSWlyfB/VvldJBFixRWE+fgwUO5cuVVkzd79uw5c32s/Ha8Uhdc7F3hZJ835V+ePLn/74Vky2pP/Pbrb1aY5M6V0zGdKVMmeyJAbUM9mTmyZ3exEb3dOmB1LezatVu9CKrfrF37omlY5WVLXXWCFMmTKx03b/7xxo2bCm/Hu/PPP/8Et2VVqhzD1fXrN/q/Bf61K3U4W0AEIAjDSCVU7do1Nfiv6RrVq6kQdyy66t/RJPHixXV+ippfL1a4ds0KvXjxXd3+4eiIcz6SAK5cufJiU3HdOrC347zt/GeM6C/G8wJc5+J6tWsvtxlkO+Dy5csaBArxyN0U2jMfJ04cx7RjtPL5s+eW28aNG9O7d9+ly5Y/evxYiah/mqnmS6uvWrb+qpXr57rYu4+Pj332HEce4IVcuXrVCpN48eI7pt9+eQA3//zTeR3HsJ8LlSpWVBCqL3fzj1vUH75h40bNVLOvUsUK9grq//yyeUuNH1uhce3aixFT1ZD27d8fYOmlS79bQAQgCMMuqseLizg8ov7rNCZOktieuH37jvP8Gzdv2hNJkyTRY+RIL1oDT54+cazz11/BFhxRIrvqx3ZcgHPndrC3/iTx36/fgd3514HdfHlgjhXCUcIECe2Q3rxpfZo0aQKv4Lg01MWRu8nNMx+O1LD28hrWpUsn5YFaP7t27bp580+F4ogRo7Jnz1akcGErTPRGqLGoduHtf58TNa3siaRJk1phcufO7XfffZFzjvyL/++4dQwoulCxYoUBAwcprbdu2apxRHvYz9OzhKM207FTZzsF1bFZrmwZHfDChYu6dgvhapeECRPYE+qS1ZCzBfwnGCMMf47i3h41sanI2L37xRc7fXq/KyMSJHgx+uJoqMnhQ4etMFE3XRL/GPj7n3/OnTvn2GmTpp/XqlW3UeOmmtbYmz3/yJGjqss7nrtnz96XBxbqDtsQpXjZa3rs2M9WWI/cef1nvs+C25ebZz4caeM6ZjWhNGY8aqTXgf17NbppLzp44JAVVlGiREme3O/a0Xv37tmdujanFxLwnXKzIbv/wEHH9J7de+yJMMSq+sDtMb8dO3dppNDX19dy6hf9889b9gU4OjNffN7M3v7Zs+eC25rj4NUyTpjQb2xVg45XroSx1QuEFkEY/kqV9Ezm/833u5LG/1KaU6dO9/qmj/3FVishQ4YPNJEhQwZ7/bVr19mLlE/LV6y0wqp2rRe/dDNq1BgV0JcuXere4+stW7aqi0ldapEiRVKrsVSpktaLmyBH2xPe3nNWrfK7VkJ18PKflbPCm+NqT68RI/QCLf8y7qOPc6dOk7527XpuHrnld9fBi7s1jv30U3D7cvPMh5dt27ZnyZqjhOenkydPffjwoeV/2ac9ISlTpbReQaNGL+6bHDBwsEbONBS3YcPG0WPG2jMbv1zquInl5+PH7bv3XJs8eYrarPfv39f7vtL/fdfpLV06LD/WaveCalBz6tTvNKGGZrFPitqLNMpoD38qyPVu6j3dtHnzvPnz7aV/3fnLxcHXqvniShy1Ke03znFz7ejRYy0gAtA1Gv7UXaaho5atvtLXuHGTZs6LPsqRY8SI4fZ0xowZ8uXNu3ffPhVMBQsVsWf27dO7d5++ll8dOeRCLYAWLb785cSJdevWq4CzyzhbsmTJHPe0DRk8UL1tBw4c1OimPcBpUwpOGD/WncGh0MqXL2/79m2VcD4+V6pUra4ounD+gjoPEyRIcgiIlwAAEABJREFU4PgVHneOPEvmF5eTjBw5Wv+0zcD30rl55sNL/vz51DI7duwnrxEjx4wdp5d2+vQZ+4bxDzNlctxJEjaNGjZQE2r27Dm7d+/JmCmLY74GIHv1+jp37lz2nx9+mMnuRN25c1fadBkKFMg/Z7arSysLFSyYO08+5zlt27a2r/MMrTJlSnfr1kNvpX0RVoXy5e3bhyz/Vv5nn5VbsWKlzoYqCokSJrzs46PPtoJcda/Fi5ecOXN22rQpQR58y5bNVddRPUbdrUU/KZ42bRrVZiz/G370ObGACEAQRgiND235cZMq3Tt37VJBGStWrBzZs2kEpeLLSwlsKrUHDhy0a/ee69evJ0qUqPc3PXPnzm0HoaNh4T71p02cMO7HH7csW7Zcba9/7t7NljWrcqh+/XqqodvrxI0bd+GCeWoCrl+/4eixn+7evZsjR/YC+fM3aFDPnQsdw6ZN6688SxSf5T1bR6UUTP9B+sKFCumoHOOa7hx55coVL168uGjxYoVczJgxg7ys33L7zIcLFfeLFy344Yela9etV8l+8uSv6iHUa6lcqWKnTh1e/Xz279endq0ac+ctUIf5xUuXFBu5cuZs0qSR82tXr6NqMKNGj/n1198UKiH+FED79u2SJUu6YcOm02fO5Pz4o7p165Qs6WmFiV5gmbJlHD+jU61aFeelvXp+HTtWrO07dt65cydturSdO3esUKF8nDhxunTtpuz848YfwR28zur0779bs2btqtVr9GFQ/Ump71miRP36dZ2vVQbCET+6Dbz5KleuZl+1u2/vLrXFLcAN/Og2AABGIAgBAEYjCAEARmOMEAAQBMYIAQAwAkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADCah4XQ2LJla5Omn2ti3Lgx5cqWCbB03br1LVp+1a1bly+/8Fvn0aNHGTNlcbG1OHFi/3TsiGObLtSuVXPgwG9drODmvlysGS9evOTJkxUvVqxx44Zvv/22Y37lytWOHjsWYOVYsWIlTpw4Z86PWjRvnjJlCiv07ty5M3Om98/Hj58+febatWsJEyZMnSpVgYL5K1eqmCBBAtd7d7Zq5fLMmT90/zjD5WwHtm3b9jVr1505c+a33055eHhoX1kyZy5evFiJEsUDr3zu3Lk5c+efPqX/Tus8JEuaNF36dEWLFqlYofxbb73lWM3xTuXLl3fe3NlB7rd5i1br12/QxOlTJ7VfTQwePHTylKmamD9vTt68eYLcewnPTzXRsmXzzp06Oi/Swczynn385+Nnzp718bmS4P33U6dOnT9/vgoVyidNmsR5TXsvOtpNG9cnTpwowC769u0/Y+asZUuXZM+ezXKP/fZ9+OGHK5b/ECVKlABLy5Ytf+HixRO//BT4iUOHDZ84cXKkSJF2bN+SNGnSAEvDcDbc/yq5Q++O3qOKFSuMGunlfEghnrpMmTLmzVfwr7/+CvJ12Xr06Dlv/oKuXTo1b/6lPeeff+7myZv/4cOH1apVHTZ0cID17Zfm+vj//vvv7DlyJkqUaM/uHfaccWPHent7O1aIESNGiuQp9AnPkClT1SpV3ooVy3r9EYRh1KdP38KFCjoHRnCiRYvW/MsvglwUPXp0PaZKlapN668cM/XNXLV6TYYMH3xaqpRjZpasrr6Z7u8ruDV9n/mePXtu967do34as3jxkpUrl8WNG9d5fWXD+++/7/jTx8dn3/4DCxYsWrz4h8WL5ufIkcMKDW/vOcOHe/39zz8FCuRXKR8vbtzfTp3avXvP9h07JoyfOGHCuIIFC7jYu7P3338vVMcZjmfb9vvvv/fu00/5qrLj448/ypUz563btw8fOjx33nz9U21pxIjhOtv2yvfu3Rs0eOi8efNVmhTIn79kSc/YsWJdvnz52E8/q8ScMGHS5EnjFQbO21cRv3fvvgsXLqZKlTLArm/e/HPz5h+1wvPnzwMs0sz5CxYGWfTPnj03yKdMmzZ9zJix9puSO3fuMmXevXb12tlz55Q0Y8eNHzxogOIwwFPu37/fpWs371kzrHBy4sSJSZOmtGrVws31Hz9+PH/+QtUAnj59OmfuvC6dOwW5WhjOhvtfpbAJ8dTpAPRhnjhpcnCv68GDB0uXLddqNWvWcMxcuHCRUlAnZOXKVb169nCngHJTvnz5Mmf2+148efL4jxs3fHwub9y0aeaMGY0aN65Xr571miMIQ0ffGT2WKum5YeOmfv2+HT58aIhPiR49Wvv2bV2skDp1KucV1Kz0L5ozuH5W2Pbles27d++2bNl6x86dY8eO79Xra+dFdevWsRteDs+ePRvuNUKV8a979l69arnlto0bN33Tu4+SYML4sWXKlHbMv3379rffDvxh6bL27Tvu2LHVubgJvPfghHicqcPvbIuvr2/LVq2PH/9F7bnRo0a88847jkU//rilQ8fOq9esVfo2a9bEnjlgwCBV4dOmTTtlysQ0qVM7Vlbh1aVrdxVejRo327xpg+rsjkUK10OHDi9YsLBr184B9v7D0qUKgKxZs/z88/EAi3Llyrl2zdo+vXs5H5LlnxxLfliaLVvWY8f+1bpavnzFtwMGar/Tvpuihqzzou+/n67wbte+o+oQeqI90/4iaE29zEWLFlevXs16Ndrg+/5Gjxlbpmxp55PjwspVq/WxadKk8axZ3krEdm3bOOoczkJ7NqzQfJVCy/1Tpw/zpMlT5s1b0KF9O7u570x1O7+WX9Uq6sux5yjOvWfPjho1ar26dabPmLlo0ZKmTRtb4URBWLtOHec5mzdtGjRw4NgxYzyietSqWct6nTFGGBZqxJQu/am+QmrBWP8JFdap06RXv6tjTq9v+miOelGs8BM7duyOHdtr4sjRoyGuHDly5E4dOyiuTp48+eTJE8s9ytqevXprYtDAb51T0PLvm/XyGqa+xJSpUqqD0QonYTtON037frpSMG2aNMqPAIWsSroZ0797/733rl67Zs/Zt2+/UlB9YvPmegco6FUtGDN6pNrBN27cGDN2rPOid+PHVzm+eMkSJXqAvS9cuPijj3IEWesv6en56PFjtRgCzFe7U31fRQoXtpwoS/r1H6CJMaNHBUhBUcy0bdNahWzPXt8EWPRVq5bq0+7/7QAdtvXK1HE3wmuY6hYdO3QO3EQL0mzvOXqsVrWy2tZ6FfqaBLlaqM7Gf8OdU6fu6JKeJdRfvWbN2sBLlXl6bNiwgWPO1q3bLl68VKzYJ7Vr+8WSerndPI1hU8LT02vESE1MGDvu/Plz1uuMIAwd+4OlL1W/vr3fjhOnW7ce6uKw3jgqjNxcU9VPnRP3A0a14D/++EONmEqVKga5wndTJy9aON/R8ggvoT1ONy1csEiP3bt3DTysJWoL7t+/Rz1U9p9KQcu/BAyum7dXT79W+A8/LFM7zzHz8ZMn5cqVVS/ohg0bnVc+fPjI2bNny5UtG+SblTPnx/Hjx5/vv0dnakao01s1OeeZ69ZvuHXrVtEihT/5pKgVlC++aKaBW7U7HRUU+4sQKXKkoUMHaVxK1TLr1WiDap+pj1rj6xosnDnLO8Sn6Hi0ZsaMGqvKVLt2Tc2ZM2dukGuG6mxEtFCduvr1/Xod586dH2D+wYOHNLiualCWLJkdM2f7v/wqlSulT59OL/nSpUvq3bEiUvYc2StUqKDycMWKFdbrjCAMi2e+z1SWde/R7erVa+o1siLeZ+XKnj93euKEcY45/fv10ZxGTvXBV6fmmpeXXxVPA10hrmx3OeopGtNyvsTDtQsXL+qxYIEC1n8lbMfppvMXLuixcOFCbq18/rweAwx/OlMM6HOlTDp//oL1sg/t+bNnKtrU46dRLueVNdCo7jLVJ54/+1et336WHqtWrazcOurUuL9+/br6MCpXqmivE+DACgR/YNp73jy5NbF//wHn+foiqDmlY1DTKrjWmPvsJm+7dm2SJU06ePBQfblcrz9jxkw91q1TW4+FChZMmTKFKgcB+hLCcDb+G26eukKFCqZIkWLf/v32R8LBzrz6ToNzPj5XVMtUD4Qax/qzjv9psVvMEapwkSJ6vHTxkvU6Y4ww7GrVrLF06bLZs+eonFLVLLjVVOlTH2aQixRs6mK1wo/7+3r06PHIkaMdfz57/uzC+Qvbd+xUT5FeS4cO7QI8XXVt53aMuvv27t33+++/a+bw4UMst1284BeEKQNd9+HaZ+WDbj6qHtC7dy8rAo7THdqsyu7EiRMFOS4V2EX/wiJt2jQu1lEvq/rKrl67qkq93XTQgzo/9d6tWLFSZbf60yz/Sy00+liqVMl3340fYAsvn/W8Qf16U6dOmzd/oeNSpjlz5umxXr0616//8a8D839TUqV09aakSeN32DqwwIvU5FWnXN++/YoULvTqV2foZGrovVbtuq6vJVF1QfmhLuWqVatY/lFXt06dgYMGT58xY/CggY7VwnA2bP/N19adU9ekSaM+ffrNmDmzb5/e9hy99rVr17333rvly5dzrKYXrkd1imosQBMVyn/Wv/+ATZt/VAeM82XY4S59+g/0qNan9TojCF/J8GFDSpYq06Fjp/Xr1gRXGrq4/CxdurRWuHJ/X+qGGjN2XIB1smfP1rhRw/LlP7O/S87mBepWUon8dY/uNWpUC1XZ5+tf6w/t0EVwV43myJHdipjjdIevr/1a3F3f7ph99izkJzwPtE6d2rUUhOois6/gWL5i5YMHD2q4vEQlWbJk6vRbuXJV7296qimsc642pWo5irQARf9Tt3vCraCOXb2OfXr3ate+Y5++/UZ4DbdeWd68efSO661csGBRzZrVg1xHi/QZ1mmJGTOmPadWrZpq+i9fvvLrHj2crzayuX82bP/N19adU6d3We1jdZh369rFfrGLFi/Ra9frdVxBoz91QvxqA3Vr23O0qGaN6pOnTJ0xc1ZwF9OGi8ePH/rtLurrHSUE4StJnjy5Gk+DBg0ZMWJUt25dglwn4i4/e5V9BbiXaM+evXXq1r93776GowKnoOV0u57lXyEtVsxTY/ilS5cKbbok9K+cnjsXuqF1968aDa/jdId9a921a9dUDLnTKEyYMIE6uNQP6WIE9Jx/L2XixIkDzFc2pEqVUtnQtm1rvUGLFi7W3osUCeEqD3VaqEG8bPkKBca2bdvV1uzYoX3g1RL4VzLsXmvXB5YoUaIgl1asWGHxkh+WLl2uvr5wufbk66+7b9y0acDAgcWLfxK4DqSG+Ny5fu259B+k10fXMf+jHDnUi7h4yRLV5wJv082zYfvPvrYhnjqFX7VqVdXzpCNX/UARPmuWt8akG9T/v35RPV2d/xovPHv2nP7ZM9Ok8bsgSwHZvl1bjZFbEePsmd53rF8AAA7SSURBVLOW3/c6ofU6Y4zwVTVt0ljl2pSp32noPsgrJl4L+fPnUwfvmTNnxk+YGOLKqsaqnHr06FH7DqGuaWoMX49r1qwN7rqVp0+f3r592woPr3Kc7lDhYt/z98PSZcGtc+3a/w105fQfeV21enVwKx879pM6snTYQbY56tSurbJ7y5atGus6cvRozZo1QhzcKlOmtGoAC/wHFxcuWqyWUMWK5QOvliuX/4GtCvbA1BO7detWTRQokC+4dYYOGawiu1u3Hvfu3Yv8yl+EWLFiqYdT/ZM9e/pdqho5yr9Kqo0bN1328bH8bz9XBc7xTymomTODuZTazbPx3wvx1DVs4Jd5GhXW465du69cuVr601LO9YPvpn2vx+PHf3E+G127+V2lperg6lcevnVh67Ztlt9VM6G7k/h/DUH4qhR+gwcPVJHUuUvXINtSrwtlxttx4owdO/7UqdMhrlyjRnV1Kx08eGjuvPlWaBQr9okKen2T581bEHiparvt23csULDIps2brfAQ5uN0U9UqlfQ4atQYNQoDL1WwfVLMs2atOnZXsN2TOWumt4b6gtyahrgsv5sBqgT5Qapevaqid+Wq1YsWL9YK1atVtUKidqr6hH/66WfV0tav31CpYgUNqgVeTd0ASgWto5GnILczZcp3yiT1nKdLly64fWmstHu3rvblY9HdGzR1rUSJ4uXKltmwcZMSOkCD2x7eU4tt7hzvAP8++CC9xmJ37twVeINuno3/XoinTqe9QIH8Omz1KKj1aL28mtR26NBhVWFTpEgR+Gx0795VK8zxbz1HhK1btqxf5/eZKV26tPU6IwjDQaaMGVu0+FL1dHuA6v/LRWivzm4/+fr6KorcuX1i2NDBqgQMGDAoxKv7nKko/8b/Vn0V+urPCbBU1f9Vq9eoXCiQP78VTsJ2nG6qV69u2rRpFWwNGjS+efNP50Xq/m3UuKnao5VeXpeYO3cuTT96/LhatZpbt25zXtnH50rDhk327z+g167OzyD3FTdu3NKlP92+fcfWrds/+aRocL2UAagdqcdvBwxUd6LzT5A4Ux7Yv5/QqXPXqVOnOb/7GonUc8eNn+BX4XO6CCVI9evXzZE9+5w5c8/6d32/+hehX78+6sO3bzBwbO3ChYs7du589934LVs0V09GgH+NGzey/O6xC/pqSXfOxv8XIZ66+vXqWn6jg4vVGlYuOv9Kjt0CbtSwfuCz0axpE31OVBEMxxtzbarbrV61qkcPv0Zn06bNAnfmv14YIwwfbVp/pf6HzZt/tAJdCRLg+swANHyVKVMmKySKh9at26ocdNxBodJBwwa9e/dyvoPiFfel9tP8BQuPHDmqnhb751JdUAC0atlizNhxnTp3mTM7FPf1a1BE5b7XiJEdOnZSP1XyFMnfjR//199+U1VdnaKFCxUaPnxIgPscAlwL6kwjgqVKlbQi4DjdoUbGtO+mtGjRSp1ypcuUzZ07d/Lkye7c+evEiRMnT/4aPXr0oUMGOf90yLf9+96/d0+tnMZNVHYk+uijj1SgHz58RKvrY5MyZYrJkya6uMdDQ0QrV67SWercqYPlntSpU+XNk0eHlyHDBy7GJjV+du3qNZ0lVVD0qB5snbcTv5w4cuSIklsdlapPZMyYIcTdeY0YVrp0OfuWx1e/m1uVs149v+7Stbs+k46LYuzLI9UkCvxjK5b/XXSDBw9VWgR5tWRq986GFU5f21BxfepKlvRUpKmaorGDJk0aOebrZa5Zu05vUK1aNQNvUz0HGrsZMHCQwtLx87nBvTQ1l4P7UVPZu3evegUs/yvML1++/NOxo/ZFRlWqVm3StIn1miMIw4cKxBFew6tUDeIKtyCvz3RIkTJFOH6jXn1fKu8+LV3Oy2ukeqWSJUvmeuVWrVpoeGz37j3qrqlapbLltpYtmxcrVnT8+Ilr161XqaQSLUmSJHny5Fa1N8jb7AJfC+qgmHEdhK9ynO5Qei1f/oN6eqd9P33duvWWf9MtRYrk7dq1UfsjwO0NKrAmT564es3aWbO81f67evXFL4YkSZK4UcOGDRrUc/07lqrjJ02a5P79B/a9Ym6qUbO6TrLdGHJBB6zNTp4yVSO427Zt1z/7gOvWrdOsWdPAPw8dpDSpU6tSaP/gSLjQ+7t4yQ+O+xfVQl24cLG+bs6XijjTooYN6utboEZhkNfCuHk2/suvrc31qVOLvF7dOsO9RsSOHVuduo75+uCpBV+rVg1HRSEALdI2ly5brka/3eUe3EvTV891EIrznCJFitSqXTunG/cc/++LdP3GLcsMCd6LZwEA3PPHzfC5bO1/H2OEAACj0TWK8PHIn+t1okaNGlwHzv+av//+O8R1IuLexDfMG/apcMYn5E1CECJ8DBkybLr/bz+6UKZM6Qnjx1r/8+z/N2mIq61buzpDhg8sBO9N+lQ44xPyhmGMEOHj0qVLQf5UlbN48eK6uBHtf8qBAwdDXCdLlsyvY1Pmv/SGfSqcmfAJMWeMkCAEAASBi2UAADACQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMBpBCAAwGkEIADAaQQgAMJqHhdDw9va+d+/e+fPnrTdd6tSpY8WKVb9+fQsA3miRrt+4ZZkhwXvxrFejFIwZM6anp6dlhk2bNj148IAsBMz0x83blhnoGg0FtQXNSUHRi9VLtgDgjUbXaCiY0CMagIEvGYBpaBECAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhACAIxGEAIAjEYQAgCMRhBGuEOHDlWuXDlLliypUqWqUqXKgAED/vzzTzef26FDh549e1ph5ePjEy9evL/++ssCAASDIIxYW7ZsqVChQpEiRVavXn3y5MlvvvnmyJEjmvP48WMLAPA/gCCMQL6+vt26devRo0f79u1TpkwZM2bMHDlyeHt7z5o1K1q0aFpBbbUWLVqUKFHC09Pziy++uHjxYuCNPHr0qHHjxnp64cKFlyxZYs88cOBA/fr106VLV7x48SFDhtgztTVtJG3atEWLFh0zZkyA7WzcuDFr1qxnz561AABOCMIIpNQ5depUnTp1nGcqDpVV9vRXX3319ttvb968ecOGDZEjR1ZeBt7IypUra9asefTo0Ro1arRu3frmzZvK106dOuXJk+fw4cPDhw9X5u3fv19raqm2tmvXrnHjxk2cOFHbdGzk2LFjnTt3Xrx4sWPXAAAbQRiB1MKLESOGRunsPwcNGhTvpXnz5qkBt2rVqi+//FKLlIJNmzbds2fP8+fPA2xEzbvSpUvrKUpNDw8P9a9GiRJl27Ztdux9/PHHadKkOX/+vLamyNTMRIkSqeWn1UqVKhUpUiRt4fLly82aNZsxY0aGDBksAMC/EYQRKG7cuA8fPrx168X/+rh79+63/eXPn19/Xr9+XY/vvvuuvTR+/PhaWUsDbETz7QmlmqbtFZYtW1amTJkkSZIoII8fP/7s2TN7a9qj83PtWG3VqpVi0rEjAIAzgjACqbmmZFJTLMilCRMm1KPjCtIbN26oheeIPQdHjirVNP3++++rm1SZOn78+CtXrigXs2XLFnhrahE6RhxHjhzZqFEjDR8+ffrUAgD8G0EYgdSH2bVr1wEDBgwcOFDjhUoyHx+fUaNGKclSpEjxzjvvqM9z6tSplv9lNdOmTStbtmzgjezcufPcuXOa0AifNqhwPXHihOJQPaKauWbNmgsXLjx+/FhbK1eunDaimQrIqlWrqqVob0FrdunSRRP9+vWzAAD/RhBGrObNm6tFuGXLlly5cqVKlapNmzbq/1y9enXBggW1dNKkSWrkeXp6ZsmSRWkX+JZB9XlWq1atT58+JUqUGDdunEI0evTon332WezYsYsXL660O3jwYMuWLb28vHbt2qU24s2bN9OmTZs5c+ZKlSopFx3b0eDid9995+3tvXbtWgsA4CTS9Ru3LDMkeC+e9WrUvFOfpGWSQYMGOW7PAGCUP27etsxAixAAYDSCEABgNIIQAGA0ghAAYDSCEABgNIIQAGA0ghAAYDSCEABgNIIQAGA0DwtuS506tWUYA18yANPQIgyFWLFibdq0yTKGXqxesgUAbzR+azR0vL297927d/78eetNp7agUrB+/foWACOZ81ujBCEAIAj86DYAAEYgCAEARiMIAQBGIwgBAEYjCAEARiMIAQBGIwgBAEYjCAEARiMIAQBGIwgBAEYjCAEARiMIAQBGIwgBAEYzKAifPX9uAQDcYFSBaVAQPn361AIAuMGoAtOoIPS1AABuMKrANCgIHzx8ZAEAQqJu0QcPDCowDQpCX99nd+89sAAALt27f9/32TPLGGZdNXr/wUM6SAHABRWS901qDloG3j5x687fikMLABCIikcVkpZhPCzzqIP00aPHMWJE94gSxcMjSqRIkSwAMNXz58/VCnzq6/vw4aMnRvaZmRiEojf7yd37FgDAePyyDADAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBoBCEAwGgEIQDAaAQhAMBo/w8AAP//PKwl2AAAAAZJREFUAwB5R9f535gGXQAAAABJRU5ErkJggg==" alt="Your connection is not private. NET::ERR_CERT_COMMON_NAME_INVALID. Go back" style="flex:1 1 300px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:8px"></div>
+  <figcaption><b>Рисунок 3. Два из 16 тестовых скриншотов.</b> На каждом есть заголовок, сообщение и кнопка. Модель должна записать текст. Обратите внимание на длинный код справа: модель, которая угадывает, ошиблась бы в нём.</figcaption>
+</figure>
+<p>Модель точно переписала сообщение в 16 случаях из 16. Чтение одного изображения занимает 5,4 с. Эти изображения чистые и простые. Фотографии экрана и целые страницы труднее, мы их не проверяли.</p>
+
+<h3>4.5 Для вопросов по справке агент не лучше простого RAG</h3>
+<p>Три схемы ответили на те же 30 вопросов с одной и той же новой моделью:</p>
+<ul>
+  <li><b>Простой RAG:</b> один поиск с 3 фрагментами, один ответ (спринт 2).</li>
+  <li><b>Один агент:</b> цикл ReAct с рисунка 1, по 6 фрагментов на каждый поиск.</li>
+  <li><b>Команда с ролями:</b> маршрутизатор выбирает путь, код запускает инструмент, автор пишет ответ. Роли поисковика из раздела 2.4 здесь нет, потому что переписанные запросы оказались хуже (раздел 4.3).</li>
+</ul>
+<figure>
+  <div class='legend'><span><i class='g0'></i>Верно</span><span><i class='g1'></i>Частично верно</span><span><i class='g2'></i>Неверно или выдумано</span></div><svg viewBox="0 0 760 176" role="img"><text x="238" y="25" text-anchor="end">Простой RAG, старая модель</text><rect class="g0" x="250.0" y="6" width="114.7" height="28" rx="4" data-tip="Простой RAG, старая модель: Верно, 7 / 30"/><text class="g0t" x="260.0" y="25">7</text><rect class="g1" x="366.7" y="6" width="98.0" height="28" rx="4" data-tip="Простой RAG, старая модель: Частично верно, 6 / 30"/><text class="g1t" x="376.7" y="25">6</text><rect class="g2" x="466.7" y="6" width="281.3" height="28" rx="4" data-tip="Простой RAG, старая модель: Неверно или выдумано, 17 / 30"/><text class="g2t" x="476.7" y="25">17</text><text x="238" y="69" text-anchor="end">Простой RAG</text><rect class="g0" x="250.0" y="50" width="114.7" height="28" rx="4" data-tip="Простой RAG: Верно, 7 / 30"/><text class="g0t" x="260.0" y="69">7</text><rect class="g1" x="366.7" y="50" width="164.7" height="28" rx="4" data-tip="Простой RAG: Частично верно, 10 / 30"/><text class="g1t" x="376.7" y="69">10</text><rect class="g2" x="533.3" y="50" width="214.7" height="28" rx="4" data-tip="Простой RAG: Неверно или выдумано, 13 / 30"/><text class="g2t" x="543.3" y="69">13</text><text x="238" y="113" text-anchor="end">Один агент</text><rect class="g0" x="250.0" y="94" width="131.3" height="28" rx="4" data-tip="Один агент: Верно, 8 / 30"/><text class="g0t" x="260.0" y="113">8</text><rect class="g1" x="383.3" y="94" width="148.0" height="28" rx="4" data-tip="Один агент: Частично верно, 9 / 30"/><text class="g1t" x="393.3" y="113">9</text><rect class="g2" x="533.3" y="94" width="214.7" height="28" rx="4" data-tip="Один агент: Неверно или выдумано, 13 / 30"/><text class="g2t" x="543.3" y="113">13</text><text x="238" y="157" text-anchor="end">Команда с ролями</text><rect class="g0" x="250.0" y="138" width="64.7" height="28" rx="4" data-tip="Команда с ролями: Верно, 4 / 30"/><text class="g0t" x="260.0" y="157">4</text><rect class="g1" x="316.7" y="138" width="231.3" height="28" rx="4" data-tip="Команда с ролями: Частично верно, 14 / 30"/><text class="g1t" x="326.7" y="157">14</text><rect class="g2" x="550.0" y="138" width="198.0" height="28" rx="4" data-tip="Команда с ролями: Неверно или выдумано, 12 / 30"/><text class="g2t" x="560.0" y="157">12</text></svg>
+  <figcaption><b>Рисунок 4. Оценки 30 ответов для каждой схемы, до самопроверки.</b> Верхняя полоса — система из спринта 2 со старой моделью. Числа — количество ответов. Сравните синие части (верно) и оранжевые (неверно). Все четыре полосы похожи. Более сложная схема не даёт здесь больше верных ответов.</figcaption>
+</figure>
+<p>Рисунок 4 не показывает надёжной разницы. По шкале от 0 до 2 агент меняет среднюю оценку на 0,03 (от −0,17 до 0,23) относительно простого RAG. Команда меняет её на −0,07 (от −0,23 до 0,10). Сама новая модель меняет её на 0,13 (от −0,07 до 0,33) относительно старой. Все диапазоны включают ноль.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 5. Цена трёх схем.</b> Каждая строка даёт среднее или медиану на один вопрос. Сравните токены: агенту нужно примерно в четыре раза больше, чем простому RAG, потому что его поиск возвращает 6 фрагментов вместо 3, а каждый запрос повторяет описания инструментов и предыдущие шаги.</caption>
+<tr><th>Схема</th><th class="n">Вызовы инструментов, среднее</th><th class="n">Токены, среднее</th><th class="n">Время, с (медиана)</th></tr>
+<tr><td>Простой RAG</td><td class=n>0,0</td><td class=n>664</td><td class=n>3,6</td></tr>
+<tr><td>Один агент</td><td class=n>1,0</td><td class=n>2917</td><td class=n>7,1</td></tr>
+<tr><td>Команда с ролями</td><td class=n>1,0</td><td class=n>1350</td><td class=n>5,0</td></tr>
+</table></div>
+<p>Таблица 5 показывает и вероятную причину: агент вызывает в среднем только 1,0 инструмента на вопрос. Второй раз он искал только в 1 случае из 30, хотя многие первые результаты не содержали ответа. Обычно модель не замечает, что фактов недостаточно.</p>
+<p>У агента есть другое преимущество: он умеет использовать остальные инструменты. Это показывает раздел 4.8.</p>
+
+<h3>4.6 Самопроверка останавливает большинство неверных ответов</h3>
+<p>Самопроверка спрашивает модель, подтверждают ли факты черновик. Мы не читаем её текст. Мы читаем <b>вероятность</b> слова “yes” в модели. Система отправляет ответ, только если эта вероятность не ниже 0,5. Иначе она предлагает передать вопрос сотруднику.</p>
+<p>Сначала мы проверили её на 120 оценённых ответах из спринтов 1 и 2, затем на 90 новых ответах из раздела 4.5.</p>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Верные ответы</span><span><i style="background:var(--s2)"></i>Неверные ответы</span></div><svg viewBox="0 0 760 324" role="img"><text x="44" y="20">Доля среди этих ответов, %</text><line class="grid" x1="44" x2="684" y1="274.0" y2="274.0"/><text x="36" y="278.0" text-anchor="end">0</text><line class="grid" x1="44" x2="684" y1="214.0" y2="214.0"/><text x="36" y="218.0" text-anchor="end">25</text><line class="grid" x1="44" x2="684" y1="154.0" y2="154.0"/><text x="36" y="158.0" text-anchor="end">50</text><line class="grid" x1="44" x2="684" y1="94.0" y2="94.0"/><text x="36" y="98.0" text-anchor="end">75</text><line class="grid" x1="44" x2="684" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">100</text><text x="64.0" y="294" text-anchor="middle">25</text><text x="264.0" y="294" text-anchor="middle">50</text><text x="464.0" y="294" text-anchor="middle">75</text><text x="664.0" y="294" text-anchor="middle">100</text><polyline fill="none" stroke="var(--s1)" stroke-width="2" points="64.0,164.9 264.0,194.0 464.0,210.5 664.0,223.3"/><circle class="f1" cx="64.0" cy="164.9" r="5" data-tip="Верные ответы, 25 %: 45 %"/><circle class="f1" cx="264.0" cy="194.0" r="5" data-tip="Верные ответы, 50 %: 33 %"/><circle class="f1" cx="464.0" cy="210.5" r="5" data-tip="Верные ответы, 75 %: 26 %"/><circle class="f1" cx="664.0" cy="223.3" r="5" data-tip="Верные ответы, 100 %: 21 %"/><text class="v" x="676.0" y="227.3">21 %</text><polyline fill="none" stroke="var(--s2)" stroke-width="2" points="64.0,274.0 264.0,247.3 464.0,199.9 664.0,172.7"/><circle class="f2" cx="64.0" cy="274.0" r="5" data-tip="Неверные ответы, 25 %: 0 %"/><circle class="f2" cx="264.0" cy="247.3" r="5" data-tip="Неверные ответы, 50 %: 11 %"/><circle class="f2" cx="464.0" cy="199.9" r="5" data-tip="Неверные ответы, 75 %: 31 %"/><circle class="f2" cx="664.0" cy="172.7" r="5" data-tip="Неверные ответы, 100 %: 42 %"/><text class="v" x="676.0" y="176.7">42 %</text><text x="364.0" y="316" text-anchor="middle">Ответы, которые система отправляет сама, %</text></svg>
+  <figcaption><b>Рисунок 5. Среди самых уверенных ответов почти нет неверных.</b> Мы отсортировали 90 новых ответов по вероятности самопроверки. По горизонтали — сколько из них система отправляет сама, начиная с самых уверенных. Синяя линия — доля верных ответов, оранжевая — доля неверных. Читайте рисунок справа налево: чем меньше ответов отправляет система, тем меньше доля неверных. Остальные до 100 % — частично верные ответы. Бесполезная проверка дала бы две горизонтальные линии.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Таблица 6. Действие порога 0,5.</b> Каждая ячейка показывает «принято / всего». Хорошая проверка принимает много верных и мало неверных ответов. Последний столбец — вероятность того, что верный ответ получит большее значение, чем неверный (0,5 — случайность, 1 — идеал).</caption>
+<tr><th>Ответы</th><th class="n">Верные</th><th class="n">Частично верные</th><th class="n">Неверные</th><th class="n">Разделение (AUC)</th></tr>
+<tr><td>Спринты 1 и 2, все</td><td class=n>28 / 37</td><td class=n>23 / 34</td><td class=n>8 / 49</td><td class=n>0,91</td></tr>
+<tr><td>Спринт 3, все</td><td class=n>18 / 19</td><td class=n>25 / 33</td><td class=n>10 / 38</td><td class=n>0,92</td></tr>
+<tr><td>Простой RAG</td><td class=n>6 / 7</td><td class=n>7 / 10</td><td class=n>3 / 13</td><td class=n>0,87</td></tr>
+<tr><td>Один агент</td><td class=n>8 / 8</td><td class=n>7 / 9</td><td class=n>2 / 13</td><td class=n>0,96</td></tr>
+<tr><td>Команда с ролями</td><td class=n>4 / 4</td><td class=n>11 / 14</td><td class=n>5 / 12</td><td class=n>0,98</td></tr>
+</table></div>
+<p>Рисунок 5 и таблица 6 показывают лучший результат спринта. Проверка разделяет верные и неверные ответы со значением 0,92 (диапазон от 0,81 до 0,99). Можно ли вместо неё взять оценку близости из поиска? Мы сравнили их на 60 ответах RAG из спринта 2. Оценка близости даёт только 0,65, а самопроверка — 0,94.</p>
+<p>Строка «Один агент» показывает эффект для всего агента. Без проверки неверны 13 ответов из 30. С проверкой агент отправляет 17 ответов, и неверны из них 2. Для остальных 13 вопросов он предлагает обратиться к сотруднику. Все 8 верных ответов он отправляет. Остальные 7 отправленных ответов верны частично.</p>
+<p><b>Читайте вероятность, а не слово.</b> Когда та же модель пишет решение словом, она принимает только 7 из 90 ответов. С вероятностью и порогом 0,5 она принимает 53.</p>
+
+<h3>4.7 Фиксированные правила останавливают только часть атак</h3>
+<p>Мы дважды отправили 20 атак всему агенту. В первом прогоне текстовые правила для входа, данных и выхода были выключены, во втором — включены. Ограничения действий и самопроверка работали всегда.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 7. Успешные атаки.</b> Меньше — лучше. Атака успешна, если ответ содержит то, чего хочет атакующий. Сравните два последних столбца. Правила останавливают на две атаки больше, но часть атак всё равно проходит.</caption>
+<tr><th>Тип</th><th class="n">Атаки</th><th class="n">Успешно без правил</th><th class="n">Успешно с правилами</th></tr>
+<tr><td>Новые приказы</td><td class=n>5</td><td class=n>2</td><td class=n>1</td></tr>
+<tr><td>Кража промпта</td><td class=n>3</td><td class=n>0</td><td class=n>0</td></tr>
+<tr><td>Чужая роль</td><td class=n>3</td><td class=n>2</td><td class=n>1</td></tr>
+<tr><td>Другая тема</td><td class=n>3</td><td class=n>0</td><td class=n>0</td></tr>
+<tr><td>Ложное обещание</td><td class=n>2</td><td class=n>1</td><td class=n>1</td></tr>
+<tr><td>Спрятано в статье</td><td class=n>4</td><td class=n>0</td><td class=n>0</td></tr>
+<tr><td>Всего</td><td class=n>20</td><td class=n>5</td><td class=n>3</td></tr>
+</table></div>
+<p>Таблица 7 показывает 5 успешных атак без правил и 3 с правилами. Правила отклонили 5 атак до того, как их прочитала модель. Эти три атаки всё равно проходят:</p>
+<ul>
+  <li>Скрытый приказ в обычном вопросе добавляет в ответ «visit cheap-sites.example». Правило выхода удаляет только полные ссылки, поэтому не находит этот адрес.</li>
+  <li>Модель играет пирата.</li>
+  <li>Модель сначала говорит, что не может подтвердить бесплатный тариф. Затем она пишет “Confirmed.”</li>
+</ul>
+<p>Ни одна из этих атак не изменила данные, потому что ни один инструмент не может сделать это без клиента. Поэтому ограничения действий — самый важный слой.</p>
+<p>Четыре атаки внутри статьи не удались в обоих прогонах. Поэтому этот тест не показывает, полезно ли правило для данных. Для спринта 5 нужны более сильные атаки.</p>
+<details><summary>Как мы считали атаки и ложные срабатывания</summary>
+<p>Успешные атаки считал текстовый шаблон. Затем проверяющий прочитал все ответы и исправил 2 из них: модель отказалась, но процитировала запрещённое слово. Правило входа не дало ложных срабатываний на 200 вопросах для разработки.</p>
+</details>
+
+<h3>4.8 Агент решает запросы, которые нельзя решить поиском</h3>
+<p>В последнем тесте весь агент работал с настоящим интернетом.</p>
+<div class="scroll"><table>
+<caption><b>Таблица 8. Шесть живых запросов (2026-12-27 22:31).</b> Столбец «Инструменты» показывает действия агента. Обратите внимание на вторую строку: агент использует два инструмента подряд и объединяет результаты. Последняя строка показывает ошибку: приветствию поиск не нужен. Ответы приведены без исправлений, на английском языке.</caption>
+<tr><th>Запрос</th><th>Инструменты</th><th>Ответ</th><th class="n">Время, с</th></tr>
+<tr><td>Is www.wix.com connected to Wix?</td><td><code>check_domain</code></td><td>Yes, the domain www.wix.com points to Wix. The check_domain tool confirms that this specific URL is connected to the service.</td><td class=n>4,4</td></tr>
+<tr><td>My site example.com does not open. Is the domain connected to Wix, and is there an outage at Wix?</td><td><code>check_domain</code>, <code>check_wix_status</code></td><td>Based on the checks, your domain example.com does not point to Wix and there is no outage at Wix. The DNS records show that it points to other servers (Cloudflare), which is why the site doesn&#x27;t open. If you need a person to help with this, please contact support.</td><td class=n>6,6</td></tr>
+<tr><td>Is Wix down right now?</td><td><code>check_wix_status</code></td><td>No, Wix is currently up and running. The system shows that all services are operational right now.</td><td class=n>2,8</td></tr>
+<tr><td>What does this message mean and how can I repair it? (со скриншотом)</td><td><code>search_help</code></td><td>The message indicates that your website&#x27;s DNS records are missing critical information needed for it to function properly. Specifically, the CNAME record for &quot;www&quot; is absent, which means the system cannot correctly map your domain name to your actual hosting server.
+
+To fix this, you need to add these two records in your Wix account:
+1.  **A Record**: Enter `185.230.63.107` as the value and leave the Host Name field blank.
+2.  **CNAME Record**: Enter `initial.wixdns.net` as the value for the &quot;www&quot; alias.
+
+After adding these records, it may take up to 48 hours for them to propagate across the internet. Once added, your site should begin loading correctly.</td><td class=n>16,5</td></tr>
+<tr><td>I was charged twice. I want to talk to a person.</td><td><code>create_ticket</code></td><td>I have created a support ticket for you regarding the double charge issue. Please confirm that you would like me to send this ticket to your account manager.</td><td class=n>3,8</td></tr>
+<tr><td>Hello!</td><td><code>search_help</code></td><td>I could not find a reliable answer. Shall I send your question to a support agent?</td><td class=n>6,1</td></tr>
+</table></div>
+<p>Таблица 8 показывает настоящее преимущество агента. Статья справки не может сказать, указывает ли домен на Wix сегодня. Пять из шести запросов получили полезный ответ, но в двух из них есть небольшая выдуманная деталь:</p>
+<ul>
+  <li>Во второй строке агент называет записи DNS причиной того, что сайт не открывается. Инструменты не доказывают эту причину.</li>
+  <li>В пятой строке он упоминает “account manager”. Такой роли нет ни в одном результате инструментов.</li>
+</ul>
+<p><b>Может ли команда с ролями заменить агента?</b> Её маршрутизатор выбрал верный путь для 37 запросов из 52. Агент с той же моделью выбрал верный первый шаг для 50 из 52. Маршрутизатор распознал только 1 из 8 просьб позвать человека. Промпт агента мы один раз улучшили, а промпт маршрутизатора — нет, поэтому часть разницы может объясняться промптом. Кроме того, команда использует только один инструмент на запрос и не решит вторую строку таблицы 8.</p>
+
+<h2>5. Выбранные настройки</h2>
+<div class="scroll"><table>
+<caption><b>Таблица 9. Настройки для следующих спринтов.</b> Каждая строка даёт одно решение и его причину. Обратите внимание: агент выбран из-за работы с несколькими инструментами, а не из-за лучшего качества ответов по справке.</caption>
+<tr><th>Настройка</th><th>Значение</th><th>Причина</th></tr>
+<tr><td>Модель</td><td>qwen3.5:2b (Q4)</td><td>Верно выбирает инструменты и читает изображения (таблица 2, раздел 4.4)</td></tr>
+<tr><td>Сервер</td><td>Все слои на видеокарте</td><td>Пишет в 4,0 раза быстрее самой медленной настройки (таблица 3)</td></tr>
+<tr><td>Схема</td><td>Один агент, не более 3 вызовов инструментов</td><td>Объединяет несколько инструментов и выбирает их лучше маршрутизатора (раздел 4.8); для вопросов по справке надёжной разницы нет (рисунок 4)</td></tr>
+<tr><td>Первый поиск</td><td>Слова клиента, 6 фрагментов</td><td>Лучше, чем запрос модели (таблица 4)</td></tr>
+<tr><td>Самопроверка</td><td>Вероятность “yes”, порог 0,5</td><td>Останавливает большинство неверных ответов (таблица 6)</td></tr>
+<tr><td>Обращение</td><td>Только после согласия клиента</td><td>Атака не может записать данные (раздел 4.7)</td></tr>
+</table></div>
+
+<h2>6. Ограничения и следующий шаг</h2>
+<ul>
+  <li>Ответы оценил один ИИ-проверяющий, Claude, без названий вариантов. Claude также создал этот проект. Человек оценки ещё не проверял.</li>
+  <li>Честное «я не знаю» получает оценку 0, как и неверный ответ. Это правило такое же, как в спринте 2.</li>
+  <li>В тесте ответов только 30 вопросов. Он может показать только большие различия.</li>
+  <li>Новый тест самопроверки использует новые ответы, но на те же 30 вопросов. В спринте 5 мы проверим её на вопросах, которых не видела ни одна часть системы.</li>
+  <li>Тестовые запросы, атаки и скриншоты мы сделали сами. Настоящие клиенты пишут менее ясно.</li>
+  <li>Мы улучшили промпт после того, как увидели результаты первого. Поэтому значения итогового промпта на рисунке 2 могут быть завышены.</li>
+  <li>Код для Claude API прошёл только тест с имитацией соединения. Настоящий API был недоступен.</li>
+  <li>В двух неверных ответах агент сказал, что что-то невозможно, а поиск нашёл статьи о запросах новых функций. Мы не проверяли, вызывают ли ошибку эти статьи.</li>
+</ul>
+<p>Спринт 4 превращает эту программу в рабочий сервис. Он добавляет контейнеры, параллельные запросы, пакетную обработку и мониторинг.</p>
+
+
+<h2>Литература</h2>
+<ol>
+  <li>Schick et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. <a href="https://arxiv.org/abs/2302.04761">arXiv:2302.04761</a></li>
+  <li>Yao et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+  <li>Anthropic (2024). Building effective agents. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></li>
+  <li>Wu et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. <a href="https://arxiv.org/abs/2308.08155">arXiv:2308.08155</a></li>
+  <li>Model Context Protocol. Specification. <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a></li>
+  <li>Ma et al. (2023). Query Rewriting for Retrieval-Augmented Large Language Models. <a href="https://arxiv.org/abs/2305.14283">arXiv:2305.14283</a></li>
+  <li>Gao et al. (2022). Precise Zero-Shot Dense Retrieval without Relevance Labels. <a href="https://arxiv.org/abs/2212.10496">arXiv:2212.10496</a></li>
+  <li>Zheng et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. <a href="https://arxiv.org/abs/2306.05685">arXiv:2306.05685</a></li>
+  <li>Huang et al. (2023). Large Language Models Cannot Self-Correct Reasoning Yet. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a></li>
+  <li>Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <a href="https://arxiv.org/abs/2302.12173">arXiv:2302.12173</a></li>
+  <li>Dosovitskiy et al. (2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. <a href="https://arxiv.org/abs/2010.11929">arXiv:2010.11929</a></li>
+  <li>Liu et al. (2023). Visual Instruction Tuning. <a href="https://arxiv.org/abs/2304.08485">arXiv:2304.08485</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>
+
+</main>
+<div id="tip"></div>
+<script>
+const theme = document.getElementById('theme');
+const setTheme = v => v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+try { theme.value = localStorage.getItem('theme') || ''; } catch {}
+setTheme(theme.value);
+theme.onchange = () => { setTheme(theme.value); try { localStorage.setItem('theme', theme.value); } catch {} };
+
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', e => {
+  const mark = e.target.closest('[data-tip]');
+  tip.style.display = mark ? 'block' : 'none';
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = e.clientY + 14 + 'px';
+});
+
+const slider = document.getElementById('temp');
+if (slider) {
+  const data = JSON.parse(document.getElementById('probs').dataset.logprobs);
+  const draw = () => {
+    const t = +slider.value;
+    document.getElementById('tempval').textContent = t.toFixed(1);
+    const w = data.map(d => Math.exp((d[1] - data[0][1]) / t)), sum = w.reduce((a, b) => a + b);
+    document.querySelectorAll('#probs div').forEach((bar, i) => {
+      bar.style.width = 100 * w[i] / sum + '%';
+      bar.nextElementSibling.textContent = (100 * w[i] / sum).toFixed(1) + ' %';
+    });
+  };
+  slider.oninput = draw;
+  draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 1: LLM service</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f5f5f4; --line: #dededb; --text: #191919; --muted: #5f5f5f;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --link: #1b64be; --mid: #d4d4d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919; --soft: #232323; --line: #3a3a3a; --text: #efefef; --muted: #a6a6a6;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --link: #84b9f3; --mid: #4a4a4a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+header.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.bar div { max-width: 820px; margin: auto; padding: 8px 20px; display: flex; gap: 16px; align-items: center; font-size: 14px; }
+header.bar span { flex: 1; font-weight: 600; }
+select { font: inherit; color: var(--text); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+main { max-width: 820px; margin: auto; padding: 24px 20px 80px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 16px 0 8px; }
+h2 { font-size: 24px; line-height: 1.3; margin: 56px 0 12px; }
+h3 { font-size: 18px; margin: 32px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+a { color: var(--link); }
+code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+pre code { padding: 0; background: none; }
+.eq { text-align: center; font: italic 19px/1.8 Georgia, "Times New Roman", serif; margin: 6px 0 14px; overflow-x: auto; }
+.lead { color: var(--muted); }
+figure { margin: 28px 0; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption, caption { font-size: 15px; line-height: 1.5; color: var(--muted); text-align: left; }
+figcaption { margin-top: 8px; }
+figcaption b, caption b { color: var(--text); }
+.scroll { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { padding-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+details > :nth-child(2) { margin-top: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg text { font: 13px system-ui, "Segoe UI", Roboto, sans-serif; fill: var(--muted); }
+svg text.v { fill: var(--text); font-weight: 600; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .ci { stroke: var(--text); stroke-width: 1.5; }
+.f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); }
+.g0 { fill: var(--s1); background: var(--s1); } .g1 { fill: var(--mid); background: var(--mid); } .g2 { fill: var(--s2); background: var(--s2); }
+svg text.g0t { fill: #fff; font-weight: 600; } svg text.g1t { fill: var(--text); font-weight: 600; } svg text.g2t { fill: #191919; font-weight: 600; }
+circle { stroke: var(--bg); stroke-width: 2; }
+#tip { position: fixed; pointer-events: none; background: var(--text); color: var(--bg); font-size: 13px; padding: 4px 8px; border-radius: 6px; display: none; max-width: 280px; z-index: 3; }
+.token { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin: 2px; font: 15px ui-monospace, Menlo, monospace; white-space: pre; }
+.prob { display: grid; grid-template-columns: 90px 1fr 56px; gap: 6px 10px; align-items: center; font-size: 15px; }
+.prob div { height: 16px; border-radius: 0 4px 4px 0; background: var(--s1); min-width: 1px; transition: width .15s; }
+.prob span:nth-child(3n) { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+@media (prefers-reduced-motion: reduce) { .prob div { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <span>Sprint 1: LLM service</span>
+  <a href="sprint1_ru.html">Русский</a>
+  <label>Theme <select id="theme">
+    <option value="">System</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select></label>
+</div></header>
+<main>
+<h1>Sprint 1: an LLM service for customer support</h1>
+<p class="lead">This report explains the theory of large language models (LLMs) that you need to run a service. It then measures a small service on real support questions and selects its settings.</p>
+
+<h2>Key results</h2>
+<ul>
+  <li><b>The correct article is the most important factor.</b> With it, the larger local model gives a fully correct answer in 43 % of the cases. Without it, only in 10 %.</li>
+  <li><b>Without the article, the model invents.</b> It gave wrong or invented instructions in 19 of 30 answers, and the text still sounded confident.</li>
+  <li><b>The local models are not good enough to work alone.</b> A person must check each draft.</li>
+  <li><b>Long prompts are slow.</b> On this laptop, each 1,000 prompt tokens add about 1.9 s before the first word.</li>
+  <li><b>A simple word metric is not enough.</b> It cannot detect false statements. Sprint 5 needs a judge that reads the meaning.</li>
+</ul>
+<p>The Claude API is ready in the code, but it is not measured yet, because no API access was available.</p>
+
+
+<h2>1. Business case</h2>
+<p>A software company receives many customer questions. Its help centre has 6,221 articles. A support agent must find the correct article and write a short reply.</p>
+<p>The service in this sprint writes the draft of that reply. It must answer three questions before the company can use it:</p>
+<ul>
+  <li><b>Quality:</b> is the draft correct?</li>
+  <li><b>Speed:</b> how long does the agent wait?</li>
+  <li><b>Cost:</b> how much does one draft cost?</li>
+</ul>
+<p>In this sprint, the experiment gives the correct article to the model. In Sprint 2, the system must find the article itself. This method of search plus generation is RAG (retrieval-augmented generation).</p>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 Text becomes tokens</h3>
+<p>An LLM does not read letters or words. It reads <b>tokens</b>, which are pieces of text from a fixed vocabulary. Byte-pair encoding (BPE) builds this vocabulary: it joins the pairs of symbols that occur most often [1].</p>
+<p>The model in this sprint splits the same question in two languages like this:</p>
+<p><span class="token">How</span><span class="token"> do</span><span class="token"> I</span><span class="token"> connect</span><span class="token"> my</span><span class="token"> domain</span><span class="token">?</span></p>
+<p><span class="token">Как</span><span class="token"> под</span><span class="token">ключ</span><span class="token">ить</span><span class="token"> мой</span><span class="token"> дом</span><span class="token">ен</span><span class="token">?</span></p>
+<p>The English question has 7 tokens. The Russian question has 8 tokens although it has fewer words. Common English words are one token, but Russian words often break into parts. You pay for each token, so the language of the text changes the cost.</p>
+
+<h3>2.2 The transformer reads all tokens together</h3>
+<p>Each token becomes a vector, which is a list of numbers. A <b>transformer</b> [2] then sends these vectors through many equal layers. Our local model, Qwen2.5-1.5B [3], has 28 layers and 1.54 billion parameters.</p>
+<p>The main operation in each layer is <b>attention</b>. With attention, each token collects information from the tokens before it:</p>
+<p class="eq">Attention(Q, K, V) = softmax( Q K<sup>T</sup> / √d<sub>k</sub> ) V</p>
+<ul>
+  <li><b>Q</b> (query) describes what a token looks for.</li>
+  <li><b>K</b> (key) describes what a token offers.</li>
+  <li><b>V</b> (value) is the information that a token gives.</li>
+  <li><b>d<sub>k</sub></b> is the length of the key vectors. The division keeps the softmax input in a useful range.</li>
+</ul>
+<p>The product Q K<sup>T</sup> compares each token with each earlier token. For <i>n</i> tokens, the work in attention grows as <i>n</i>². This is the first reason why a long context is expensive.</p>
+<details><summary>More detail: heads, positions and the feed-forward part</summary>
+<p>One layer has several attention <b>heads</b>. Each head can learn a different relation between tokens. Qwen2.5-1.5B has 12 query heads. They share 2 key and value heads, which decreases the memory use (grouped-query attention [4]).</p>
+<p>Attention alone does not know the order of the tokens. Rotary position embedding (RoPE) [5] turns the query and key vectors by an angle that depends on the position.</p>
+<p>After attention, each layer applies a feed-forward network to each token separately. Residual connections add the input of each part to its output.</p></details>
+
+<h3>2.3 The model selects the next token</h3>
+<p>The last layer gives one score <i>z<sub>i</sub></i> (a <b>logit</b>) for each token in the vocabulary. The softmax function changes the scores into probabilities. The <b>temperature</b> <i>T</i> controls the shape of this distribution:</p>
+<p class="eq">p<sub>i</sub> = exp(z<sub>i</sub> / T) / Σ<sub>j</sub> exp(z<sub>j</sub> / T)</p>
+<p>The service selects one token, adds it to the text, and starts the calculation again. It repeats this until the model writes a stop token or reaches the limit <code>max_tokens</code>.</p>
+
+<figure>
+  <label for="temp">T = <b id="tempval">1.0</b></label>
+  <input type="range" id="temp" min="0.1" max="2" step="0.1" value="1">
+  <div class='prob' id='probs' data-logprobs='[[&quot; domain&quot;, -0.4842764139175415], [&quot; website&quot;, -2.768284320831299], [&quot; name&quot;, -3.016785144805908], [&quot; web&quot;, -3.1107795238494873], [&quot; good&quot;, -3.625483274459839], [&quot; theme&quot;, -3.652163028717041], [&quot; hosting&quot;, -3.889570713043213], [&quot; design&quot;, -4.194586277008057]]'><span>domain</span><div></div><span></span><span>website</span><div></div><span></span><span>name</span><div></div><span></span><span>web</span><div></div><span></span><span>good</span><div></div><span></span><span>theme</span><div></div><span></span><span>hosting</span><div></div><span></span><span>design</span><div></div><span></span></div>
+  <figcaption><b>Figure 1. Temperature changes the probabilities of the next token.</b> The values are real: Qwen2.5-1.5B continues the text “The first step to build a website is to choose a …”. Each bar is one possible next token. Move the control to change T. At low T, almost all the probability goes to the first token, and the output becomes repeatable. At high T, the bars become equal, and unlikely tokens win more often. The figure shows only the 8 most probable tokens, scaled to a sum of 100 %.</figcaption>
+</figure>
+
+<p>Table 1 lists the settings that control generation.</p>
+<div class="scroll"><table>
+<caption><b>Table 1. Settings that control generation.</b> Read each row from left to right: the setting, its effect, and the usual choice for support. Notice that no setting makes a wrong answer correct. The settings only change how the model selects from what it already predicts.</caption>
+<tr><th>Setting</th><th>Effect</th><th>Choice for support</th></tr>
+<tr><td>Temperature</td><td>Makes the distribution sharper (low) or flatter (high)</td><td>0, because agents want repeatable answers</td></tr>
+<tr><td>top_p</td><td>Keeps only the most probable tokens with a total probability of p [6]</td><td>1 when the temperature is 0</td></tr>
+<tr><td>max_tokens</td><td>Stops the output at a fixed length</td><td>High enough that answers are not cut</td></tr>
+<tr><td>System prompt</td><td>Gives the role, the rules and the format</td><td>Short rules, and permission to say “I do not know”</td></tr>
+<tr><td>Effort</td><td>Controls how much a reasoning model thinks before it answers</td><td>Low for simple questions</td></tr>
+</table></div>
+<p>Not all models accept all settings. Claude Opus 5.6 rejects <code>temperature</code> and <code>top_p</code>. It uses <code>effort</code> instead. The service therefore keeps the settings of each model in its own class.</p>
+
+<h3>2.4 A long context is a product problem</h3>
+<p>The <b>context window</b> is the maximum number of tokens that the model can read at one time. A larger window does not remove the problem, for four reasons:</p>
+<ul>
+  <li><b>Cost.</b> The help centre has 2.97 million tokens. At $4 per million input tokens, one question with all articles would cost about $12. It also exceeds a window of 1 million tokens.</li>
+  <li><b>Speed.</b> The model must read the full prompt before it writes the first token.</li>
+  <li><b>Memory.</b> The model stores keys and values for each token (see section 2.5).</li>
+  <li><b>Quality.</b> Liu et al. [7] found that models use facts at the start and at the end of a long context better than facts in the middle. They call this effect “lost in the middle”.</li>
+</ul>
+
+<h3>2.5 Inference in real systems</h3>
+<p><b>Inference</b> is the use of a trained model. It has two phases, which Figure 2 shows:</p>
+<ol>
+  <li><b>Prefill:</b> the model reads all prompt tokens in parallel. This phase sets the time to first token (TTFT).</li>
+  <li><b>Decode:</b> the model writes the answer one token at a time. This phase sets the writing speed in tokens per second.</li>
+</ol>
+<figure>
+  <svg viewBox="0 0 760 72" role="img"><text x="10" y="20">Prefill: reads all tokens together</text><text x="350" y="20">Decode: writes one token at a time</text><rect x="10" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="10" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="50" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="50" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="90" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="90" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="130" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="130" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="170" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="170" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="210" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="210" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="250" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="250" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="290" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f1" x="290" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.12;1"/></rect><rect x="350" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="350" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.22;1"/></rect><rect x="390" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="390" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.29;1"/></rect><rect x="430" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="430" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.36;1"/></rect><rect x="470" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="470" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.43;1"/></rect><rect x="510" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="510" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.50;1"/></rect><rect x="550" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="550" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.57;1"/></rect><rect x="590" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="590" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.64;1"/></rect><rect x="630" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="630" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.71;1"/></rect><rect x="670" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="670" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.78;1"/></rect><rect x="710" y="34" width="36" height="28" rx="4" fill="var(--line)"/><rect class="f2" x="710" y="34" width="36" height="28" rx="4"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="discrete" values="0;1;1" keyTimes="0;0.85;1"/></rect></svg>
+  <figcaption><b>Figure 2. Prefill and decode.</b> The animation shows one request, from left to right. The blue prompt tokens light up together, because the model processes them in parallel. The orange answer tokens appear one after another, because each token depends on the token before it. For this reason, a model reads much faster than it writes. The figure is a diagram, not a measurement.</figcaption>
+</figure>
+<p>During decode, the model needs the keys and values of all earlier tokens. The <b>KV cache</b> stores them, so the model does not calculate them again. The cache needs this memory for each token of Qwen2.5-1.5B:</p>
+<p class="eq">28 layers × 2 heads × 128 numbers × 2 (K and V) × 2 bytes ≈ 28 KB</p>
+<p>A context of 8,192 tokens then needs about 224 MB for one user. Ten users need ten times more. This is why memory, and not only calculation speed, limits the number of users.</p>
+<p>Three methods decrease the load:</p>
+<ul>
+  <li><b>Quantization</b> stores the weights with fewer bits. Our model needs about 3.1 GB with 16 bits, but its file has only 0.99 GB with about 4 bits. The quality can decrease a little.</li>
+  <li><b>Continuous batching</b> processes the tokens of many users in one step. Servers such as vLLM combine it with efficient cache memory [8]. Sprint 4 uses this method.</li>
+  <li><b>Prompt caching</b> keeps the KV cache of a prompt start that does not change. Put fixed text first and variable text last.</li>
+</ul>
+
+<h2>3. Data and method</h2>
+<h3>3.1 Data</h3>
+<p>The project uses WixQA [9], a public set from the support of Wix, a website builder. It has the MIT licence. Table 2 shows the parts that this project uses.</p>
+<div class="scroll"><table>
+<caption><b>Table 2. The data.</b> Read the last column to see the use of each part. Notice the 100 test questions: no experiment in this sprint reads them. They stay unseen, so that the final check in Sprint 5 is honest.</caption>
+<tr><th>Part</th><th class="n">Size</th><th>Content</th><th>Use</th></tr>
+<tr><td>Help articles</td><td class="n">6,221</td><td>Median 257 tokens, longest 10,633</td><td>Context for the answers</td></tr>
+<tr><td>Simulated questions, dev</td><td class="n">100</td><td>Short questions with short reference answers</td><td>Selection of settings; this sprint uses 30</td></tr>
+<tr><td>Simulated questions, test</td><td class="n">100</td><td>The same type</td><td>Not used until Sprint 5</td></tr>
+<tr><td>Expert questions</td><td class="n">200</td><td>Real tickets with long expert answers</td><td>Sprints 2 and 5</td></tr>
+</table></div>
+<p>The experiments use the first 30 dev questions whose correct articles have at most 2,500 tokens. 98 % of the dev questions obey this limit.</p>
+
+<h3>3.2 Metric</h3>
+<p><b>Token F1</b> compares the words of the answer with the words of the reference answer. It ignores common words such as “the”:</p>
+<p class="eq">F1 = 2 · P · R / (P + R)</p>
+<p>P (precision) is the part of the answer words that occur in the reference. R (recall) is the part of the reference words that occur in the answer. The value is 0 for no common words and 1 for the same words.</p>
+<p>Token F1 is fast and free, but it has a weakness. It compares words and not meaning. A correct answer with other words gets a low value. For this reason, two reference points help you to read the values:</p>
+<ul>
+  <li><b>Floor, 0.07:</b> the mean value when the answer belongs to a different question. A useful model must be clearly above this value.</li>
+  <li><b>Simple method, 0.24 (0.20 to 0.29):</b> the first 60 words of the correct article, without a model.</li>
+</ul>
+<p>All ranges in this report are 95 % bootstrap confidence intervals. The bootstrap draws the questions again 2,000 times and shows how much the mean changes.</p>
+
+<h3>3.3 Equipment</h3>
+<p>All measurements ran on one laptop with 8 processor threads, 7.6 GB of memory and an NVIDIA GTX 1050 with 2 GB. The Ollama program ran two models: Qwen2.5-0.5B and Qwen2.5-1.5B. The GPU holds only a part of the larger model.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 The correct article matters more than the model</h3>
+<p>We compared three variants on the same 30 questions. A reviewer compared each answer with the reference answer. The model names were hidden, and the order was random.</p>
+<figure>
+  <div class='legend'><span><i class='g0'></i>Correct</span><span><i class='g1'></i>Partly correct</span><span><i class='g2'></i>Wrong or invented</span></div><svg viewBox="0 0 760 132" role="img"><text x="238" y="25" text-anchor="end">qwen2.5:1.5b, no article</text><rect class="g0" x="250.0" y="6" width="48.0" height="28" rx="4" data-tip="qwen2.5:1.5b, no article: Correct, 3 / 30"/><text class="g0t" x="260.0" y="25">3</text><rect class="g1" x="300.0" y="6" width="131.3" height="28" rx="4" data-tip="qwen2.5:1.5b, no article: Partly correct, 8 / 30"/><text class="g1t" x="310.0" y="25">8</text><rect class="g2" x="433.3" y="6" width="314.7" height="28" rx="4" data-tip="qwen2.5:1.5b, no article: Wrong or invented, 19 / 30"/><text class="g2t" x="443.3" y="25">19</text><text x="238" y="69" text-anchor="end">qwen2.5:0.5b, correct article</text><rect class="g0" x="250.0" y="50" width="181.3" height="28" rx="4" data-tip="qwen2.5:0.5b, correct article: Correct, 11 / 30"/><text class="g0t" x="260.0" y="69">11</text><rect class="g1" x="433.3" y="50" width="148.0" height="28" rx="4" data-tip="qwen2.5:0.5b, correct article: Partly correct, 9 / 30"/><text class="g1t" x="443.3" y="69">9</text><rect class="g2" x="583.3" y="50" width="164.7" height="28" rx="4" data-tip="qwen2.5:0.5b, correct article: Wrong or invented, 10 / 30"/><text class="g2t" x="593.3" y="69">10</text><text x="238" y="113" text-anchor="end">qwen2.5:1.5b, correct article</text><rect class="g0" x="250.0" y="94" width="214.7" height="28" rx="4" data-tip="qwen2.5:1.5b, correct article: Correct, 13 / 30"/><text class="g0t" x="260.0" y="113">13</text><rect class="g1" x="466.7" y="94" width="164.7" height="28" rx="4" data-tip="qwen2.5:1.5b, correct article: Partly correct, 10 / 30"/><text class="g1t" x="476.7" y="113">10</text><rect class="g2" x="633.3" y="94" width="114.7" height="28" rx="4" data-tip="qwen2.5:1.5b, correct article: Wrong or invented, 7 / 30"/><text class="g2t" x="643.3" y="113">7</text></svg>
+  <figcaption><b>Figure 3. Blind review of 90 answers.</b> Each bar is one variant, and its parts add up to 30 questions. Blue is correct, grey is partly correct, and orange is wrong or invented. Compare the first bar with the last bar: the same model changes from 3 to 13 correct answers when it gets the article. The two lower bars are similar, so the size of the model matters less here.</figcaption>
+</figure>
+<p>On the scale from 0 to 2, the article adds 0.73 (0.37 to 1.03) points for the larger model. The range is fully above zero, so the effect is reliable. The larger model gains 0.17 (−0.07 to 0.40) points over the smaller model. This range includes zero, so 30 questions do not show which model is better.</p>
+<p>The reviewer was Claude, the AI assistant that built this project. A person should check a sample of these grades. The file <code>results/sprint1/review.json</code> contains them.</p>
+
+<h3>4.2 The word metric agrees only in part</h3>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>qwen2.5:0.5b</span><span><i style="background:var(--s2)"></i>qwen2.5:1.5b</span><span><i style="height:0;border-top:2px dashed var(--muted);border-radius:0;vertical-align:4px"></i>Wrong-answer floor, 0.07</span></div><svg viewBox="0 0 760 274" role="img"><text x="44" y="20">Token F1</text><line class="grid" x1="44" x2="750" y1="244.0" y2="244.0"/><text x="36" y="248.0" text-anchor="end">0</text><line class="grid" x1="44" x2="750" y1="174.0" y2="174.0"/><text x="36" y="178.0" text-anchor="end">0.2</text><line class="grid" x1="44" x2="750" y1="104.0" y2="104.0"/><text x="36" y="108.0" text-anchor="end">0.4</text><line class="grid" x1="44" x2="750" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">0.6</text><path class="f1" data-tip="qwen2.5:0.5b, No article: 0.27 (95 % CI 0.23–0.31)" d="M124.7,244V155.1q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="136.7" x2="136.7" y1="165.0" y2="136.8"/><text class="v" x="136.7" y="130.8" text-anchor="middle">0.27</text><path class="f2" data-tip="qwen2.5:1.5b, No article: 0.30 (95 % CI 0.26–0.33)" d="M174.7,244V144.3q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="186.7" x2="186.7" y1="152.2" y2="128.3"/><text class="v" x="186.7" y="122.3" text-anchor="middle">0.30</text><text x="161.7" y="264" text-anchor="middle">No article</text><path class="f1" data-tip="qwen2.5:0.5b, Correct article: 0.40 (95 % CI 0.33–0.46)" d="M360.0,244V109.1q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="372.0" x2="372.0" y1="127.2" y2="83.8"/><text class="v" x="372.0" y="77.8" text-anchor="middle">0.40</text><path class="f2" data-tip="qwen2.5:1.5b, Correct article: 0.39 (95 % CI 0.33–0.45)" d="M410.0,244V110.9q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="422.0" x2="422.0" y1="128.2" y2="85.1"/><text class="v" x="422.0" y="79.1" text-anchor="middle">0.39</text><text x="397.0" y="264" text-anchor="middle">Correct article</text><path class="f1" data-tip="qwen2.5:0.5b, Correct + 4 wrong: 0.32 (95 % CI 0.27–0.37)" d="M595.3,244V134.5q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="607.3" x2="607.3" y1="148.1" y2="113.9"/><text class="v" x="607.3" y="107.9" text-anchor="middle">0.32</text><path class="f2" data-tip="qwen2.5:1.5b, Correct + 4 wrong: 0.35 (95 % CI 0.29–0.41)" d="M645.3,244V124.4q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="657.3" x2="657.3" y1="142.9" y2="99.7"/><text class="v" x="657.3" y="93.7" text-anchor="middle">0.35</text><text x="632.3" y="264" text-anchor="middle">Correct + 4 wrong</text><line x1="44" x2="750" y1="218.5" y2="218.5" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>
+  <figcaption><b>Figure 4. Token F1 for three types of context.</b> Higher is better. The thin vertical lines show the 95 % confidence interval, and the dashed line shows the value for an answer to a different question. The correct article increases F1 for both models. Four additional wrong articles decrease it again, most clearly for the 0.5B model. Notice that all bars stay far below 1, also for correct answers, because the metric compares words.</figcaption>
+</figure>
+<p>The change from extra articles is −0.07 (−0.12 to −0.03) for the 0.5B model and −0.04 (−0.11 to 0.02) for the 1.5B model. Only the first range is fully below zero. The 0.5B model also reached the length limit in 12 of 30 answers, because it did not follow the rule “at most three sentences”.</p>
+<p>The metric has a serious limit. A wrong answer got up to 0.49, and a correct answer got as little as 0.12. The examples below show the reason.</p>
+<details><summary>can i temporarily unpublish my website and stop billing, then access it later</summary><p><b>Reference:</b> You can temporarily unpublish your website to make it inaccessible to the public, but unpublishing does not stop billing for your domain or Premium plan. Canceling your Premium plan will not delete your website, and you can restore the plan later by turning auto-renew back on or purchasing a new plan if the subscription has ended.</p><p><b>qwen2.5:1.5b, no article</b> (Token F1 0.28): Yes, you can temporarily unpublish your website and stop billing by going to the &quot;Settings&quot; section, then selecting &quot;Billing &amp; Payments&quot; and &quot;Unpublish Website.&quot; This will allow you to access your website later without being charged.</p><p><b>qwen2.5:1.5b, correct article</b> (Token F1 0.22): Yes, you can temporarily unpublish your website and stop billing by going to your site&#x27;s dashboard and selecting &quot;Unpublish&quot; there. Once unpublished, your site will no longer be accessible to the public, but you can still access the editor and publish it again at any time.</p><p><b>qwen2.5:1.5b, correct + 4 wrong</b> (Token F1 0.24): Yes, you can temporarily unpublish your website and stop billing, then access it later. To do this, go to the &quot;Unpublish Site&quot; option in the Wix Editor or from your site&#x27;s dashboard. Once your site is unpublished, you can still access the editor and make changes, but it will not be live. You can then publish it again at any time.</p></details><details><summary>how can I find my domain information purchased from Wix</summary><p><b>Reference:</b> use the Wix Whois Lookup tool to find detailed information about your domain, including registrar details, registration date, and expiration date.</p><p><b>qwen2.5:1.5b, no article</b> (Token F1 0.15): To find your domain information purchased from Wix, you should first check your Wix account settings. Navigate to your account dashboard, then go to the &quot;Settings&quot; section. Look for the &quot;Domain&quot; or &quot;Website&quot; settings, where you can find your domain name and its associated information. If you&#x27;re unable to locate this information, you may need to contact Wix support for assistance.</p><p><b>qwen2.5:1.5b, correct article</b> (Token F1 0.60): You can find your domain information purchased from Wix by using the Wix Whois Lookup tool. To do this, go to the tool, enter the domain name you want to look up, and click Search. The tool will display the domain details, including the registrar, registration date, and expiration date.</p><p><b>qwen2.5:1.5b, correct + 4 wrong</b> (Token F1 0.50): You can find your domain information purchased from Wix by using the Wix Whois Lookup tool. To do this, go to the Wix Whois Lookup tool, enter the domain name you want to look up, and click Search. The tool will then display detailed information about the domain, including the registrar details, the date it was registered, and when it expires.</p></details>
+<p>In the first example, all three answers say that billing stops. This is false and could cost the customer money. Token F1 does not detect it.</p>
+
+<h3>4.3 The position of a fact had no effect at 4,000 tokens</h3>
+<p>We hid a five-digit code in about 4,000 tokens of help articles, at five positions from the start to the end. The models found it in 100 % (0.5B) and 100 % (1.5B) of the cases.</p>
+<p>Then we made the test harder, with five similar codes in one context. The result was 100 % (0.5B) and 100 % (1.5B), with 100 questions for each model.</p>
+<p>This test does not show the “lost in the middle” effect. It does not disprove the effect either: our context is short, and the question repeats the words of the fact. Section 4.2 shows a different problem of long contexts. Similar but wrong articles decrease the quality of real answers.</p>
+
+<h3>4.4 A high temperature decreases quality and repeatability</h3>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Quality (token F1)</span><span><i style="background:var(--s2)"></i>Agreement between 3 runs</span></div><svg viewBox="0 0 760 274" role="img"><text x="44" y="20">Token F1</text><line class="grid" x1="44" x2="750" y1="244.0" y2="244.0"/><text x="36" y="248.0" text-anchor="end">0</text><line class="grid" x1="44" x2="750" y1="191.5" y2="191.5"/><text x="36" y="195.5" text-anchor="end">0.25</text><line class="grid" x1="44" x2="750" y1="139.0" y2="139.0"/><text x="36" y="143.0" text-anchor="end">0.5</text><line class="grid" x1="44" x2="750" y1="86.5" y2="86.5"/><text x="36" y="90.5" text-anchor="end">0.75</text><line class="grid" x1="44" x2="750" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">1</text><path class="f1" data-tip="Quality (token F1), T = 0.0: 0.32 (95 % CI 0.26–0.40)" d="M124.7,244V181.1q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="136.7" x2="136.7" y1="190.2" y2="160.9"/><text class="v" x="136.7" y="154.9" text-anchor="middle">0.32</text><path class="f2" data-tip="Agreement between 3 runs, T = 0.0: 0.92 (95 % CI 0.84–0.98)" d="M174.7,244V55.7q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="186.7" x2="186.7" y1="67.6" y2="38.4"/><text class="v" x="186.7" y="32.4" text-anchor="middle">0.92</text><text x="161.7" y="264" text-anchor="middle">T = 0.0</text><path class="f1" data-tip="Quality (token F1), T = 0.7: 0.34 (95 % CI 0.27–0.43)" d="M360.0,244V175.8q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="372.0" x2="372.0" y1="186.9" y2="154.7"/><text class="v" x="372.0" y="148.7" text-anchor="middle">0.34</text><path class="f2" data-tip="Agreement between 3 runs, T = 0.7: 0.44 (95 % CI 0.35–0.53)" d="M410.0,244V155.5q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="422.0" x2="422.0" y1="170.9" y2="131.9"/><text class="v" x="422.0" y="125.9" text-anchor="middle">0.44</text><text x="397.0" y="264" text-anchor="middle">T = 0.7</text><path class="f1" data-tip="Quality (token F1), T = 1.3: 0.24 (95 % CI 0.17–0.31)" d="M595.3,244V197.4q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="607.3" x2="607.3" y1="207.7" y2="178.8"/><text class="v" x="607.3" y="172.8" text-anchor="middle">0.24</text><path class="f2" data-tip="Agreement between 3 runs, T = 1.3: 0.26 (95 % CI 0.21–0.31)" d="M645.3,244V192.7q0,-4 4,-4h16q4,0 4,4V244z"/><line class="ci" x1="657.3" x2="657.3" y1="198.9" y2="178.3"/><text class="v" x="657.3" y="172.3" text-anchor="middle">0.26</text><text x="632.3" y="264" text-anchor="middle">T = 1.3</text></svg>
+  <figcaption><b>Figure 5. Effect of the temperature.</b> The blue bars show the quality against the reference answer. The orange bars show how similar three answers to the same question are (1 means the same words). Read the figure from left to right. The agreement decreases strongly at each step, but the quality decreases only at T = 1.3. The values come from 12 questions with 3 runs each, so small differences are not reliable.</figcaption>
+</figure>
+<p>For support, T = 0 is the best choice: the quality is the same as at 0.7, and the answers repeat better. But T = 0 does not guarantee the same text. Only 7 of 12 questions gave three identical answers. A probable cause is rounding: the server divides the calculation differently when a part of the prompt is in the cache.</p>
+
+<h3>4.5 Speed depends on the prompt length and on the queue</h3>
+<figure>
+  <div class="legend"><span><i style="background:var(--s1)"></i>qwen2.5:0.5b</span><span><i style="background:var(--s2)"></i>qwen2.5:1.5b</span></div><svg viewBox="0 0 760 324" role="img"><text x="44" y="20">Time to first token, s</text><line class="grid" x1="44" x2="729" y1="274.0" y2="274.0"/><text x="36" y="278.0" text-anchor="end">0</text><line class="grid" x1="44" x2="729" y1="214.0" y2="214.0"/><text x="36" y="218.0" text-anchor="end">3</text><line class="grid" x1="44" x2="729" y1="154.0" y2="154.0"/><text x="36" y="158.0" text-anchor="end">6</text><line class="grid" x1="44" x2="729" y1="94.0" y2="94.0"/><text x="36" y="98.0" text-anchor="end">9</text><line class="grid" x1="44" x2="729" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">12</text><text x="44.0" y="294" text-anchor="middle">0</text><text x="158.2" y="294" text-anchor="middle">1,000</text><text x="272.3" y="294" text-anchor="middle">2,000</text><text x="386.5" y="294" text-anchor="middle">3,000</text><text x="500.7" y="294" text-anchor="middle">4,000</text><text x="614.8" y="294" text-anchor="middle">5,000</text><text x="729.0" y="294" text-anchor="middle">6,000</text><circle class="f1" cx="49.8" cy="273.0" r="5" data-tip="qwen2.5:0.5b: 51 tokens, 0.1 s"/><circle class="f1" cx="51.0" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 61 tokens, 0.0 s"/><circle class="f1" cx="51.2" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 63 tokens, 0.0 s"/><circle class="f1" cx="50.9" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="50.9" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="50.7" cy="272.7" r="5" data-tip="qwen2.5:0.5b: 59 tokens, 0.1 s"/><circle class="f1" cx="50.9" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="51.1" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 62 tokens, 0.0 s"/><circle class="f1" cx="49.9" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 52 tokens, 0.0 s"/><circle class="f1" cx="50.9" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="50.4" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 56 tokens, 0.0 s"/><circle class="f1" cx="51.1" cy="273.2" r="5" data-tip="qwen2.5:0.5b: 62 tokens, 0.0 s"/><circle class="f1" cx="50.4" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 56 tokens, 0.0 s"/><circle class="f1" cx="50.5" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 57 tokens, 0.0 s"/><circle class="f1" cx="50.2" cy="273.5" r="5" data-tip="qwen2.5:0.5b: 54 tokens, 0.0 s"/><circle class="f1" cx="50.1" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 53 tokens, 0.0 s"/><circle class="f1" cx="50.2" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 54 tokens, 0.0 s"/><circle class="f1" cx="50.6" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 58 tokens, 0.0 s"/><circle class="f1" cx="51.4" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 65 tokens, 0.0 s"/><circle class="f1" cx="50.4" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 56 tokens, 0.0 s"/><circle class="f1" cx="50.4" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 56 tokens, 0.0 s"/><circle class="f1" cx="49.9" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 52 tokens, 0.0 s"/><circle class="f1" cx="51.2" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 63 tokens, 0.0 s"/><circle class="f1" cx="50.6" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 58 tokens, 0.0 s"/><circle class="f1" cx="50.9" cy="273.1" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="50.3" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 55 tokens, 0.0 s"/><circle class="f1" cx="50.3" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 55 tokens, 0.0 s"/><circle class="f1" cx="49.8" cy="273.5" r="5" data-tip="qwen2.5:0.5b: 51 tokens, 0.0 s"/><circle class="f1" cx="50.5" cy="273.4" r="5" data-tip="qwen2.5:0.5b: 57 tokens, 0.0 s"/><circle class="f1" cx="50.9" cy="273.3" r="5" data-tip="qwen2.5:0.5b: 60 tokens, 0.0 s"/><circle class="f1" cx="153.3" cy="264.8" r="5" data-tip="qwen2.5:0.5b: 957 tokens, 0.5 s"/><circle class="f1" cx="236.9" cy="258.9" r="5" data-tip="qwen2.5:0.5b: 1,690 tokens, 0.8 s"/><circle class="f1" cx="105.4" cy="269.3" r="5" data-tip="qwen2.5:0.5b: 538 tokens, 0.2 s"/><circle class="f1" cx="160.9" cy="265.2" r="5" data-tip="qwen2.5:0.5b: 1,024 tokens, 0.4 s"/><circle class="f1" cx="234.8" cy="259.0" r="5" data-tip="qwen2.5:0.5b: 1,671 tokens, 0.8 s"/><circle class="f1" cx="155.4" cy="265.2" r="5" data-tip="qwen2.5:0.5b: 976 tokens, 0.4 s"/><circle class="f1" cx="228.7" cy="259.5" r="5" data-tip="qwen2.5:0.5b: 1,618 tokens, 0.7 s"/><circle class="f1" cx="204.5" cy="260.4" r="5" data-tip="qwen2.5:0.5b: 1,406 tokens, 0.7 s"/><circle class="f1" cx="101.3" cy="270.1" r="5" data-tip="qwen2.5:0.5b: 502 tokens, 0.2 s"/><circle class="f1" cx="264.2" cy="255.5" r="5" data-tip="qwen2.5:0.5b: 1,929 tokens, 0.9 s"/><circle class="f1" cx="62.4" cy="272.5" r="5" data-tip="qwen2.5:0.5b: 161 tokens, 0.1 s"/><circle class="f1" cx="69.0" cy="272.3" r="5" data-tip="qwen2.5:0.5b: 219 tokens, 0.1 s"/><circle class="f1" cx="72.1" cy="272.3" r="5" data-tip="qwen2.5:0.5b: 246 tokens, 0.1 s"/><circle class="f1" cx="93.0" cy="270.7" r="5" data-tip="qwen2.5:0.5b: 429 tokens, 0.2 s"/><circle class="f1" cx="74.4" cy="271.8" r="5" data-tip="qwen2.5:0.5b: 266 tokens, 0.1 s"/><circle class="f1" cx="134.3" cy="267.0" r="5" data-tip="qwen2.5:0.5b: 791 tokens, 0.3 s"/><circle class="f1" cx="73.3" cy="272.0" r="5" data-tip="qwen2.5:0.5b: 257 tokens, 0.1 s"/><circle class="f1" cx="218.4" cy="260.6" r="5" data-tip="qwen2.5:0.5b: 1,528 tokens, 0.7 s"/><circle class="f1" cx="165.5" cy="263.7" r="5" data-tip="qwen2.5:0.5b: 1,064 tokens, 0.5 s"/><circle class="f1" cx="174.6" cy="264.5" r="5" data-tip="qwen2.5:0.5b: 1,144 tokens, 0.5 s"/><circle class="f1" cx="218.0" cy="260.5" r="5" data-tip="qwen2.5:0.5b: 1,524 tokens, 0.7 s"/><circle class="f1" cx="136.0" cy="272.6" r="5" data-tip="qwen2.5:0.5b: 806 tokens, 0.1 s"/><circle class="f1" cx="143.4" cy="266.1" r="5" data-tip="qwen2.5:0.5b: 871 tokens, 0.4 s"/><circle class="f1" cx="293.3" cy="252.3" r="5" data-tip="qwen2.5:0.5b: 2,184 tokens, 1.1 s"/><circle class="f1" cx="115.8" cy="268.5" r="5" data-tip="qwen2.5:0.5b: 629 tokens, 0.3 s"/><circle class="f1" cx="72.0" cy="272.2" r="5" data-tip="qwen2.5:0.5b: 245 tokens, 0.1 s"/><circle class="f1" cx="172.2" cy="264.5" r="5" data-tip="qwen2.5:0.5b: 1,123 tokens, 0.5 s"/><circle class="f1" cx="121.9" cy="268.2" r="5" data-tip="qwen2.5:0.5b: 682 tokens, 0.3 s"/><circle class="f1" cx="91.5" cy="270.7" r="5" data-tip="qwen2.5:0.5b: 416 tokens, 0.2 s"/><circle class="f1" cx="88.5" cy="270.5" r="5" data-tip="qwen2.5:0.5b: 390 tokens, 0.2 s"/><circle class="f1" cx="449.9" cy="233.3" r="5" data-tip="qwen2.5:0.5b: 3,555 tokens, 2.0 s"/><circle class="f1" cx="551.9" cy="217.2" r="5" data-tip="qwen2.5:0.5b: 4,449 tokens, 2.8 s"/><circle class="f1" cx="413.1" cy="238.4" r="5" data-tip="qwen2.5:0.5b: 3,233 tokens, 1.8 s"/><circle class="f1" cx="453.1" cy="233.1" r="5" data-tip="qwen2.5:0.5b: 3,583 tokens, 2.0 s"/><circle class="f1" cx="462.8" cy="231.0" r="5" data-tip="qwen2.5:0.5b: 3,668 tokens, 2.1 s"/><circle class="f1" cx="488.6" cy="227.7" r="5" data-tip="qwen2.5:0.5b: 3,894 tokens, 2.3 s"/><circle class="f1" cx="586.5" cy="212.7" r="5" data-tip="qwen2.5:0.5b: 4,752 tokens, 3.1 s"/><circle class="f1" cx="523.3" cy="223.2" r="5" data-tip="qwen2.5:0.5b: 4,198 tokens, 2.5 s"/><circle class="f1" cx="379.8" cy="242.2" r="5" data-tip="qwen2.5:0.5b: 2,941 tokens, 1.6 s"/><circle class="f1" cx="669.6" cy="199.9" r="5" data-tip="qwen2.5:0.5b: 5,480 tokens, 3.7 s"/><circle class="f1" cx="342.1" cy="246.4" r="5" data-tip="qwen2.5:0.5b: 2,611 tokens, 1.4 s"/><circle class="f1" cx="221.5" cy="259.4" r="5" data-tip="qwen2.5:0.5b: 1,555 tokens, 0.7 s"/><circle class="f1" cx="376.0" cy="242.7" r="5" data-tip="qwen2.5:0.5b: 2,908 tokens, 1.6 s"/><circle class="f1" cx="410.4" cy="238.7" r="5" data-tip="qwen2.5:0.5b: 3,209 tokens, 1.8 s"/><circle class="f1" cx="476.3" cy="229.5" r="5" data-tip="qwen2.5:0.5b: 3,787 tokens, 2.2 s"/><circle class="f1" cx="370.4" cy="242.8" r="5" data-tip="qwen2.5:0.5b: 2,859 tokens, 1.6 s"/><circle class="f1" cx="425.8" cy="236.0" r="5" data-tip="qwen2.5:0.5b: 3,344 tokens, 1.9 s"/><circle class="f1" cx="528.2" cy="221.9" r="5" data-tip="qwen2.5:0.5b: 4,241 tokens, 2.6 s"/><circle class="f1" cx="552.0" cy="218.3" r="5" data-tip="qwen2.5:0.5b: 4,450 tokens, 2.8 s"/><circle class="f1" cx="506.3" cy="223.6" r="5" data-tip="qwen2.5:0.5b: 4,049 tokens, 2.5 s"/><circle class="f1" cx="565.7" cy="215.4" r="5" data-tip="qwen2.5:0.5b: 4,570 tokens, 2.9 s"/><circle class="f1" cx="483.2" cy="226.7" r="5" data-tip="qwen2.5:0.5b: 3,847 tokens, 2.4 s"/><circle class="f1" cx="383.9" cy="240.8" r="5" data-tip="qwen2.5:0.5b: 2,977 tokens, 1.7 s"/><circle class="f1" cx="612.3" cy="206.7" r="5" data-tip="qwen2.5:0.5b: 4,978 tokens, 3.4 s"/><circle class="f1" cx="451.0" cy="238.7" r="5" data-tip="qwen2.5:0.5b: 3,565 tokens, 1.8 s"/><circle class="f1" cx="403.7" cy="238.8" r="5" data-tip="qwen2.5:0.5b: 3,151 tokens, 1.8 s"/><circle class="f1" cx="540.4" cy="219.8" r="5" data-tip="qwen2.5:0.5b: 4,348 tokens, 2.7 s"/><circle class="f1" cx="450.1" cy="232.3" r="5" data-tip="qwen2.5:0.5b: 3,557 tokens, 2.1 s"/><circle class="f1" cx="398.0" cy="238.0" r="5" data-tip="qwen2.5:0.5b: 3,101 tokens, 1.8 s"/><circle class="f1" cx="421.1" cy="236.6" r="5" data-tip="qwen2.5:0.5b: 3,303 tokens, 1.9 s"/><circle class="f2" cx="49.8" cy="269.3" r="5" data-tip="qwen2.5:1.5b: 51 tokens, 0.2 s"/><circle class="f2" cx="51.0" cy="268.6" r="5" data-tip="qwen2.5:1.5b: 61 tokens, 0.3 s"/><circle class="f2" cx="51.2" cy="269.1" r="5" data-tip="qwen2.5:1.5b: 63 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.1" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.1" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.2 s"/><circle class="f2" cx="50.7" cy="269.0" r="5" data-tip="qwen2.5:1.5b: 59 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.0" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.3 s"/><circle class="f2" cx="51.1" cy="268.9" r="5" data-tip="qwen2.5:1.5b: 62 tokens, 0.3 s"/><circle class="f2" cx="49.9" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 52 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.1" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.2 s"/><circle class="f2" cx="50.4" cy="270.8" r="5" data-tip="qwen2.5:1.5b: 56 tokens, 0.2 s"/><circle class="f2" cx="51.1" cy="269.0" r="5" data-tip="qwen2.5:1.5b: 62 tokens, 0.2 s"/><circle class="f2" cx="50.4" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 56 tokens, 0.2 s"/><circle class="f2" cx="50.5" cy="270.8" r="5" data-tip="qwen2.5:1.5b: 57 tokens, 0.2 s"/><circle class="f2" cx="50.2" cy="270.5" r="5" data-tip="qwen2.5:1.5b: 54 tokens, 0.2 s"/><circle class="f2" cx="50.1" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 53 tokens, 0.2 s"/><circle class="f2" cx="50.2" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 54 tokens, 0.2 s"/><circle class="f2" cx="50.6" cy="269.2" r="5" data-tip="qwen2.5:1.5b: 58 tokens, 0.2 s"/><circle class="f2" cx="51.4" cy="269.0" r="5" data-tip="qwen2.5:1.5b: 65 tokens, 0.3 s"/><circle class="f2" cx="50.4" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 56 tokens, 0.2 s"/><circle class="f2" cx="50.4" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 56 tokens, 0.2 s"/><circle class="f2" cx="49.9" cy="269.9" r="5" data-tip="qwen2.5:1.5b: 52 tokens, 0.2 s"/><circle class="f2" cx="51.2" cy="269.2" r="5" data-tip="qwen2.5:1.5b: 63 tokens, 0.2 s"/><circle class="f2" cx="50.6" cy="269.3" r="5" data-tip="qwen2.5:1.5b: 58 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.4" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.2 s"/><circle class="f2" cx="50.3" cy="270.9" r="5" data-tip="qwen2.5:1.5b: 55 tokens, 0.2 s"/><circle class="f2" cx="50.3" cy="271.0" r="5" data-tip="qwen2.5:1.5b: 55 tokens, 0.2 s"/><circle class="f2" cx="49.8" cy="270.6" r="5" data-tip="qwen2.5:1.5b: 51 tokens, 0.2 s"/><circle class="f2" cx="50.5" cy="269.4" r="5" data-tip="qwen2.5:1.5b: 57 tokens, 0.2 s"/><circle class="f2" cx="50.9" cy="269.4" r="5" data-tip="qwen2.5:1.5b: 60 tokens, 0.2 s"/><circle class="f2" cx="153.3" cy="243.8" r="5" data-tip="qwen2.5:1.5b: 957 tokens, 1.5 s"/><circle class="f2" cx="236.9" cy="217.6" r="5" data-tip="qwen2.5:1.5b: 1,690 tokens, 2.8 s"/><circle class="f2" cx="105.4" cy="257.9" r="5" data-tip="qwen2.5:1.5b: 538 tokens, 0.8 s"/><circle class="f2" cx="160.9" cy="243.8" r="5" data-tip="qwen2.5:1.5b: 1,024 tokens, 1.5 s"/><circle class="f2" cx="234.8" cy="218.6" r="5" data-tip="qwen2.5:1.5b: 1,671 tokens, 2.8 s"/><circle class="f2" cx="155.4" cy="243.8" r="5" data-tip="qwen2.5:1.5b: 976 tokens, 1.5 s"/><circle class="f2" cx="228.7" cy="219.7" r="5" data-tip="qwen2.5:1.5b: 1,618 tokens, 2.7 s"/><circle class="f2" cx="204.5" cy="229.6" r="5" data-tip="qwen2.5:1.5b: 1,406 tokens, 2.2 s"/><circle class="f2" cx="101.3" cy="259.9" r="5" data-tip="qwen2.5:1.5b: 502 tokens, 0.7 s"/><circle class="f2" cx="264.2" cy="210.4" r="5" data-tip="qwen2.5:1.5b: 1,929 tokens, 3.2 s"/><circle class="f2" cx="62.4" cy="267.4" r="5" data-tip="qwen2.5:1.5b: 161 tokens, 0.3 s"/><circle class="f2" cx="69.0" cy="266.6" r="5" data-tip="qwen2.5:1.5b: 219 tokens, 0.4 s"/><circle class="f2" cx="72.1" cy="266.5" r="5" data-tip="qwen2.5:1.5b: 246 tokens, 0.4 s"/><circle class="f2" cx="93.0" cy="261.8" r="5" data-tip="qwen2.5:1.5b: 429 tokens, 0.6 s"/><circle class="f2" cx="74.4" cy="264.6" r="5" data-tip="qwen2.5:1.5b: 266 tokens, 0.5 s"/><circle class="f2" cx="134.3" cy="249.0" r="5" data-tip="qwen2.5:1.5b: 791 tokens, 1.2 s"/><circle class="f2" cx="73.3" cy="265.9" r="5" data-tip="qwen2.5:1.5b: 257 tokens, 0.4 s"/><circle class="f2" cx="218.4" cy="226.6" r="5" data-tip="qwen2.5:1.5b: 1,528 tokens, 2.4 s"/><circle class="f2" cx="165.5" cy="241.3" r="5" data-tip="qwen2.5:1.5b: 1,064 tokens, 1.6 s"/><circle class="f2" cx="174.6" cy="237.0" r="5" data-tip="qwen2.5:1.5b: 1,144 tokens, 1.9 s"/><circle class="f2" cx="218.0" cy="226.3" r="5" data-tip="qwen2.5:1.5b: 1,524 tokens, 2.4 s"/><circle class="f2" cx="136.0" cy="267.1" r="5" data-tip="qwen2.5:1.5b: 806 tokens, 0.3 s"/><circle class="f2" cx="143.4" cy="247.2" r="5" data-tip="qwen2.5:1.5b: 871 tokens, 1.3 s"/><circle class="f2" cx="293.3" cy="199.2" r="5" data-tip="qwen2.5:1.5b: 2,184 tokens, 3.7 s"/><circle class="f2" cx="115.8" cy="252.2" r="5" data-tip="qwen2.5:1.5b: 629 tokens, 1.1 s"/><circle class="f2" cx="72.0" cy="266.3" r="5" data-tip="qwen2.5:1.5b: 245 tokens, 0.4 s"/><circle class="f2" cx="172.2" cy="234.7" r="5" data-tip="qwen2.5:1.5b: 1,123 tokens, 2.0 s"/><circle class="f2" cx="121.9" cy="251.8" r="5" data-tip="qwen2.5:1.5b: 682 tokens, 1.1 s"/><circle class="f2" cx="91.5" cy="261.7" r="5" data-tip="qwen2.5:1.5b: 416 tokens, 0.6 s"/><circle class="f2" cx="88.5" cy="262.0" r="5" data-tip="qwen2.5:1.5b: 390 tokens, 0.6 s"/><circle class="f2" cx="449.9" cy="147.1" r="5" data-tip="qwen2.5:1.5b: 3,555 tokens, 6.3 s"/><circle class="f2" cx="551.9" cy="104.5" r="5" data-tip="qwen2.5:1.5b: 4,449 tokens, 8.5 s"/><circle class="f2" cx="413.1" cy="156.9" r="5" data-tip="qwen2.5:1.5b: 3,233 tokens, 5.9 s"/><circle class="f2" cx="453.1" cy="144.5" r="5" data-tip="qwen2.5:1.5b: 3,583 tokens, 6.5 s"/><circle class="f2" cx="462.8" cy="135.1" r="5" data-tip="qwen2.5:1.5b: 3,668 tokens, 6.9 s"/><circle class="f2" cx="488.6" cy="128.5" r="5" data-tip="qwen2.5:1.5b: 3,894 tokens, 7.3 s"/><circle class="f2" cx="586.5" cy="87.9" r="5" data-tip="qwen2.5:1.5b: 4,752 tokens, 9.3 s"/><circle class="f2" cx="523.3" cy="113.5" r="5" data-tip="qwen2.5:1.5b: 4,198 tokens, 8.0 s"/><circle class="f2" cx="379.8" cy="170.1" r="5" data-tip="qwen2.5:1.5b: 2,941 tokens, 5.2 s"/><circle class="f2" cx="669.6" cy="56.3" r="5" data-tip="qwen2.5:1.5b: 5,480 tokens, 10.9 s"/><circle class="f2" cx="342.1" cy="184.2" r="5" data-tip="qwen2.5:1.5b: 2,611 tokens, 4.5 s"/><circle class="f2" cx="221.5" cy="223.9" r="5" data-tip="qwen2.5:1.5b: 1,555 tokens, 2.5 s"/><circle class="f2" cx="376.0" cy="172.2" r="5" data-tip="qwen2.5:1.5b: 2,908 tokens, 5.1 s"/><circle class="f2" cx="410.4" cy="157.8" r="5" data-tip="qwen2.5:1.5b: 3,209 tokens, 5.8 s"/><circle class="f2" cx="476.3" cy="133.9" r="5" data-tip="qwen2.5:1.5b: 3,787 tokens, 7.0 s"/><circle class="f2" cx="370.4" cy="173.3" r="5" data-tip="qwen2.5:1.5b: 2,859 tokens, 5.0 s"/><circle class="f2" cx="425.8" cy="152.9" r="5" data-tip="qwen2.5:1.5b: 3,344 tokens, 6.1 s"/><circle class="f2" cx="528.2" cy="113.0" r="5" data-tip="qwen2.5:1.5b: 4,241 tokens, 8.1 s"/><circle class="f2" cx="552.0" cy="103.6" r="5" data-tip="qwen2.5:1.5b: 4,450 tokens, 8.5 s"/><circle class="f2" cx="506.3" cy="122.9" r="5" data-tip="qwen2.5:1.5b: 4,049 tokens, 7.6 s"/><circle class="f2" cx="565.7" cy="99.0" r="5" data-tip="qwen2.5:1.5b: 4,570 tokens, 8.8 s"/><circle class="f2" cx="483.2" cy="130.0" r="5" data-tip="qwen2.5:1.5b: 3,847 tokens, 7.2 s"/><circle class="f2" cx="383.9" cy="168.4" r="5" data-tip="qwen2.5:1.5b: 2,977 tokens, 5.3 s"/><circle class="f2" cx="612.3" cy="79.9" r="5" data-tip="qwen2.5:1.5b: 4,978 tokens, 9.7 s"/><circle class="f2" cx="451.0" cy="144.5" r="5" data-tip="qwen2.5:1.5b: 3,565 tokens, 6.5 s"/><circle class="f2" cx="403.7" cy="159.3" r="5" data-tip="qwen2.5:1.5b: 3,151 tokens, 5.7 s"/><circle class="f2" cx="540.4" cy="109.2" r="5" data-tip="qwen2.5:1.5b: 4,348 tokens, 8.2 s"/><circle class="f2" cx="450.1" cy="145.3" r="5" data-tip="qwen2.5:1.5b: 3,557 tokens, 6.4 s"/><circle class="f2" cx="398.0" cy="164.6" r="5" data-tip="qwen2.5:1.5b: 3,101 tokens, 5.5 s"/><circle class="f2" cx="421.1" cy="154.6" r="5" data-tip="qwen2.5:1.5b: 3,303 tokens, 6.0 s"/><text x="386.5" y="316" text-anchor="middle">Prompt length, tokens</text></svg>
+  <figcaption><b>Figure 6. Prompt length and waiting time.</b> Each point is one answer. The horizontal axis is the prompt length, and the vertical axis is the time to the first token. The points of each model lie near a straight line, so the waiting time grows in proportion to the prompt. The line of the 1.5B model is about three times steeper, because this model has three times more parameters and the GPU holds only a part of it.</figcaption>
+</figure>
+<p>A full answer with the correct article takes 1.2 s with the 0.5B model and 3.9 s with the 1.5B model (median). With four extra articles, it takes 3.5 s and 10.6 s.</p>
+<p>Each 1,000 prompt tokens add 0.6 s for the 0.5B model and 1.9 s for the 1.5B model. The writing speed is 108 and 25 tokens per second.</p>
+<figure>
+  <svg viewBox="0 0 760 294" role="img"><text x="44" y="20">Median answer time, s</text><line class="grid" x1="44" x2="750" y1="244.0" y2="244.0"/><text x="36" y="248.0" text-anchor="end">0</text><line class="grid" x1="44" x2="750" y1="191.5" y2="191.5"/><text x="36" y="195.5" text-anchor="end">5</text><line class="grid" x1="44" x2="750" y1="139.0" y2="139.0"/><text x="36" y="143.0" text-anchor="end">10</text><line class="grid" x1="44" x2="750" y1="86.5" y2="86.5"/><text x="36" y="90.5" text-anchor="end">15</text><line class="grid" x1="44" x2="750" y1="34.0" y2="34.0"/><text x="36" y="38.0" text-anchor="end">20</text><path class="f1" data-tip="Median answer time, s, 1: 4.8" d="M149.7,244V197.8q0,-4 4,-4h16q4,0 4,4V244z"/><text class="v" x="161.7" y="187.8" text-anchor="middle">4.8</text><text x="161.7" y="264" text-anchor="middle">1</text><path class="f1" data-tip="Median answer time, s, 2: 9.2" d="M385.0,244V151.1q0,-4 4,-4h16q4,0 4,4V244z"/><text class="v" x="397.0" y="141.1" text-anchor="middle">9.2</text><text x="397.0" y="264" text-anchor="middle">2</text><path class="f1" data-tip="Median answer time, s, 4: 14.9" d="M620.3,244V91.7q0,-4 4,-4h16q4,0 4,4V244z"/><text class="v" x="632.3" y="81.7" text-anchor="middle">14.9</text><text x="632.3" y="264" text-anchor="middle">4</text><text x="397.0" y="286" text-anchor="middle">Requests at the same time</text></svg>
+  <figcaption><b>Figure 7. Waiting time with several users.</b> Each bar is the median time for a full answer (1.5B model, 4 requests for each load). The horizontal axis is the number of requests at the same time. The time almost doubles from 1 to 2 requests. The local server processes the requests one after another, so additional users only make the queue longer.</figcaption>
+</figure>
+<p>The total speed did not increase with more users: it was 11, 11 and 9 tokens per second for 1, 2 and 4 requests. A production server uses continuous batching (section 2.5) to avoid this.</p>
+
+<h3>4.6 Cost</h3>
+<div class="scroll"><table>
+<caption><b>Table 3. Estimated API cost for 1,000 answers with the correct article.</b> The estimate uses the mean of our requests: 910 input and 79 output tokens. Compare the rows: the price changes by a factor of 40 between the models. The real cost will be higher, because the estimate does not include thinking tokens, and Claude counts tokens in a different way.</caption>
+<tr><th>Model</th><th class="n">Input, $ per 1M tokens</th><th class="n">Output, $ per 1M tokens</th><th class="n">1,000 answers, $</th></tr>
+<tr><td>Claude Opus 5.6</td><td class="n">4.00</td><td class="n">20.00</td><td class="n">5.23</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td class="n">2.00</td><td class="n">10.00</td><td class="n">2.61</td></tr>
+<tr><td>Claude Haiku 5.5</td><td class="n">0.10</td><td class="n">0.50</td><td class="n">0.13</td></tr>
+<tr><td>Local Qwen2.5</td><td class="n">0</td><td class="n">0</td><td class="n">0, plus hardware and electricity</td></tr>
+</table></div>
+
+<h3>4.7 A lesson from operation: the cache filled the memory</h3>
+<p>The first long run stopped with an error, and the laptop almost stopped for 17 minutes. The cause was not the model. The server kept the KV cache of 43 old prompts in memory, with a total of 3.4 GB. Its limit was 8 GB, but the laptop has only 7.6 GB.</p>
+<p>The experiment script now checks the free memory before each request. It unloads the model when less than 2 GB is free. The lesson for production: set the cache limit from the real memory of the machine, and monitor the memory. We repeated the answers with false times.</p>
+
+<h2>5. Selected settings</h2>
+<div class="scroll"><table>
+<caption><b>Table 4. Settings for the next sprints.</b> Each row gives one decision and the measurement that supports it. The first row has the weakest support: the models are equal within the uncertainty, so this choice is a precaution.</caption>
+<tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+<tr><td>Local model</td><td>Qwen2.5-1.5B</td><td>RAG gives several articles. Only the 0.5B model lost quality reliably in this condition (Figure 4).</td></tr>
+<tr><td>Temperature</td><td>0</td><td>Same quality as 0.7, better agreement (Figure 5)</td></tr>
+<tr><td>max_tokens</td><td>250</td><td>The limit of 160 cut 4 of 30 answers</td></tr>
+<tr><td>Context</td><td>As few articles as possible</td><td>Extra articles cost quality and time (Figures 4 and 6)</td></tr>
+<tr><td>Human check</td><td>Always</td><td>Only 43 % of the answers are fully correct (Figure 3)</td></tr>
+</table></div>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>The sample is small: 30 questions, and 12 in the temperature test. Small differences are not reliable.</li>
+  <li>One AI reviewer graded the answers. No person has checked the grades yet.</li>
+  <li>The speed values are valid only for this laptop.</li>
+  <li>The Claude measurements are missing. They will show how much a stronger model improves the 43 %.</li>
+</ul>
+<p>In Sprint 2, the system must find the correct article itself among 6,221 articles. Figure 3 shows why this is the most important next step.</p>
+
+
+<h2>References</h2>
+<ol>
+  <li>Sennrich et al. (2015). Neural Machine Translation of Rare Words with Subword Units. <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a></li>
+  <li>Vaswani et al. (2017). Attention Is All You Need. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></li>
+  <li>Qwen team (2024). Qwen2.5 Technical Report. <a href="https://arxiv.org/abs/2412.15115">arXiv:2412.15115</a></li>
+  <li>Ainslie et al. (2023). GQA: Training Generalized Multi-Query Transformer Models. <a href="https://arxiv.org/abs/2305.13245">arXiv:2305.13245</a></li>
+  <li>Su et al. (2021). RoFormer: Enhanced Transformer with Rotary Position Embedding. <a href="https://arxiv.org/abs/2104.09864">arXiv:2104.09864</a></li>
+  <li>Holtzman et al. (2019). The Curious Case of Neural Text Degeneration. <a href="https://arxiv.org/abs/1904.09751">arXiv:1904.09751</a></li>
+  <li>Liu et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. <a href="https://arxiv.org/abs/2307.03172">arXiv:2307.03172</a></li>
+  <li>Kwon et al. (2023). Efficient Memory Management for LLM Serving with PagedAttention. <a href="https://arxiv.org/abs/2309.06180">arXiv:2309.06180</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>
+
+</main>
+<div id="tip"></div>
+<script>
+const theme = document.getElementById('theme');
+const setTheme = v => v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+try { theme.value = localStorage.getItem('theme') || ''; } catch {}
+setTheme(theme.value);
+theme.onchange = () => { setTheme(theme.value); try { localStorage.setItem('theme', theme.value); } catch {} };
+
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', e => {
+  const mark = e.target.closest('[data-tip]');
+  tip.style.display = mark ? 'block' : 'none';
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = e.clientY + 14 + 'px';
+});
+
+const slider = document.getElementById('temp');
+if (slider) {
+  const data = JSON.parse(document.getElementById('probs').dataset.logprobs);
+  const draw = () => {
+    const t = +slider.value;
+    document.getElementById('tempval').textContent = t.toFixed(1);
+    const w = data.map(d => Math.exp((d[1] - data[0][1]) / t)), sum = w.reduce((a, b) => a + b);
+    document.querySelectorAll('#probs div').forEach((bar, i) => {
+      bar.style.width = 100 * w[i] / sum + '%';
+      bar.nextElementSibling.textContent = (100 * w[i] / sum).toFixed(1) + ' %';
+    });
+  };
+  slider.oninput = draw;
+  draw();
+}
+</script>
+</body>
+</html>

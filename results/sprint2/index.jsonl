@@ -1,0 +1,6 @@
+{"name": "pool_all-minilm_160", "articles": 1261, "chunks": 5461, "seconds": 82.6173951625824}
+{"name": "pool_snowflake-arctic-embed_160", "articles": 1261, "chunks": 5461, "seconds": 139.33404636383057}
+{"name": "pool_nomic-embed-text_160", "articles": 1261, "chunks": 5461, "seconds": 554.8267560005188}
+{"name": "pool_snowflake-arctic-embed_80", "articles": 1261, "chunks": 10496, "seconds": 188.08522081375122}
+{"name": "pool_snowflake-arctic-embed_320", "articles": 1261, "chunks": 2995, "seconds": 118.44956302642822}
+{"name": "full_snowflake-arctic-embed_160", "articles": 6221, "chunks": 20530, "seconds": 484.47236347198486}

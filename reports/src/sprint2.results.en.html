@@ -1,0 +1,105 @@
+<h2>3. Data and method</h2>
+<p><b>Articles.</b> The help centre is a text export of web pages. In about 39,000 places, the export joined a heading to the sentence before it (“…your campaign.How Facebook Decides…”). The cleaning step separates them. A test confirms that the cleaning and the cutting lose no words.</p>
+<p><b>Questions.</b> The search tests use 200 development questions: 100 simulated questions and 100 real tickets with expert answers. The other 200 questions stay unused until Sprint 5.</p>
+<p><b>Two steps.</b> The first step compares variants on a smaller set of {{pool_n}} articles. This set contains all correct articles, the articles that a keyword search confuses with them, and 500 random articles. The second step uses the full help centre with {{chunks}} chunks.</p>
+<p><b>The labels are incomplete.</b> For “how to delete an entire Wix site”, the data set names only the article “Moving a Site to Trash”. The search found “Deleting or Restoring a Site”, which also answers the question, but this counts as an error. The real quality is therefore probably higher than the values in this report.</p>
+<p>All ranges are 95 % bootstrap confidence intervals, as in Sprint 1.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Three embedding models are equally good</h3>
+<div class="scroll"><table>
+<caption><b>Table 2. Embedding models on the smaller set, with chunks of 160 words.</b> Compare the time column with the three quality columns on the right. The time changes by a factor of almost 7, but the quality is equal within the uncertainty of about ±6 points. A larger model with a better reputation brings no advantage on our data.</caption>
+<tr><th>Model</th><th class="n">Numbers in a vector</th><th class="n">Input limit, tokens</th><th class="n">Index time, s</th><th class="n">Hit@3, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th></tr>
+{{rows_models}}
+</table></div>
+<p>Table 2 shows no reliable difference in quality. We select <code>snowflake-arctic-embed</code>. It is about 4 times faster than <code>nomic-embed-text</code>. Its input limit of 512 tokens is safe for our chunks, while the limit of 256 tokens is not.</p>
+
+<h3>4.2 The chunk size has little effect</h3>
+<div class="scroll"><table>
+<caption><b>Table 3. Chunk sizes with the selected model.</b> Each row is one size, and larger chunks give fewer rows in the database. The quality columns show no clear direction from small to large chunks. The choice can therefore follow the cost of the prompt.</caption>
+<tr><th>Words in a chunk</th><th class="n">Chunks</th><th class="n">Hit@3, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th></tr>
+{{rows_sizes}}
+</table></div>
+<p>Table 3 also shows no reliable difference. We select 160 words. For the same number of chunks, the prompt is half as long as with 320 words. Sprint 1 showed that each 1,000 prompt tokens add about 1.9 s of waiting.</p>
+
+<h3>4.3 Embeddings beat keywords on the full help centre</h3>
+<figure>
+  {{fig_modes}}
+  <figcaption><b>Figure 3. Search quality on the full help centre.</b> The horizontal axis is the number of articles that you look at. Its steps are not equal. The vertical axis is the part of the 200 questions for which a correct article is among them. A higher line is better. The embeddings are always above the keywords. The third line, with a reranker, is only a little higher, and section 4.4 explains why we do not use it. Notice the slope: many correct articles are on places 4 to 10.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 4. All search methods on the full help centre.</b> Compare each row with the row “Embeddings”. BM25 is clearly worse. The other methods change the quality by a few points, but a reranker needs 14 to 27 times more time.</caption>
+<tr><th>Method</th><th class="n">Hit@1, %</th><th class="n">Hit@3, %</th><th class="n">Hit@5, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th><th class="n">Time, ms</th></tr>
+{{rows_modes}}
+</table></div>
+<p>Figure 3 and Table 4 show the same order of the methods. For Hit@3, embeddings gain {{diff_dense_bm25}} over BM25, so this difference is reliable. Hybrid search changes the value by only {{diff_hybrid_dense}}.</p>
+<p>The task is harder with all articles: Hit@3 decreases from {{pool_hit3}} % on the smaller set to {{full_hit3}} %. The expert questions are easier ({{expert_hit3}} %) than the short simulated questions ({{simulated_hit3}} %), probably because they contain more detail.</p>
+<p>One third of the articles describe features that do not exist yet. They are almost never correct, so we also tested a search without them. The result did not change ({{types_hit3}} %), because these articles take only {{request_share}} % of the first three places.</p>
+
+<h3>4.4 A good result that we did not accept</h3>
+<p>A <b>reranker</b> is a second model. It reads the question and one chunk together and gives a better score, but it is slow. We tested six variants. The best one changed Hit@3 by {{diff_best_dense}}, and this range does not include zero.</p>
+<p>But a test of many variants often shows one good result by chance. So we made a second test with 300 new questions, which a language model wrote from the articles [9]. We also measured the value that matters for the answer: is a correct article in the 3 chunks of the prompt?</p>
+<ul>
+  <li>200 development questions: {{in3_dev_dense}} % without and {{in3_dev_best}} % with the reranker, a change of {{in3_dev_diff}}.</li>
+  <li>300 new questions: {{in3_syn_dense}} % without and {{in3_syn_best}} % with the reranker, a change of {{in3_syn_diff}}.</li>
+</ul>
+<p>Both ranges include zero. The new questions are also much easier, because they repeat the words of the articles. We keep the simple search, and we test the reranker again in Sprint 5.</p>
+
+<h3>4.5 An approximate index is not necessary at this size</h3>
+<div class="scroll"><table>
+<caption><b>Table 5. Exact search and HNSW for {{chunks}} vectors.</b> The second column shows how many of the 10 true neighbours the search finds. A higher ef finds more. Notice the time column: HNSW saves less than 2 ms, because the exact search is already fast. Two runs of this test gave savings of about 1 ms and 1.6 ms. The time includes the network call to the database.</caption>
+<tr><th>ef</th><th class="n">True neighbours found, %</th><th class="n">Time, ms</th></tr>
+{{rows_ann}}
+</table></div>
+<p>Table 5 shows that you can use the exact search with 20 thousand vectors. HNSW becomes important with millions of vectors, because the time of the exact search grows in proportion to their number.</p>
+
+<h3>4.6 The complete system loses most of the gain from the correct article</h3>
+<p>The complete system answered the 30 simulated questions of Sprint 1 with the same model (Qwen2.5-1.5B). The same reviewer graded the answers without the variant names.</p>
+<figure>
+  {{fig_review}}
+  <figcaption><b>Figure 4. Grades of 30 answers for each variant.</b> Each bar shows 30 answers, and the numbers are counts. Compare the left (correct) and right (wrong) parts of the bars. With the correct article, {{ok_given}} answers are fully correct. When the system must find the article, only {{ok_rag3}} or {{ok_rag5}} are. The two RAG bars are almost equal, so 5 chunks bring no clear gain.</figcaption>
+</figure>
+<p>Figure 4 shows a clear loss. On the scale from 0 to 2, RAG with 3 chunks changes the mean grade by {{diff_rag3_given}} against the correct article. This loss is reliable. Five chunks instead of 3 change it by {{diff_rag5_rag3}}, which is not reliable.</p>
+<p><b>Is RAG better than no article?</b> In Sprint 1, the same model without an article gave {{ok_none}} fully correct and {{bad_none}} wrong answers. RAG with 3 chunks gave {{ok_rag3}} and {{bad_rag3}}. The mean grade changes by {{diff_rag3_none}}. This range includes zero, so 30 questions do not prove a gain.</p>
+<p>Token F1 agrees with this result. It is {{f1_given}} with the correct article and {{f1_none}} without an article. RAG gives {{f1_rag3}} with 3 chunks and {{f1_rag5}} with 5 chunks. The authors of the data set report 0.21 to 0.30 for the simulated questions [9]. Our sample is too small for an exact comparison, but our value is in the same range.</p>
+<p>A full answer with 3 chunks takes {{time_rag3}} s (median). With 5 chunks, the first word comes after {{wait_5}} s instead of {{wait_3}} s. We select 3 chunks.</p>
+<details><summary>Why the time comparison needed a separate test</summary>
+<p>In the first run, the variant with 5 chunks looked faster. The cause was the prompt cache of the server: it still contained the first 3 chunks from the run before. In the new test, each prompt starts with a different line, so the server cannot use the cache.</p>
+</details>
+
+<h3>4.7 The search causes most of the loss</h3>
+<figure>
+  {{fig_cause}}
+  <figcaption><b>Figure 5. The same answers, divided by the result of the search.</b> The upper two bars show the {{n_found}} questions for which a correct article was in the prompt. The lower two bars show the {{n_missed}} other questions. All bars have the same length, and the numbers are counts. Compare the bars in each pair. In the upper pair, the correct parts are similar, but RAG has more wrong answers. In the lower pair, the correct part almost disappears without the correct article.</figcaption>
+</figure>
+<p>Figure 5 separates the two causes. When the search finds the article, the mean grade differs by {{diff_found}} from the variant with the selected article. This range includes zero. When the search misses the article, the grade differs by {{diff_missed}}.</p>
+<p>The two causes of errors need different repairs:</p>
+<ul>
+  <li><b>The search misses the article.</b> For “need to purchase another email address from Wix”, the search found “Changing the Email Address of Your Wix Account”. The words are similar, but the intention is different. The answer is wrong.</li>
+  <li><b>The model uses the article incorrectly.</b> For “can i temporarily unpublish my website and stop billing”, the search found the correct article. The model still says that the billing stops, which is false. Of the {{n_found}} questions with a found article, {{bad_found_rag3}} have a wrong answer.</li>
+</ul>
+<p>So a better search can recover most of the loss in Figure 4. To go beyond {{okp_given}} %, the system also needs a stronger model or a better prompt.</p>
+
+<h2>5. Selected settings</h2>
+<div class="scroll"><table>
+<caption><b>Table 6. Settings for the next sprints.</b> Each row gives one decision and its reason. Notice that most decisions select the simplest or cheapest variant, because the more complex variants brought no confirmed gain.</caption>
+<tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+<tr><td>Embedding model</td><td>snowflake-arctic-embed:33m</td><td>Equal quality, 4 times faster than nomic-embed-text (Table 2)</td></tr>
+<tr><td>Chunk size</td><td>160 words, 32 words of overlap</td><td>Equal quality, half the prompt of 320 words (Table 3)</td></tr>
+<tr><td>Search</td><td>Embeddings only</td><td>Better than BM25; hybrid search brings no reliable gain (Table 4)</td></tr>
+<tr><td>Reranker</td><td>No</td><td>The gain was not confirmed (section 4.4)</td></tr>
+<tr><td>Chunks in the prompt</td><td>3</td><td>5 chunks bring no reliable gain, and the user waits longer (section 4.6)</td></tr>
+<tr><td>Sources</td><td>Always shown</td><td>A person can check the answer quickly</td></tr>
+</table></div>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>The answer test has only 30 questions, all simulated. These are harder for the search than the expert questions (section 4.3).</li>
+  <li>One AI reviewer, Claude, graded the answers. Claude also built this project. No person has checked the grades yet.</li>
+  <li>The reviewer graded the 30 answers with the correct article a second time, and {{same_grade}} of 30 grades stayed the same. The other grades changed by one step. Differences of one or two answers therefore have no meaning.</li>
+  <li>The RAG answers could have 250 tokens, but the answers from Sprint 1 only 160. This limit cut {{cut_given}} of the 30 answers with the correct article. The difference helps RAG, so it does not explain the loss.</li>
+  <li>The division in Figure 5 uses the incomplete labels, and its groups are small.</li>
+  <li>We did not measure faithfulness (Table 1). Sprint 5 adds a judge for it.</li>
+</ul>
+<p>In Sprint 3, an agent uses this search as a tool. It can write a better search query, search a second time or ask the customer a question. This can repair the main cause of errors in Figure 5.</p>

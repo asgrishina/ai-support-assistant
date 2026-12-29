@@ -1,0 +1,110 @@
+<h2>3. Data and method</h2>
+<p><b>Computer.</b> All parts run on one laptop with 8 processor threads, 7.6 GB of RAM and a graphics card with 2 GB. The model and the agent are the same as in Sprint 3.</p>
+<p><b>Questions for the speed test.</b> We use 40 development questions from WixQA: 20 from experts and 20 simulated ones. None of them is one of the 30 graded questions.</p>
+<p><b>Requests for the load test.</b> We mix help questions with requests for the other tools, screenshots and attacks. The customers arrive at random moments and do not wait for each other. This is a model of real traffic, because we have no real customers.</p>
+<p><b>One change at a time.</b> We start a new model server for each configuration. So no configuration can use the cache of an earlier one. The test with 4 slots is an exception to the rule: it also needs a compressed cache, because the memory of the graphics card is too small.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 A queue keeps the service alive</h3>
+<p>In the first test, 60 customers ask at the same time. Half a second later, one more customer sends a ticket. A pause of 2 s replaces the language model, so this test measures only the design of the service.</p>
+<div class="scroll"><table>
+<caption><b>Table 2. The old and the new design with 60 customers at the same time.</b> Look at the first row: a ticket needs no language model, but in the old design it waits behind the answers. The new design refuses {{threads_busy}} customers at once. The others get their answer quickly.</caption>
+<tr><th>Measured value</th><th class="n">Threads only (Sprint 3)</th><th class="n">Queue with a limit (Sprint 4)</th></tr>
+{{rows_threads}}
+</table></div>
+<p>Table 2 shows the effect of section 2.2. In the old design, the waiting requests hold all threads. So one overloaded part stops everything. In the new design, tickets and health checks always work.</p>
+
+<h3>4.2 Two slots are better than one, and four are not better than two</h3>
+<p>We expected that more slots always help. The first test agreed: with short prompts, 2 slots write {{write_2}} tokens per second instead of {{write_1}}, and 4 slots write {{write_4}}. Then we tested the complete agent.</p>
+<div class="scroll"><table>
+<caption><b>Table 3. The complete agent with 1, 2 and 4 slots.</b> For each row, the test keeps all slots busy with 40 questions. Compare the last two rows: 4 slots give almost the same number of answers as 2 slots, but each answer takes almost twice as long. With 4 slots, the memory of the graphics card is sufficient only for a compressed cache.</caption>
+<tr><th>Slots</th><th class="n">Answers per minute</th><th class="n">Mean time for one answer, s</th><th class="n">Longest time, s</th></tr>
+{{rows_slots}}
+</table></div>
+<p>Table 3 shows that 2 slots give {{gain_2}} % more answers than 1 slot. This is much less than the gain for writing alone. Figure 3 explains why.</p>
+<figure>
+  {{fig_trace}}
+  <figcaption><b>Figure 3. One typical request with one slot, as a timeline.</b> Each row is one phase, and time goes from left to right. The numbers are seconds. Blue is the language model, orange is a tool, and green is the self-check. Notice the search: it is so short that you can hardly see it. {{model_share}} % of the time is in the model.</figcaption>
+</figure>
+<p>The model does two types of work: it reads the prompt, and it writes the answer. For the 40 questions with one slot, it read for {{read_s}} s and wrote for {{write_s}} s. Batching makes only the writing faster. The reading already uses the complete graphics card, so several requests must share it.</p>
+<p><b>What this means:</b> for an agent with long prompts, it is more useful to read less than to add slots. Our agent reads the same facts two times: one time for the answer, and one time for the self-check. This is the first candidate for Sprint 5.</p>
+<details><summary>Batching changes the answers, although the temperature is 0</summary>
+<p>With 2 slots, only {{same_text}} of 40 answers have exactly the same text as with 1 slot. The graphics card adds the numbers in a different order, so the rounding is different. One different word then changes the words after it. For {{same_outcome}} of 40 questions, the decision of the self-check stays the same.</p>
+<p>The quality does not change in a way that we can measure. The word overlap with the reference answers (token F1) is {{f1_1}} with 1 slot and {{f1_2}} with 2 slots. The difference is {{f1_diff}}. A test that expects exactly the same text every time cannot work in production.</p>
+</details>
+<details><summary>Batches for the embedding model</summary>
+<p>We also tested batches for the search index. One text for each request gives {{embed_1}} texts per second, and 64 texts give {{embed_64}}. The gain is small, because the embedding model runs on the processor here: the language model fills the graphics card.</p>
+</details>
+
+<h3>4.3 One laptop serves about 5 customers per minute</h3>
+<p>How long do customers wait at different loads? A simulation uses the measured times from Table 3 and lets 20,000 customers arrive at random moments.</p>
+<figure>
+  {{fig_load}}
+  <figcaption><b>Figure 4. Mean time until the answer, for 1 and 2 slots.</b> The horizontal axis is the number of customers per minute. The small points are the simulation without a limit for the queue. The large point is a real test with the complete system. It is lower than the curve, because its customers also send short requests, such as a domain check. Notice the form of the curves: the time stays almost flat at first and then grows very fast. The customers wait long before the service reaches its limit of {{capacity}} answers per minute.</figcaption>
+</figure>
+<p>Figure 4 shows the rule from section 2.3 with our own numbers. At 5 customers per minute, the mean time is {{sim_5_2}} s with 2 slots and {{sim_5_1}} s with 1 slot. At 7.5 customers per minute, it is already {{sim_75}} s.</p>
+<p>Then we tested the real system with the queue limit of {{max_waiting}} places.</p>
+<div class="scroll"><table>
+<caption><b>Table 4. Load test of the complete system.</b> The first row is a normal hour. In the second row, many more customers arrive than the service can answer. Notice that the system stays usable in the rush: it refuses many customers at once, but the accepted customers wait less than {{rush_max}} s.</caption>
+<tr><th>Load</th><th class="n">Requests</th><th class="n">Answered</th><th class="n">Refused</th><th class="n">Median time, s</th><th class="n">95 % wait less than, s</th></tr>
+{{rows_load}}
+</table></div>
+<p>Table 4 shows why the limit is important. Without a limit, the queue of the rush would grow until the rush ends. The refused customers see a clear message, and they can send their question to a person with one click.</p>
+<details><summary>How we selected the limit of the queue</summary>
+<div class="scroll"><table>
+<caption><b>Table 5. Simulated rush with 16 customers per minute and 2 slots.</b> Compare the rows from 2 to 16 places: the service refuses almost the same number of customers, but everybody waits much longer. A long queue cannot replace a faster server.</caption>
+<tr><th>Places in the queue</th><th class="n">Refused, %</th><th class="n">Mean time, s</th><th class="n">95 % wait less than, s</th></tr>
+{{rows_limit}}
+</table></div>
+</details>
+
+<h3>4.4 What the customer sees when a part fails</h3>
+<p>We stopped one part of the running system at a time.</p>
+<div class="scroll"><table>
+<caption><b>Table 6. Failure tests.</b> Read the column “What the customer sees” first. In the first three cases, the customer gets a clear reply and a way to a person. The last column starts when the stopped part runs again. For the last row, it starts at the stop itself, because Docker starts the service again automatically.</caption>
+<tr><th>Failure</th><th>What the customer sees</th><th class="n">Reply after, s</th><th class="n">Ready again after, s</th></tr>
+{{rows_failures}}
+</table></div>
+<p>Table 6 shows two different types of failure. Without the database, the agent still runs, but it has no facts. The self-check then stops the answer. Without the model server, the agent cannot run, but the tickets still work.</p>
+<p>The service finds a repaired part without a restart. But a person must start the model server again, because it runs outside the containers. The first answer after this start took {{restart_s}} s, because the server had to load the models.</p>
+<p>The monitoring noticed the stopped model server: the alert “AssistantNotReady” came after {{alert_s}} s.</p>
+
+<h3>4.5 The dashboard shows the load test</h3>
+<figure>
+  <img src="data:image/png;base64,{{dashboard}}" alt="Grafana dashboard during the load test" style="width:100%;border:1px solid var(--line);border-radius:8px">
+  <figcaption><b>Figure 5. The real dashboard during the load test.</b> The upper row gives the state in six numbers. The diagrams below show the development over time. {{dashboard_note}}</figcaption>
+</figure>
+<p>Figure 5 answers the three questions of monitoring. The upper row shows <i>that</i> something is wrong. The diagram “Mean time of each phase” shows <i>where</i> the time goes. For the question <i>why</i>, the request log contains each question with its answer, steps, times and the result of the self-check.</p>
+
+<h3>4.6 Two mistakes that the tests found</h3>
+<ul>
+  <li><b>The cause of the overload in Sprint 1.</b> The model server keeps old prompts in the RAM. Its normal limit is 8,192 MB, but this laptop has only 7,822 MB. In a service that runs for days, this would fill the memory. We set the limit to 256 MB. After 40 questions, at least {{free_gb}} GB stayed free.</li>
+  <li><b>The first customer waited too long.</b> The model server loads a model only when somebody needs it. The first answer took 19.6 s. Now the service loads the models at its start, and the first answer takes 10.3 s.</li>
+</ul>
+
+<h2>5. Selected settings</h2>
+<div class="scroll"><table>
+<caption><b>Table 7. Settings for production.</b> Each row gives one decision and its reason. Notice that most values follow from the memory of this laptop. On a different computer, repeat the tests.</caption>
+<tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+<tr><td>Slots</td><td>2</td><td>Almost as many answers as 4 slots, in half of the time (Table 3)</td></tr>
+<tr><td>Places in the queue</td><td>{{max_waiting}}</td><td>Short waiting time also in a rush (Tables 4 and 5)</td></tr>
+<tr><td>Cache for old prompts</td><td>256 MB</td><td>The normal limit is larger than the RAM (section 4.6)</td></tr>
+<tr><td>Time limit without data</td><td>60 s</td><td>A stopped server cannot hold a slot for ever</td></tr>
+<tr><td>Models</td><td>Always in memory</td><td>No customer waits for the start (section 4.6)</td></tr>
+<tr><td>Processes of the service</td><td>1</td><td>The queue is in the memory of the process</td></tr>
+<tr><td>Request log</td><td>{{keep_days}} days</td><td>Long enough for an analysis, and then deleted</td></tr>
+</table></div>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>No real customer has used the service. The traffic in the load test is our own model of it.</li>
+  <li>We measured each configuration one time. Small differences, for example between 8.1 and 8.5 answers per minute, have no meaning.</li>
+  <li>After a new start of the model server, the first customer waits longer (section 4.4). The service loads the models only at its own start.</li>
+  <li>The model server runs outside the containers. For a server with a container toolkit from NVIDIA, it can also move into a container. We did not test this.</li>
+  <li>The service has no login and no limit for each customer. It is open only on this computer. Before it goes to the internet, it needs a protected proxy.</li>
+  <li>The alerts are visible on the dashboard. The system does not send them by email yet.</li>
+  <li>The page answers one question at a time. It does not remember earlier questions of the customer.</li>
+  <li>The log hides card numbers, but not names or email addresses.</li>
+</ul>
+<p>Sprint 5 examines the quality and the safety of this service. It uses the test questions that no part of the system has seen. Then it improves the weakest parts, and first of all the double reading of the facts.</p>

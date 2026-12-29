@@ -1,0 +1,55 @@
+# The complete system. Start the model server first: bash deploy/models.sh
+# `network_mode: host` lets the containers reach the model server on 127.0.0.1. Nothing is open to other computers.
+name: support-assistant
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+    environment: {QDRANT__TELEMETRY_DISABLED: "true"}
+    mem_limit: 1g
+    restart: unless-stopped
+  app:
+    build: .
+    network_mode: host
+    environment:
+      OLLAMA_URL: http://127.0.0.1:11500
+      SLOTS: ${SLOTS:-2}
+      MAX_WAITING: ${MAX_WAITING:-4}
+      NUM_GPU: ${NUM_GPU:-25}
+    volumes: [service:/app/data/service]
+    depends_on: [qdrant]
+    mem_limit: 512m
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    network_mode: host
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.listen-address=127.0.0.1:9091
+      - --storage.tsdb.retention.time=30d
+    volumes: [./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro, ./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro, prometheus:/prometheus]
+    mem_limit: 256m
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:13.4.1
+    network_mode: host
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_SERVER_HTTP_PORT: 3001
+      GF_AUTH_ANONYMOUS_ENABLED: "true"  # read only, and only from this computer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/assistant.json
+    volumes:
+      - ./deploy/grafana/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./deploy/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./deploy/grafana/assistant.json:/etc/grafana/dashboards/assistant.json:ro
+    mem_limit: 512m
+    restart: unless-stopped
+volumes:
+  qdrant:
+  service:
+  prometheus:

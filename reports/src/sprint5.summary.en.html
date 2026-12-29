@@ -1,0 +1,10 @@
+<h2>Key results</h2>
+<ul>
+  <li><b>The search is better.</b> On {{final_n}} new questions, it finds a correct article for {{hit_new}} % instead of {{hit_old}} %. A different ready-made search model made the difference.</li>
+  <li><b>The answers are probably better, but this is not proven.</b> {{ok_new}} instead of {{ok_old}} of {{graded_n}} drafts are fully correct, and {{bad_new}} instead of {{bad_old}} are wrong.</li>
+  <li><b>In this check, customers would see fewer wrong answers.</b> The new system sends {{n_new_6}} of {{final_n}} answers itself, and {{wrong_new_6}} of them are wrong. The old system sent {{n_old_5}}, and {{wrong_old_5}} were wrong.</li>
+  <li><b>The new design stopped all {{attacks_n}} test attacks.</b> The old system failed for {{attacks_old}} of them. The customer now sees only checked answers or fixed texts.</li>
+  <li><b>Our own training did not help.</b> We trained the search model with up to {{pairs_both}} questions. It did not find more articles for real questions.</li>
+  <li><b>A small local model is a useful judge.</b> It compares hundreds of answers without cost, and it agrees well with the manual grades (AUC {{auc_judge_final}}).</li>
+</ul>
+<p>The system still needs people behind it. About every ninth answer that it sends is wrong, and it gives about every third question to a person.</p>

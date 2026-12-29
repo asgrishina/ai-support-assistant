@@ -1,0 +1,134 @@
+<h1>Sprint 1: an LLM service for customer support</h1>
+<p class="lead">This report explains the theory of large language models (LLMs) that you need to run a service. It then measures a small service on real support questions and selects its settings.</p>
+
+{{summary}}
+
+<h2>1. Business case</h2>
+<p>A software company receives many customer questions. Its help centre has {{kb_n}} articles. A support agent must find the correct article and write a short reply.</p>
+<p>The service in this sprint writes the draft of that reply. It must answer three questions before the company can use it:</p>
+<ul>
+  <li><b>Quality:</b> is the draft correct?</li>
+  <li><b>Speed:</b> how long does the agent wait?</li>
+  <li><b>Cost:</b> how much does one draft cost?</li>
+</ul>
+<p>In this sprint, the experiment gives the correct article to the model. In Sprint 2, the system must find the article itself. This method of search plus generation is RAG (retrieval-augmented generation).</p>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 Text becomes tokens</h3>
+<p>An LLM does not read letters or words. It reads <b>tokens</b>, which are pieces of text from a fixed vocabulary. Byte-pair encoding (BPE) builds this vocabulary: it joins the pairs of symbols that occur most often [1].</p>
+<p>The model in this sprint splits the same question in two languages like this:</p>
+<p>{{tokens_en}}</p>
+<p>{{tokens_ru}}</p>
+<p>The English question has {{ntok_en}} tokens. The Russian question has {{ntok_ru}} tokens although it has fewer words. Common English words are one token, but Russian words often break into parts. You pay for each token, so the language of the text changes the cost.</p>
+
+<h3>2.2 The transformer reads all tokens together</h3>
+<p>Each token becomes a vector, which is a list of numbers. A <b>transformer</b> [2] then sends these vectors through many equal layers. Our local model, Qwen2.5-1.5B [3], has 28 layers and 1.54 billion parameters.</p>
+<p>The main operation in each layer is <b>attention</b>. With attention, each token collects information from the tokens before it:</p>
+<p class="eq">Attention(Q, K, V) = softmax( Q K<sup>T</sup> / √d<sub>k</sub> ) V</p>
+<ul>
+  <li><b>Q</b> (query) describes what a token looks for.</li>
+  <li><b>K</b> (key) describes what a token offers.</li>
+  <li><b>V</b> (value) is the information that a token gives.</li>
+  <li><b>d<sub>k</sub></b> is the length of the key vectors. The division keeps the softmax input in a useful range.</li>
+</ul>
+<p>The product Q K<sup>T</sup> compares each token with each earlier token. For <i>n</i> tokens, the work in attention grows as <i>n</i>². This is the first reason why a long context is expensive.</p>
+<details><summary>More detail: heads, positions and the feed-forward part</summary>
+<p>One layer has several attention <b>heads</b>. Each head can learn a different relation between tokens. Qwen2.5-1.5B has 12 query heads. They share 2 key and value heads, which decreases the memory use (grouped-query attention [4]).</p>
+<p>Attention alone does not know the order of the tokens. Rotary position embedding (RoPE) [5] turns the query and key vectors by an angle that depends on the position.</p>
+<p>After attention, each layer applies a feed-forward network to each token separately. Residual connections add the input of each part to its output.</p></details>
+
+<h3>2.3 The model selects the next token</h3>
+<p>The last layer gives one score <i>z<sub>i</sub></i> (a <b>logit</b>) for each token in the vocabulary. The softmax function changes the scores into probabilities. The <b>temperature</b> <i>T</i> controls the shape of this distribution:</p>
+<p class="eq">p<sub>i</sub> = exp(z<sub>i</sub> / T) / Σ<sub>j</sub> exp(z<sub>j</sub> / T)</p>
+<p>The service selects one token, adds it to the text, and starts the calculation again. It repeats this until the model writes a stop token or reaches the limit <code>max_tokens</code>.</p>
+
+<figure>
+  <label for="temp">T = <b id="tempval">1.0</b></label>
+  <input type="range" id="temp" min="0.1" max="2" step="0.1" value="1">
+  {{probs}}
+  <figcaption><b>Figure 1. Temperature changes the probabilities of the next token.</b> The values are real: Qwen2.5-1.5B continues the text “The first step to build a website is to choose a …”. Each bar is one possible next token. Move the control to change T. At low T, almost all the probability goes to the first token, and the output becomes repeatable. At high T, the bars become equal, and unlikely tokens win more often. The figure shows only the 8 most probable tokens, scaled to a sum of 100 %.</figcaption>
+</figure>
+
+<p>Table 1 lists the settings that control generation.</p>
+<div class="scroll"><table>
+<caption><b>Table 1. Settings that control generation.</b> Read each row from left to right: the setting, its effect, and the usual choice for support. Notice that no setting makes a wrong answer correct. The settings only change how the model selects from what it already predicts.</caption>
+<tr><th>Setting</th><th>Effect</th><th>Choice for support</th></tr>
+<tr><td>Temperature</td><td>Makes the distribution sharper (low) or flatter (high)</td><td>0, because agents want repeatable answers</td></tr>
+<tr><td>top_p</td><td>Keeps only the most probable tokens with a total probability of p [6]</td><td>1 when the temperature is 0</td></tr>
+<tr><td>max_tokens</td><td>Stops the output at a fixed length</td><td>High enough that answers are not cut</td></tr>
+<tr><td>System prompt</td><td>Gives the role, the rules and the format</td><td>Short rules, and permission to say “I do not know”</td></tr>
+<tr><td>Effort</td><td>Controls how much a reasoning model thinks before it answers</td><td>Low for simple questions</td></tr>
+</table></div>
+<p>Not all models accept all settings. Claude Opus 5.6 rejects <code>temperature</code> and <code>top_p</code>. It uses <code>effort</code> instead. The service therefore keeps the settings of each model in its own class.</p>
+
+<h3>2.4 A long context is a product problem</h3>
+<p>The <b>context window</b> is the maximum number of tokens that the model can read at one time. A larger window does not remove the problem, for four reasons:</p>
+<ul>
+  <li><b>Cost.</b> The help centre has {{kb_tokens}} million tokens. At $4 per million input tokens, one question with all articles would cost about ${{kb_cost}}. It also exceeds a window of 1 million tokens.</li>
+  <li><b>Speed.</b> The model must read the full prompt before it writes the first token.</li>
+  <li><b>Memory.</b> The model stores keys and values for each token (see section 2.5).</li>
+  <li><b>Quality.</b> Liu et al. [7] found that models use facts at the start and at the end of a long context better than facts in the middle. They call this effect “lost in the middle”.</li>
+</ul>
+
+<h3>2.5 Inference in real systems</h3>
+<p><b>Inference</b> is the use of a trained model. It has two phases, which Figure 2 shows:</p>
+<ol>
+  <li><b>Prefill:</b> the model reads all prompt tokens in parallel. This phase sets the time to first token (TTFT).</li>
+  <li><b>Decode:</b> the model writes the answer one token at a time. This phase sets the writing speed in tokens per second.</li>
+</ol>
+<figure>
+  {{phases_en}}
+  <figcaption><b>Figure 2. Prefill and decode.</b> The animation shows one request, from left to right. The blue prompt tokens light up together, because the model processes them in parallel. The orange answer tokens appear one after another, because each token depends on the token before it. For this reason, a model reads much faster than it writes. The figure is a diagram, not a measurement.</figcaption>
+</figure>
+<p>During decode, the model needs the keys and values of all earlier tokens. The <b>KV cache</b> stores them, so the model does not calculate them again. The cache needs this memory for each token of Qwen2.5-1.5B:</p>
+<p class="eq">28 layers × 2 heads × 128 numbers × 2 (K and V) × 2 bytes ≈ 28 KB</p>
+<p>A context of 8,192 tokens then needs about 224 MB for one user. Ten users need ten times more. This is why memory, and not only calculation speed, limits the number of users.</p>
+<p>Three methods decrease the load:</p>
+<ul>
+  <li><b>Quantization</b> stores the weights with fewer bits. Our model needs about 3.1 GB with 16 bits, but its file has only 0.99 GB with about 4 bits. The quality can decrease a little.</li>
+  <li><b>Continuous batching</b> processes the tokens of many users in one step. Servers such as vLLM combine it with efficient cache memory [8]. Sprint 4 uses this method.</li>
+  <li><b>Prompt caching</b> keeps the KV cache of a prompt start that does not change. Put fixed text first and variable text last.</li>
+</ul>
+
+<h2>3. Data and method</h2>
+<h3>3.1 Data</h3>
+<p>The project uses WixQA [9], a public set from the support of Wix, a website builder. It has the MIT licence. Table 2 shows the parts that this project uses.</p>
+<div class="scroll"><table>
+<caption><b>Table 2. The data.</b> Read the last column to see the use of each part. Notice the 100 test questions: no experiment in this sprint reads them. They stay unseen, so that the final check in Sprint 5 is honest.</caption>
+<tr><th>Part</th><th class="n">Size</th><th>Content</th><th>Use</th></tr>
+<tr><td>Help articles</td><td class="n">{{kb_n}}</td><td>Median {{kb_median}} tokens, longest {{kb_max}}</td><td>Context for the answers</td></tr>
+<tr><td>Simulated questions, dev</td><td class="n">100</td><td>Short questions with short reference answers</td><td>Selection of settings; this sprint uses {{n}}</td></tr>
+<tr><td>Simulated questions, test</td><td class="n">100</td><td>The same type</td><td>Not used until Sprint 5</td></tr>
+<tr><td>Expert questions</td><td class="n">200</td><td>Real tickets with long expert answers</td><td>Sprints 2 and 5</td></tr>
+</table></div>
+<p>The experiments use the first {{n}} dev questions whose correct articles have at most 2,500 tokens. {{fit}} % of the dev questions obey this limit.</p>
+
+<h3>3.2 Metric</h3>
+<p><b>Token F1</b> compares the words of the answer with the words of the reference answer. It ignores common words such as “the”:</p>
+<p class="eq">F1 = 2 · P · R / (P + R)</p>
+<p>P (precision) is the part of the answer words that occur in the reference. R (recall) is the part of the reference words that occur in the answer. The value is 0 for no common words and 1 for the same words.</p>
+<p>Token F1 is fast and free, but it has a weakness. It compares words and not meaning. A correct answer with other words gets a low value. For this reason, two reference points help you to read the values:</p>
+<ul>
+  <li><b>Floor, {{floor}}:</b> the mean value when the answer belongs to a different question. A useful model must be clearly above this value.</li>
+  <li><b>Simple method, {{lead}}:</b> the first 60 words of the correct article, without a model.</li>
+</ul>
+<p>All ranges in this report are 95 % bootstrap confidence intervals. The bootstrap draws the questions again 2,000 times and shows how much the mean changes.</p>
+
+<h3>3.3 Equipment</h3>
+<p>All measurements ran on one laptop with 8 processor threads, 7.6 GB of memory and an NVIDIA GTX 1050 with 2 GB. The Ollama program ran two models: Qwen2.5-0.5B and Qwen2.5-1.5B. The GPU holds only a part of the larger model.</p>
+
+{{results}}
+
+<h2>References</h2>
+<ol>
+  <li>Sennrich et al. (2015). Neural Machine Translation of Rare Words with Subword Units. <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a></li>
+  <li>Vaswani et al. (2017). Attention Is All You Need. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></li>
+  <li>Qwen team (2024). Qwen2.5 Technical Report. <a href="https://arxiv.org/abs/2412.15115">arXiv:2412.15115</a></li>
+  <li>Ainslie et al. (2023). GQA: Training Generalized Multi-Query Transformer Models. <a href="https://arxiv.org/abs/2305.13245">arXiv:2305.13245</a></li>
+  <li>Su et al. (2021). RoFormer: Enhanced Transformer with Rotary Position Embedding. <a href="https://arxiv.org/abs/2104.09864">arXiv:2104.09864</a></li>
+  <li>Holtzman et al. (2019). The Curious Case of Neural Text Degeneration. <a href="https://arxiv.org/abs/1904.09751">arXiv:1904.09751</a></li>
+  <li>Liu et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. <a href="https://arxiv.org/abs/2307.03172">arXiv:2307.03172</a></li>
+  <li>Kwon et al. (2023). Efficient Memory Management for LLM Serving with PagedAttention. <a href="https://arxiv.org/abs/2309.06180">arXiv:2309.06180</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>

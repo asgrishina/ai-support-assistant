@@ -1,0 +1,93 @@
+<h1>Sprint 2: answers from a searchable help centre (RAG)</h1>
+<p class="lead">This report explains how a system finds the correct help article for a question and answers from it. It compares search methods on 200 support questions, and it measures the complete system.</p>
+
+{{summary}}
+
+<h2>1. Goal</h2>
+<p>In Sprint 1, the local model gave a fully correct answer in 43 % of the cases with the correct article, but only in 10 % without it. A person selected the article. Now the system must find it among {{kb_n}} articles.</p>
+<p>The help centre has 2.97 million tokens, so it does not fit into the prompt. The system must select a few short passages for each question. This method is <b>RAG</b> (retrieval-augmented generation) [1].</p>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 The parts of a RAG system</h3>
+<p>A language model stores knowledge in its weights. You cannot update or check this knowledge easily. RAG keeps the knowledge outside the model, in a search index. Figure 1 shows the parts. This gives three advantages:</p>
+<ul>
+  <li><b>Current facts:</b> change the article, and the next answer uses the new text.</li>
+  <li><b>Sources:</b> the answer can show the articles that it used.</li>
+  <li><b>Less invention:</b> the model reads the facts and does not need to remember them.</li>
+</ul>
+<figure>
+  {{pipeline}}
+  <figcaption><b>Figure 1. The two phases of a RAG system.</b> Read each row from left to right. The upper row runs one time: it cuts the articles into chunks, calculates the vectors and stores them. The lower row runs for each question. Notice that both rows use the same embedding model (blue boxes). The vectors of questions and chunks can only be compared when the same model makes them.</figcaption>
+</figure>
+
+<h3>2.2 Data preparation and chunks</h3>
+<p>A <b>chunk</b> is a short passage of an article. The size of the chunks is a compromise:</p>
+<ul>
+  <li><b>Small chunks</b> have one clear topic, so the search is precise. But a chunk can lose the context that explains it.</li>
+  <li><b>Large chunks</b> keep the context. But one vector must then describe several topics, and the prompt becomes longer.</li>
+</ul>
+<p>Two methods decrease the loss of context. The <b>overlap</b> repeats the last sentences of a chunk at the start of the next one. The <b>title</b> of the article at the start of each chunk tells the search which product the text describes.</p>
+<p>The embedding model also has a maximum input length. The server cuts longer text without a warning. For example, <code>all-minilm</code> reads only 256 tokens. Always compare the chunk size with this limit.</p>
+
+<h3>2.3 Embeddings: search by meaning</h3>
+<p>An <b>embedding</b> is a vector that describes the meaning of a text. Texts with a similar meaning get vectors with a similar direction [2]. The <b>cosine similarity</b> measures this:</p>
+<p class="eq">sim(q, d) = q · d / (|q| |d|)</p>
+<p>The value is 1 for the same direction and near 0 for texts without a relation. The search calculates the similarity between the question and each chunk, and returns the chunks with the highest values.</p>
+<p>The model learns from pairs of questions and correct passages. The training increases the similarity of each correct pair and decreases the similarity to the other passages <i>d<sub>j</sub></i> in the batch [3]:</p>
+<p class="eq">L = − log [ exp(sim(q, d<sup>+</sup>) / τ) / Σ<sub>j</sub> exp(sim(q, d<sub>j</sub>) / τ) ]</p>
+<p>Here <i>d<sup>+</sup></i> is the correct passage, and τ is a temperature, as in Sprint 1. Many models need a short prefix that tells them if the text is a question or a document. For <code>nomic-embed-text</code> [4], the prefixes are <code>search_query:</code> and <code>search_document:</code>.</p>
+<p>Figure 2 shows real vectors from our help centre.</p>
+<figure>
+  {{fig_map}}
+  <figcaption><b>Figure 2. A map of real chunks.</b> Each point is one chunk of a help article. The map shows the two main directions of the 384 numbers. Near points have a similar meaning, and the axes have no unit. The model did not get the topics, but each topic makes its own group. The diamonds are two customer questions. Notice that each question lies near the group that can answer it. Move the pointer over a point to read its text.</figcaption>
+</figure>
+
+<h3>2.4 BM25: search by words</h3>
+<p><b>BM25</b> [5] is the classic method of keyword search. It gives a chunk <i>d</i> points for each word <i>w</i> of the question:</p>
+<p class="eq">score(q, d) = Σ<sub>w ∈ q</sub> IDF(w) · f<sub>w</sub> (k<sub>1</sub> + 1) / ( f<sub>w</sub> + k<sub>1</sub> (1 − b + b |d| / avgdl) )</p>
+<ul>
+  <li><b>IDF(w)</b> is high for rare words. “MX” is a better clue than “site”.</li>
+  <li><b>f<sub>w</sub></b> is the number of times that the word occurs in the chunk. The formula limits its effect.</li>
+  <li><b>|d| / avgdl</b> compares the length of the chunk with the mean length, so long chunks get no advantage.</li>
+  <li><b>k<sub>1</sub> = 1.2</b> and <b>b = 0.75</b> are usual values.</li>
+</ul>
+<p>BM25 is strong for exact names, codes and error messages. It fails when the customer and the article use different words, for example “money back” and “refund”. Embeddings have the opposite strengths.</p>
+
+<h3>2.5 Hybrid search joins both lists</h3>
+<p>The scores of BM25 and of the cosine similarity have different scales, so you cannot add them. <b>Reciprocal rank fusion</b> (RRF) [6] uses only the positions in the two lists:</p>
+<p class="eq">RRF(d) = Σ<sub>lists</sub> 1 / (k + rank(d))</p>
+<p>A chunk that is good in both lists wins against a chunk that is good in only one. The constant k controls how much the first positions count.</p>
+
+<h3>2.6 The vector database and its index</h3>
+<p>An <b>exact</b> search compares the question with all vectors. The time grows in proportion to the number of vectors. For millions of vectors, this is too slow.</p>
+<p><b>HNSW</b> [7] is an approximate index. It connects each vector with its near neighbours and adds sparse upper layers for long steps. The search starts at the top and moves to better neighbours, layer by layer. The number of steps grows only with the logarithm of the number of vectors.</p>
+<p>The search can miss some of the true neighbours. The parameter <code>ef</code> sets how many candidates it keeps: a higher value finds more and needs more time.</p>
+<p>This project uses Qdrant, an open-source vector database. It stores the vectors, the BM25 weights and the text together, and it can join both searches with RRF.</p>
+
+<h3>2.7 How to evaluate RAG</h3>
+<p>Evaluate the search and the answer separately. A wrong answer can have two causes: the search missed the article, or the model used the article incorrectly. The repair is different for each cause. Table 1 gives the measures for both steps.</p>
+<div class="scroll"><table>
+<caption><b>Table 1. Measures for the two steps.</b> Read each row as a question that the measure answers. Notice that the first three rows need no language model. They are fast, so you can test many variants of the search.</caption>
+<tr><th>Step</th><th>Measure</th><th>Question that it answers</th></tr>
+<tr><td>Search</td><td>Hit@k</td><td>Is at least one correct article among the first k articles?</td></tr>
+<tr><td>Search</td><td>Recall@k</td><td>Which part of all correct articles is among the first k?</td></tr>
+<tr><td>Search</td><td>MRR</td><td>How high is the first correct article? The value is the mean of 1 / position.</td></tr>
+<tr><td>Answer</td><td>Correctness</td><td>Does the answer agree with the reference answer?</td></tr>
+<tr><td>Answer</td><td>Faithfulness [8]</td><td>Do the found chunks support all statements in the answer?</td></tr>
+</table></div>
+
+{{results}}
+
+<h2>References</h2>
+<ol>
+  <li>Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></li>
+  <li>Reimers and Gurevych (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. <a href="https://arxiv.org/abs/1908.10084">arXiv:1908.10084</a></li>
+  <li>Karpukhin et al. (2020). Dense Passage Retrieval for Open-Domain Question Answering. <a href="https://arxiv.org/abs/2004.04906">arXiv:2004.04906</a></li>
+  <li>Nussbaum et al. (2024). Nomic Embed: Training a Reproducible Long Context Text Embedder. <a href="https://arxiv.org/abs/2402.01613">arXiv:2402.01613</a></li>
+  <li>Robertson and Zaragoza (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval 3(4).</li>
+  <li>Cormack, Clarke and Büttcher (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR 2009.</li>
+  <li>Malkov and Yashunin (2016). Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs. <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a></li>
+  <li>Es et al. (2023). Ragas: Automated Evaluation of Retrieval Augmented Generation. <a href="https://arxiv.org/abs/2309.15217">arXiv:2309.15217</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>

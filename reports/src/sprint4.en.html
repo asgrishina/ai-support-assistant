@@ -1,0 +1,116 @@
+<h1>Sprint 4: from a program to a production service</h1>
+<p class="lead">This report explains how a language model serves many customers at the same time, and how we see that it works. It measures the load that one laptop can carry, and it tests what happens when a part fails.</p>
+
+{{summary}}
+
+<h2>1. Goal</h2>
+<p>Sprint 3 gave us an agent that answers one person on one laptop. A <b>production service</b> must also work for many people, on a different computer, and on a bad day. Table 1 shows the new questions.</p>
+<div class="scroll"><table>
+<caption><b>Table 1. What a production service needs.</b> Each row gives one problem, our solution and the section with the explanation. Notice that only one row is about the language model. Most of the work is normal software engineering.</caption>
+<tr><th>Problem</th><th>Our solution</th><th>Section</th></tr>
+<tr><td>It must start on a different computer</td><td>Containers and two start commands</td><td>2.1</td></tr>
+<tr><td>Many customers ask at the same time</td><td>A queue with a limit</td><td>2.2, 2.3</td></tr>
+<tr><td>The graphics card (GPU) is expensive</td><td>Continuous batching</td><td>2.4</td></tr>
+<tr><td>Nobody watches the answers</td><td>Metrics, a request log, a dashboard and alerts</td><td>2.5</td></tr>
+<tr><td>A part fails</td><td>Time limits, clear replies and a way to a person</td><td>2.6</td></tr>
+<tr><td>Customers do not write JSON</td><td>A web page with tickets and feedback</td><td>2.7</td></tr>
+</table></div>
+<p>Figure 1 shows how these parts work together.</p>
+<figure>
+  {{system}}
+  <figcaption><b>Figure 1. The complete system.</b> The upper row shows the way of a question from left to right. The blue box contains the language model. The lower row watches the system: the service writes numbers and a log, and people read them on a dashboard. Notice the two ways to a person: the customer sends a ticket, and the team reads the dashboard (dashed line). The model server runs outside the containers, because Docker has no access to the GPU on this laptop.</figcaption>
+</figure>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 Containers and configuration</h3>
+<p>A <b>container</b> packs a program with its libraries and its operating system files. So it runs in the same way on each computer. An <b>image</b> is the packed file, and a <b>container</b> is a running copy of it. <b>Docker Compose</b> starts several containers together from one text file.</p>
+<p>Three rules make a container safe and easy to operate:</p>
+<ul>
+  <li><b>Fixed versions.</b> A lock file names the exact version of each library.</li>
+  <li><b>Settings from outside.</b> Addresses and limits come from environment variables [1]. The same image then works in a test and in production.</li>
+  <li><b>No administrator rights.</b> The program runs as a normal user, so an attacker can do less.</li>
+</ul>
+<p>A <b>health check</b> is a small request that asks: can you work now? Ours tests the model server and the database, and not only the program itself.</p>
+
+<h3>2.2 Waiting without threads</h3>
+<p>Our service spends almost all of its time waiting for the model server. There are two ways to wait:</p>
+<ul>
+  <li><b>With threads:</b> each request holds one thread until its answer is ready. The web framework has only 40 threads. When all of them wait, the service cannot do anything else.</li>
+  <li><b>Asynchronous:</b> one thread, the <b>event loop</b>, handles many waiting requests. A waiting request is only a small note in memory.</li>
+</ul>
+<p>We join both ways. A request waits in the queue without a thread. It gets a thread only when a <b>slot</b> is free. A <b>semaphore</b> [2] counts the free slots. The number of slots is the number of answers that the model server can write at the same time.</p>
+
+<h3>2.3 Why a queue becomes long</h3>
+<p>Two formulas describe each queue. <b>Little's law</b> [3] connects the number of customers in the system <i>L</i>, the arrival rate λ and the time of one customer in the system <i>W</i>:</p>
+<p class="eq">L = λ · W</p>
+<p>For example, 6 requests per minute and 20 s for each request give 2 customers in the system on average. The <b>load</b> ρ compares the arriving work with the capacity. <i>S</i> is the time for one answer, and <i>c</i> is the number of slots:</p>
+<p class="eq">ρ = λ · S / c</p>
+<p>With ρ greater than 1, the queue grows without an end. But customers wait long before this point, because they arrive at random moments and not in a regular order. For one slot and random service times, the mean time in the system is</p>
+<p class="eq">W = S / (1 − ρ)</p>
+<p>At ρ = 0.5, a customer needs twice the time of one answer. At ρ = 0.9, it is ten times. So a good service plans for a load of 60 to 70 %.</p>
+<p>A queue needs a <b>limit</b>. Without a limit, all customers wait too long, and the server works for people who left the page. With a limit, the service refuses some requests at once. This is called <b>load shedding</b> [4]. A quick and honest “please try later” is better than two minutes of silence.</p>
+
+<h3>2.4 Batching</h3>
+<p>A GPU calculates many numbers at the same time. One answer uses only a part of it, because the GPU waits for its memory. A <b>batch</b> processes several requests in one step. Figure 2 compares two methods.</p>
+<figure>
+  {{batching}}
+  <figcaption><b>Figure 2. Static and continuous batching with two slots.</b> Time goes from left to right, and each colour is one request. In the upper part, a short answer must wait for the long answer in the same batch. The dashed boxes show this lost time. In the lower part, the next request starts at once in the free slot. Compare the right ends: continuous batching finishes the same four requests earlier. This is a scheme with invented lengths, not a measurement.</figcaption>
+</figure>
+<p>Today, model servers use <b>continuous batching</b> [5]. The price is memory. Each slot needs its own <b>KV cache</b>, the memory of the model for the text that it has read [6]. The size of the cache limits the number of slots. A compressed cache with 8 bits instead of 16 bits for each number needs about half of the space.</p>
+<p>There are two more types of batches:</p>
+<ul>
+  <li><b>Embedding batches:</b> the index of the help centre has 20 thousand texts. The model reads many of them in one request.</li>
+  <li><b>Offline batches:</b> if nobody waits for the answer, a cloud provider can process it later. The Claude API gives a discount of 50 % for this [7]. It is useful for a large evaluation, but not for a customer who waits.</li>
+</ul>
+
+<h3>2.5 Monitoring</h3>
+<p>A normal program fails loudly. A system with a language model can fail quietly: it is fast, it gives no error, and the answers are wrong. So we need three types of data [8]:</p>
+<ul>
+  <li><b>Metrics</b> are numbers over time, for example the requests per minute. They are small, and they show <i>that</i> something is wrong.</li>
+  <li><b>Traces</b> show the phases of one request with their times. They show <i>where</i> the time goes.</li>
+  <li><b>Logs</b> keep the details of each request. They show <i>why</i> an answer was wrong.</li>
+</ul>
+<p>Google recommends four basic signals [9]: the waiting time, the traffic, the errors and the load. For a language model, we add four more:</p>
+<ul>
+  <li>the number of tokens and the fees;</li>
+  <li>the part of the questions that goes to a person;</li>
+  <li>the result of the self-check from Sprint 3;</li>
+  <li>the feedback of the customers.</li>
+</ul>
+<p><b>Percentiles instead of the mean.</b> A mean hides bad cases. The 95th percentile (p95) is the time that 95 % of the customers do not exceed. If 19 customers wait 5 s and one waits 100 s, the mean is 10 s, but this describes nobody.</p>
+<p>An <b>alert</b> calls a person. A good alert describes an effect for the customer and names the first thing to check. Too many alerts teach people to ignore them.</p>
+<p><b>Privacy.</b> The log contains texts of customers. Our service hides card numbers, stores no screenshots and deletes the log files after {{keep_days}} days.</p>
+
+<h3>2.6 When a part fails</h3>
+<p>Each part of a system fails at some time. The design decides what the customer sees:</p>
+<ul>
+  <li><b>Time limits.</b> A request without a time limit can hold a slot for ever.</li>
+  <li><b>A smaller service instead of no service.</b> When the model server stops, the page can still send the question to a person.</li>
+  <li><b>No blind repetition.</b> If all programs repeat their requests at once, an overloaded server gets even more work. Our service does not repeat a failed request. The customer decides.</li>
+</ul>
+
+<h3>2.7 Integration into a product</h3>
+<p>The customer does not see a model. The customer sees a page and wants a solution. For the page, this means:</p>
+<ul>
+  <li><b>Honesty.</b> The page says that an AI answers and that it can make mistakes. It shows the sources.</li>
+  <li><b>A way out.</b> A person is always one click away. The customer can change the text of the ticket before it is sent.</li>
+  <li><b>Feedback.</b> The reply to “Did this help?” is the only signal that comes from real customers.</li>
+  <li><b>Safety.</b> The page shows the text of the model only as text. So the model cannot add a program to the page.</li>
+</ul>
+<p>Many chats show each word at once. We do not do this, because the self-check needs the complete answer first. A word that the customer has read cannot be taken back.</p>
+
+{{results}}
+
+<h2>References</h2>
+<ol>
+  <li>Wiggins (2017). The Twelve-Factor App: Config. <a href="https://12factor.net/config">12factor.net</a></li>
+  <li>Python documentation. Synchronization primitives of asyncio. <a href="https://docs.python.org/3/library/asyncio-sync.html">docs.python.org</a></li>
+  <li>Little (1961). A Proof for the Queuing Formula: L = λW. Operations Research 9(3), 383–387. <a href="https://doi.org/10.1287/opre.9.3.383">doi:10.1287/opre.9.3.383</a></li>
+  <li>Beyer et al. (2016). Site Reliability Engineering, chapter 21: Handling Overload. <a href="https://sre.google/sre-book/handling-overload/">sre.google</a></li>
+  <li>Yu et al. (2022). Orca: A Distributed Serving System for Transformer-Based Generative Models. OSDI 2022. <a href="https://www.usenix.org/conference/osdi22/presentation/yu">usenix.org</a></li>
+  <li>Kwon et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. <a href="https://arxiv.org/abs/2309.06180">arXiv:2309.06180</a></li>
+  <li>Anthropic. Batch processing. <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">platform.claude.com</a></li>
+  <li>OpenTelemetry. Observability primer. <a href="https://opentelemetry.io/docs/concepts/observability-primer/">opentelemetry.io</a></li>
+  <li>Beyer et al. (2016). Site Reliability Engineering, chapter 6: Monitoring Distributed Systems. <a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google</a></li>
+</ol>

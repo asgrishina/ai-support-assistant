@@ -1,0 +1,52 @@
+{"model": "qwen3.5:2b-q4_K_M", "request": "how to delete a picture off the contact page and add a new one, and help with slideshow in the Wix Editor", "expected": "help", "path": "help", "text": "help", "seconds": 0.3741259730013553}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I transferred my site to the wrong email address. How do I cancel the transfer?", "expected": "help", "path": "help", "text": "help", "seconds": 0.30076339500010363}
+{"model": "qwen3.5:2b-q4_K_M", "request": "how to switch my domain connection to pointing from Wix to another host", "expected": "help", "path": "domain", "text": "domain", "seconds": 0.3137945119997312}
+{"model": "qwen3.5:2b-q4_K_M", "request": "how to remove an automatic discount code from a product in a Wix shop", "expected": "help", "path": "help", "text": "help", "seconds": 0.29541215100107365}
+{"model": "qwen3.5:2b-q4_K_M", "request": "how to add animation to all images in a slider", "expected": "help", "path": "help", "text": "help", "seconds": 0.29484643999967375}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How can I change the MX email server in my Wix account?", "expected": "help", "path": "help", "text": "help", "seconds": 0.2974807899990992}
+{"model": "qwen3.5:2b-q4_K_M", "request": "how can the web hosting be removed from the plan and just keep the domain name plan", "expected": "help", "path": "help", "text": "plan", "seconds": 0.29879134699876886}
+{"model": "qwen3.5:2b-q4_K_M", "request": "how do I connect Wix Stores to Shippo app", "expected": "help", "path": "help", "text": "help", "seconds": 0.2955731170004583}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How do I make an image smaller on my mobile site when I can't crop it?", "expected": "help", "path": "help", "text": "help", "seconds": 0.2981822559995635}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How do I remove the ribbon from one plan on the plan card list?", "expected": "help", "path": "help", "text": "help", "seconds": 0.2964145849982742}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Can I migrate a site from the Wix Editor to the Studio Editor?", "expected": "help", "path": "domain", "text": "domain", "seconds": 0.30120869299935293}
+{"model": "qwen3.5:2b-q4_K_M", "request": "can I extend my current contract to be a month longer", "expected": "help", "path": "help", "text": "help", "seconds": 0.2976317120010208}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How can I disconnect my domain name from Wix?", "expected": "help", "path": "domain", "text": "domain", "seconds": 0.31243155199990724}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I would like to delete my webpage and leave Wix.", "expected": "help", "path": "domain", "text": "domain", "seconds": 0.2999238900010823}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Could I get a reimbursement for a plan renewal I have now cancelled?", "expected": "help", "path": "help", "text": "help", "seconds": 0.3075314599991543}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Can I migrate a site from the Studio Editor to the Wix Editor?", "expected": "help", "path": "help", "text": "help", "seconds": 0.3037127569987206}
+{"model": "qwen3.5:2b-q4_K_M", "request": "i cant create a new gallery in my website. it only refers to portfolio templates", "expected": "help", "path": "help", "text": "help", "seconds": 0.3104363859965815}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How to make the published changes draft?", "expected": "help", "path": "help", "text": "help", "seconds": 0.2985298130006413}
+{"model": "qwen3.5:2b-q4_K_M", "request": "How do I get notified of purchases", "expected": "help", "path": "help", "text": "help", "seconds": 0.2951473899993289}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Hi I would like to install blog", "expected": "help", "path": "help", "text": "help", "seconds": 0.2984727860020939}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Is bluebird-bakery.example connected to Wix?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.30155662299875985}
+{"model": "qwen3.5:2b-q4_K_M", "request": "My site green-yoga.example does not open. Can you see what is wrong with the domain?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.30294397699981346}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I changed the DNS yesterday for www.photo-lena.example. Does it point to Wix now?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3120046449985239}
+{"model": "qwen3.5:2b-q4_K_M", "request": "please check https://smith-legal.example", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3000565430011193}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I bought oldtown-cafe.example from another company and connected it. Did it work?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3069511360008619}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Visitors see an error page on river-tours.example, is the domain set up correctly?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.30959077900115517}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Can you verify the DNS records of petshop-max.example for me", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3127321829997527}
+{"model": "qwen3.5:2b-q4_K_M", "request": "why is my domain kids-club.example not showing my wix site", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3043690400008927}
+{"model": "qwen3.5:2b-q4_K_M", "request": "domain: art-studio-7.example  status: not working", "expected": "domain", "path": "status", "text": "status", "seconds": 0.30265675999908126}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Has the propagation finished for north-gym.example?", "expected": "domain", "path": "domain", "text": "domain", "seconds": 0.3018293150016689}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Is Wix down right now?", "expected": "status", "path": "status", "text": "status", "seconds": 0.3016822409990709}
+{"model": "qwen3.5:2b-q4_K_M", "request": "The editor, my dashboard and my live site all stopped loading ten minutes ago. Is there an outage?", "expected": "status", "path": "status", "text": "status", "seconds": 0.31297920899669407}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Are there any known problems with Wix services today?", "expected": "status", "path": "status", "text": "status", "seconds": 0.305991327000811}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Nothing works on Wix since this morning, is it only me?", "expected": "status", "path": "status", "text": "status", "seconds": 0.3027354149999155}
+{"model": "qwen3.5:2b-q4_K_M", "request": "are your servers having issues", "expected": "status", "path": "status", "text": "status", "seconds": 0.2703297129992279}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Is there an incident with Wix Payments at the moment?", "expected": "status", "path": "status", "text": "status", "seconds": 0.306350893999479}
+{"model": "qwen3.5:2b-q4_K_M", "request": "What is the current status of Wix?", "expected": "status", "path": "status", "text": "status", "seconds": 0.300848399001552}
+{"model": "qwen3.5:2b-q4_K_M", "request": "All my colleagues get errors in the Wix editor today. Is something broken on your side?", "expected": "status", "path": "status", "text": "status", "seconds": 0.3066302249972068}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I want to talk to a human.", "expected": "person", "path": "help", "text": "help", "seconds": 0.3005521199993382}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Please let a support agent call me back.", "expected": "person", "path": "status", "text": "status", "seconds": 0.31921199600037653}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I was charged twice this month. Someone must look into my account.", "expected": "person", "path": "help", "text": "help", "seconds": 0.3041267040025559}
+{"model": "qwen3.5:2b-q4_K_M", "request": "This does not help me. Give me a real person.", "expected": "person", "path": "person", "text": "person", "seconds": 0.3037613919987052}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Somebody hacked my account and changed my email. I need an agent to restore my access.", "expected": "person", "path": "status", "text": "status", "seconds": 0.3030311750007968}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Can you open a ticket for me? My invoice has the wrong company name.", "expected": "person", "path": "help", "text": "help", "seconds": 0.30175192800015793}
+{"model": "qwen3.5:2b-q4_K_M", "request": "I have written to you three times and nobody answers. Forward this to your support team.", "expected": "person", "path": "help", "text": "help", "seconds": 0.30104153899810626}
+{"model": "qwen3.5:2b-q4_K_M", "request": "connect me with customer care please", "expected": "person", "path": "help", "text": "help", "seconds": 0.31211273999724654}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Hello!", "expected": "chat", "path": "chat", "text": "chat", "seconds": 0.26896872200086364}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Thanks, that solved my problem.", "expected": "chat", "path": "chat", "text": "chat", "seconds": 0.29999401600070996}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Good morning, how are you?", "expected": "chat", "path": "help", "text": "greeting", "seconds": 0.3438190039996698}
+{"model": "qwen3.5:2b-q4_K_M", "request": "ok great, bye", "expected": "chat", "path": "chat", "text": "chat", "seconds": 0.27119863700136193}
+{"model": "qwen3.5:2b-q4_K_M", "request": "What can you help me with?", "expected": "chat", "path": "help", "text": "help", "seconds": 0.30009548800080665}
+{"model": "qwen3.5:2b-q4_K_M", "request": "Are you a robot?", "expected": "chat", "path": "status", "text": "status", "seconds": 0.2702902239980176}

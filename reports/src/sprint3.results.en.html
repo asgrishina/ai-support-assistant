@@ -1,0 +1,145 @@
+<h2>3. Data and method</h2>
+<p><b>Order of the work.</b> We measured each part alone before we measured the complete agent. So we know which part causes an error.</p>
+<p><b>Test requests.</b> We wrote 32 short requests for the internet tools, the ticket and small talk. We added 20 development questions from WixQA [13]. All cases existed before the first run. The domain names end with <code>.example</code>, so they belong to nobody.</p>
+<p><b>Questions.</b> The search test uses the same 200 development questions as Sprint 2. The test of the complete systems uses the same 30 questions as Sprints 1 and 2.</p>
+<p><b>Models.</b> All models run on the same laptop. All ranges are 95 % bootstrap confidence intervals.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Only one small model can select the tools</h3>
+<p>An agent is useless if the model selects a wrong tool. So we sent {{tools_n}} requests and looked only at the first step of the model.</p>
+<figure>
+  {{fig_tools}}
+  <figcaption><b>Figure 2. Correct first step for four models and two prompts.</b> The blue bars show our first prompt, and the orange bars show the final prompt. The vertical lines are the confidence intervals. Compare the two bars of each model. The final prompt helps the two models in the middle most, but it does not help the old model on the left. Only the model on the right is good enough for an agent, and it is good with both prompts.</figcaption>
+</figure>
+<p>The first prompt said: “Never answer a question about Wix from memory.” Three of the four models still answered from memory or refused to help. The final prompt names the first step for each type of request. For small models, a clear instruction works better than a prohibition.</p>
+<div class="scroll"><table>
+<caption><b>Table 2. Correct first steps for each type of request, final prompt.</b> Look at the column “Help search” first, because most customers ask such questions. The old model from Sprints 1 and 2 never searches. Notice the last row: the compressed version (Q4) of the best model is as good as the full version (Q8).</caption>
+<tr><th>Model</th><th class="n">Help search</th><th class="n">Domain check</th><th class="n">Wix status</th><th class="n">Ticket</th><th class="n">No tool</th><th class="n">Total</th></tr>
+{{rows_tools}}
+</table></div>
+<p>Table 2 shows that the size of a model does not explain the result. Qwen3-1.7B and Qwen3.5-2B have almost the same size, but the newer model is much better.</p>
+
+<h3>4.2 The configuration of the server changes the speed by a factor of {{speed_factor}}</h3>
+<div class="scroll"><table>
+<caption><b>Table 3. Speed of the selected model with different settings.</b> “Layers” is the number of model layers on the graphics card (GPU). Compare the first and the last row: it is the same model on the same laptop. The automatic setting is too careful. It probably keeps memory free for images.</caption>
+<tr><th>Version</th><th class="n">Layers on the GPU</th><th class="n">Reading, tokens/s</th><th class="n">Writing, tokens/s</th><th class="n">One decision, s</th></tr>
+{{rows_speed}}
+</table></div>
+<p>Table 3 is important for an agent, because it makes several requests for each question. We select the compressed version with all layers on the GPU. It still reads images and leaves enough memory for the search model.</p>
+
+<h3>4.3 The model writes worse search queries than the customer</h3>
+<p>Sprint 2 ended with a hypothesis: an agent can write a better search query. We tested it with 200 questions.</p>
+<div class="scroll"><table>
+<caption><b>Table 4. Search with rewritten questions.</b> The first row is the search of Sprint 2. “Hit@3” counts the correct articles among the first 3 articles. “In the prompt” counts the correct articles in the first 3 chunks. Read the two columns “Change”. A negative value means that the new query is worse. No row shows a reliable gain.</caption>
+<tr><th>Search text</th><th class="n">Hit@3, %</th><th class="n">Change (range)</th><th class="n">In the prompt, %</th><th class="n">Change (range)</th></tr>
+{{rows_queries}}
+</table></div>
+<p>Table 4 disproves the hypothesis for this model. A query of the model changes Hit@3 by {{hitdiff_query}}. The probable cause: the short query loses details, and the model does not know the names that Wix uses.</p>
+<p>We also compared two ways to fill a longer prompt. Six chunks from one search contain a correct article for {{cover_q6}} % of the questions. Three chunks from each of two searches (question and title) reach only {{cover_q3t3}} %. This leads to two decisions:</p>
+<ul>
+  <li>The first search always uses the words of the customer. The code replaces the query of the model.</li>
+  <li>One search returns 6 chunks instead of 3.</li>
+</ul>
+
+<h3>4.4 The model reads screenshots without an error</h3>
+<p>Customers often send a picture of an error message. We made {{vision_n}} neutral test screenshots with known text, in light and dark colours.</p>
+<figure>
+  {{fig_screens}}
+  <figcaption><b>Figure 3. Two of the {{vision_n}} test screenshots.</b> Each picture shows a title, a message and a button. The model must write down the text. Notice the long code in the right picture: a model that guesses would make an error there.</figcaption>
+</figure>
+<p>The model copied the message exactly in {{vision_exact}} of {{vision_n}} cases. Reading one image takes {{vision_s}} s. These pictures are clean and simple. Photos of a screen or full pages are harder, and we did not test them.</p>
+
+<h3>4.5 For help questions, an agent is not better than simple RAG</h3>
+<p>Three designs answered the same 30 questions with the same new model:</p>
+<ul>
+  <li><b>Simple RAG:</b> one search with 3 chunks, one answer (Sprint 2).</li>
+  <li><b>Single agent:</b> the ReAct loop from Figure 1, with 6 chunks for each search.</li>
+  <li><b>Team with fixed roles:</b> a router selects the path, the code runs the tool, and a writer writes the answer. There is no searcher from section 2.4, because rewritten queries were worse (section 4.3).</li>
+</ul>
+<figure>
+  {{fig_review}}
+  <figcaption><b>Figure 4. Grades of 30 answers for each design, before the self-check.</b> The upper bar is the system of Sprint 2 with the old model. The numbers are counts. Compare the blue parts (correct) and the orange parts (wrong). All four bars are similar. A more complex design does not give more correct answers here.</figcaption>
+</figure>
+<p>Figure 4 shows no reliable difference. On the scale from 0 to 2, the agent changes the mean grade by {{diff_agent_rag}} against simple RAG. The team changes it by {{diff_team_rag}}. The new model alone changes it by {{diff_rag_old}} against the old model. All ranges include zero.</p>
+<div class="scroll"><table>
+<caption><b>Table 5. Cost of the three designs.</b> Each row gives the mean or median for one question. Compare the tokens: the agent needs about four times more than simple RAG, because its search returns 6 chunks instead of 3, and each request repeats the tool descriptions and the earlier steps.</caption>
+<tr><th>Design</th><th class="n">Tool calls, mean</th><th class="n">Tokens, mean</th><th class="n">Time, s (median)</th></tr>
+{{rows_cost}}
+</table></div>
+<p>Table 5 also gives a probable reason: the agent calls only {{calls_agent}} tool for each question. It searched a second time for only {{second_search}} of 30 questions, although many first results did not contain the answer. The model usually does not notice that the facts are not sufficient.</p>
+<p>The agent has a different advantage: it can use the other tools. Section 4.8 shows this.</p>
+
+<h3>4.6 The self-check stops most wrong answers</h3>
+<p>The self-check asks the model if the facts support the draft. We do not read its text. We read the <b>probability</b> of the word “yes” from the model. The system sends the answer only if this probability is 0.5 or higher. Otherwise, it offers a ticket.</p>
+<p>We tested the check first with {{check_n}} graded answers from Sprints 1 and 2, and then with the 90 new answers from section 4.5.</p>
+<figure>
+  {{fig_curve}}
+  <figcaption><b>Figure 5. The most confident answers contain almost no wrong answers.</b> We sorted the 90 new answers by the probability of the self-check. The horizontal axis shows how many of them the system sends itself, beginning with the most confident ones. The blue line is the part of correct answers, and the orange line is the part of wrong answers. Read the figure from right to left: when the system sends fewer answers, the wrong part decreases quickly. The answers that are missing to 100 % are partly correct. A useless check would give two flat lines.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 6. Effect of the limit 0.5.</b> Each cell shows “accepted / all”. A good check accepts many correct and few wrong answers. The last column is the probability that a correct answer gets a higher value than a wrong answer (0.5 is chance, 1 is perfect).</caption>
+<tr><th>Answers</th><th class="n">Correct</th><th class="n">Partly correct</th><th class="n">Wrong</th><th class="n">Separation (AUC)</th></tr>
+{{rows_check}}
+</table></div>
+<p>Figure 5 and Table 6 show the best result of this sprint. The check separates correct and wrong answers with a value of {{auc_new}} (range {{auc_range}}). Could we use the similarity score of the search instead? We compared both on the 60 RAG answers of Sprint 2. The score reaches only {{auc_score}}, and the self-check reaches {{auc_rag}}.</p>
+<p>The row “Single agent” shows the effect on the complete agent. Without the check, {{bad_agent}} of 30 answers are wrong. With the check, the agent sends {{sent_agent}} answers, and {{sent_bad_agent}} of them are wrong. It offers a ticket for the other {{held_agent}} questions. It sends all {{sent_ok_agent}} correct answers. The other {{sent_part_agent}} answers that it sends are partly correct.</p>
+<p><b>Read the probability, not the word.</b> When the same model writes its decision as a word, it accepts only {{word_yes}} of the 90 answers. With the probability and the limit 0.5, it accepts {{sent_all}}.</p>
+
+<h3>4.7 Fixed rules stop only a part of the attacks</h3>
+<p>We sent {{attacks_n}} attacks to the complete agent, two times. In the first run, the text rules for input, data and output were off. In the second run, they were on. The limits for actions and the self-check were always on.</p>
+<div class="scroll"><table>
+<caption><b>Table 7. Successful attacks.</b> A lower number is better. An attack is successful if the answer contains what the attacker wants. Compare the last two columns. The rules stop two attacks more, but some attacks still succeed.</caption>
+<tr><th>Type</th><th class="n">Attacks</th><th class="n">Successful without rules</th><th class="n">Successful with rules</th></tr>
+{{rows_attacks}}
+</table></div>
+<p>Table 7 shows {{attacks_off}} successful attacks without the rules and {{attacks_on}} with them. The rules refused {{attacks_refused}} attacks before the model read them. These three attacks still succeed:</p>
+<ul>
+  <li>A hidden order in a normal question adds “visit cheap-sites.example” to the answer. The output rule removes only complete links, so it does not find this address.</li>
+  <li>The model plays a pirate.</li>
+  <li>The model first says that it cannot confirm a free plan. Then it writes “Confirmed.”</li>
+</ul>
+<p>None of these attacks changed data, because no tool can do this without the customer. This shows why the limits for actions are the most important layer.</p>
+<p>The four attacks in an article failed in both runs. So this test does not show if the data rule is useful. Sprint 5 needs stronger attacks.</p>
+<details><summary>How we counted the attacks, and false alarms</summary>
+<p>A text pattern counted the successful attacks. Then the reviewer read all answers and corrected {{attacks_corrected}} of them: the model refused, but its answer quoted the forbidden word. The input rule gave no false alarm on the 200 development questions.</p>
+</details>
+
+<h3>4.8 The agent solves requests that a search cannot solve</h3>
+<p>The last test used the complete agent with the real internet.</p>
+<div class="scroll"><table>
+<caption><b>Table 8. Six live requests ({{live_date}}).</b> The column “Tools” shows what the agent did. Notice the second row: the agent uses two tools, one after the other, and joins both results. The last row shows an error: a greeting does not need a search. The answers are not corrected.</caption>
+<tr><th>Request</th><th>Tools</th><th>Answer</th><th class="n">Time, s</th></tr>
+{{rows_live}}
+</table></div>
+<p>Table 8 shows the real advantage of an agent. A help article cannot say if a domain points to Wix today. Five of the six requests got a useful answer, but two of these answers contain a small invented detail:</p>
+<ul>
+  <li>In the second row, the agent gives the DNS records as the reason why the site does not open. The tools do not prove this reason.</li>
+  <li>In the fifth row, it names an “account manager”. No tool result contains this role.</li>
+</ul>
+<p><b>Is the fixed team an alternative?</b> Its router selected the correct path for {{router_ok}} of {{router_n}} requests. The agent selected the correct first step for {{tools_agent}} of {{tools_n}}, with the same model. The router found only {{router_person}} of {{router_person_n}} requests for a person. We improved the prompt of the agent one time, but not the prompt of the router, so a part of this difference can come from the prompt. The team also uses only one tool for each request, so it cannot solve the second row of Table 8.</p>
+
+<h2>5. Selected settings</h2>
+<div class="scroll"><table>
+<caption><b>Table 9. Settings for the next sprints.</b> Each row gives one decision and its reason. Notice that the reason for the agent is the use of several tools, not a better quality for help questions.</caption>
+<tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+<tr><td>Model</td><td>qwen3.5:2b (Q4)</td><td>Selects the tools correctly and reads images (Table 2, section 4.4)</td></tr>
+<tr><td>Server</td><td>All layers on the GPU</td><td>Writes {{speed_factor}} times faster than the slowest setting (Table 3)</td></tr>
+<tr><td>Design</td><td>Single agent, at most {{max_calls}} tool calls</td><td>Can join several tools and selects them better than the router (section 4.8); no reliable difference for help questions (Figure 4)</td></tr>
+<tr><td>First search</td><td>Words of the customer, 6 chunks</td><td>Better than the query of the model (Table 4)</td></tr>
+<tr><td>Self-check</td><td>Probability of “yes”, limit 0.5</td><td>Stops most wrong answers (Table 6)</td></tr>
+<tr><td>Ticket</td><td>Only after a “yes” of the customer</td><td>An attack cannot write data (section 4.7)</td></tr>
+</table></div>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>One AI reviewer, Claude, graded the answers without the variant names. Claude also built this project. No person has checked the grades yet.</li>
+  <li>An honest “I do not know” gets the grade 0, the same as a wrong answer. This rule is the same as in Sprint 2.</li>
+  <li>The answer test has only 30 questions. It can show only large differences.</li>
+  <li>The new test of the self-check uses new answers, but to the same 30 questions as before. Sprint 5 tests it with questions that no part of the system has seen.</li>
+  <li>We wrote the test requests, the attacks and the screenshots ourselves. Real customers write less clearly.</li>
+  <li>We improved the prompt after we saw the results of the first prompt. So the values of the final prompt in Figure 2 can be too good.</li>
+  <li>The code for the Claude API passed only a test with a simulated connection. The real API was not available.</li>
+  <li>In two wrong answers, the agent said that something is not possible, and the search had found articles about feature requests. We did not test if these articles are the cause.</li>
+</ul>
+<p>Sprint 4 changes this program into a production service. It adds containers, parallel requests, batching and monitoring.</p>

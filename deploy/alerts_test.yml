@@ -1,0 +1,35 @@
+# docker run --rm -v ./deploy:/d:ro --entrypoint promtool prom/prometheus:v3.17.0 test rules /d/alerts_test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - name: a broken model server
+    interval: 1m
+    input_series:
+      - {series: 'support_ready', values: '1 1 0 0 0'}
+      - {series: 'up{job="assistant"}', values: '1 1 1 1 1'}
+    alert_rule_test:
+      - {eval_time: 1m, alertname: AssistantNotReady, exp_alerts: []}
+      - eval_time: 4m
+        alertname: AssistantNotReady
+        exp_alerts: [{exp_annotations: {summary: "The model server or the database does not reply. Check: curl localhost:8080/health"}}]
+      - {eval_time: 4m, alertname: AssistantDown, exp_alerts: []}
+  - name: 1 of 5 requests fails, then 1 of 50
+    interval: 1m
+    input_series:
+      - {series: 'support_requests_total{outcome="error"}', values: '0+1x15 15x60'}
+      - {series: 'support_requests_total{outcome="answered"}', values: '0+4x75'}
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: ManyErrors
+        exp_alerts: [{exp_annotations: {summary: "More than 5 % of the requests fail. Check: the lines with the event error in the request log"}}]
+      - {eval_time: 60m, alertname: ManyErrors, exp_alerts: []}
+  - name: normal share of hand-overs, then a new topic
+    interval: 10m
+    input_series:
+      - {series: 'support_requests_total{outcome="not supported"}', values: '0+4x36 144+9x72'}
+      - {series: 'support_requests_total{outcome="answered"}', values: '0+5x36 180+1x72'}
+    alert_rule_test:
+      - {eval_time: 6h, alertname: ManyHandOvers, exp_alerts: []}
+      - eval_time: 15h
+        alertname: ManyHandOvers
+        exp_alerts: [{exp_annotations: {summary: "The self-check stops more than 70 % of the answers (normal: 35 to 45 %). Check: new topics, the search index"}}]

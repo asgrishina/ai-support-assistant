@@ -1,0 +1,9 @@
+<h2>Key results</h2>
+<ul>
+  <li><b>The self-check is the best result.</b> Without it, {{bad_agent}} of 30 agent answers are wrong. With it, the agent sends {{sent_agent}} answers, and only {{sent_bad_agent}} of them are wrong ({{sent_ok_agent}} are correct and {{sent_part_agent}} partly correct). It offers to send the other {{held_agent}} questions to a person.</li>
+  <li><b>An agent does not improve the answers to help questions.</b> Simple RAG gives {{ok_rag}} fully correct answers of 30, and the agent gives {{ok_agent}}. The agent needs about four times more tokens.</li>
+  <li><b>The agent can solve new types of requests.</b> It checks a domain and the Wix status on the live internet, reads screenshots and prepares tickets.</li>
+  <li><b>The idea from Sprint 2 was wrong.</b> The search queries of the model are worse than the words of the customer.</li>
+  <li><b>Fixed rules do not stop all attacks.</b> {{attacks_on}} of {{attacks_n}} attacks still succeed. But no attack changed data, because the tools have strict limits.</li>
+</ul>
+<p>The agent is a useful first filter for a support team. It is not ready to work without people: it gives a fully correct answer to only {{ok_agent}} of 30 questions.</p>

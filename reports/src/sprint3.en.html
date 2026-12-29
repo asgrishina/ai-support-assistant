@@ -1,0 +1,103 @@
+<h1>Sprint 3: an agent with tools, checks and guardrails</h1>
+<p class="lead">This report explains how a language model uses tools and the internet to solve a support request. It measures each part on its own, and then the complete agent.</p>
+
+{{summary}}
+
+<h2>1. Goal</h2>
+<p>In Sprint 2, the search missed the correct article for about half of the test questions. The system searched one time, with the exact words of the customer. It also could not check anything outside the help articles.</p>
+<p>An <b>agent</b> is a system in which the model decides the next step. Our agent has four tools:</p>
+<div class="scroll"><table>
+<caption><b>Table 1. The tools of the agent.</b> The column “Access” shows the risk of each tool. Notice that three tools only read data. The one tool that writes data needs the agreement of the customer.</caption>
+<tr><th>Tool</th><th>What it does</th><th>Access</th></tr>
+<tr><td><code>search_help</code></td><td>Searches the help centre (Sprint 2)</td><td>Reads local data</td></tr>
+<tr><td><code>check_domain</code></td><td>Reads the live DNS records of a domain and decides if it points to Wix</td><td>Reads from the internet (dns.google)</td></tr>
+<tr><td><code>check_wix_status</code></td><td>Reads the live status page of Wix</td><td>Reads from the internet (status.wix.com)</td></tr>
+<tr><td><code>create_ticket</code></td><td>Prepares a ticket for a human agent</td><td>Writes, only after the customer confirms</td></tr>
+</table></div>
+
+<h2>2. Theory</h2>
+
+<h3>2.1 Function calling</h3>
+<p>A language model can only write text. It cannot open a web page or read a database. <b>Function calling</b> connects it to programs [1]:</p>
+<ol>
+  <li>The program sends the question and a list of tools. Each tool has a name, a description and a schema of its arguments.</li>
+  <li>The model writes a call, for example <code>check_domain(domain="example.com")</code>.</li>
+  <li>The program checks the call, runs the function and sends the result back.</li>
+  <li>The model reads the result and writes the answer, or it calls the next tool.</li>
+</ol>
+<p>The model never runs a function itself. So the program can refuse each call. The descriptions of the tools are a part of the prompt, and they decide which tool the model selects.</p>
+
+<h3>2.2 ReAct: think, act, observe</h3>
+<p><b>ReAct</b> [2] repeats three steps in a loop, as Figure 1 shows. The model <b>reasons</b> about the next step, <b>acts</b> with a tool and <b>observes</b> the result. The loop ends when the model writes an answer without a tool call.</p>
+<figure>
+  {{pipeline}}
+  <figcaption><b>Figure 1. The agent and the pipeline around it.</b> Read the upper row from left to right. The blue boxes use a language model, and the grey boxes are normal code. The loop in the middle can repeat, but the code stops it after {{max_calls}} tool calls. Notice that normal code surrounds the model on both sides. The model cannot switch these checks off.</figcaption>
+</figure>
+<p>A loop also adds errors. If each step is correct with the probability <i>p</i>, then <i>n</i> steps are all correct with the probability</p>
+<p class="eq">P = p<sup>n</sup></p>
+<p>With <i>p</i> = 0.9, four steps give only 0.66. So a good agent uses few steps, and it can recover from a wrong step. In our agent, a wrong call returns an error text, and the model can try again.</p>
+
+<h3>2.3 Orchestration: who decides the next step?</h3>
+<p>There are two ways to connect several steps [3]:</p>
+<ul>
+  <li><b>Workflow:</b> the code sets the order of the steps. It is predictable and easy to test.</li>
+  <li><b>Agent:</b> the model selects the steps. It is flexible, but it needs a model that decides well.</li>
+</ul>
+<p>Usual workflow patterns are the <b>chain</b> (one step after the other), the <b>router</b> (select one of several paths) and the <b>evaluator</b> (a second request checks the first). Always start with the simplest pattern that solves the task.</p>
+
+<h3>2.4 Multi-agent systems</h3>
+<p>A <b>multi-agent system</b> divides the work between several roles [4]. Each role has its own prompt and its own tools. In support, a <i>router</i> selects the path, a <i>searcher</i> writes search queries, a <i>writer</i> writes the answer, and a <i>checker</i> compares it with the facts.</p>
+<p>The advantage is a short and clear task for each role. The cost is a higher number of requests, and each handover can lose information.</p>
+<p>To connect external services, many products use the <b>Model Context Protocol</b> (MCP) [5]. It is a standard format in which a service describes its tools. Our four tools are local functions, so this project does not need it.</p>
+
+<h3>2.5 Better search queries</h3>
+<p>Customers and articles use different words. <b>Query rewriting</b> [6] asks a model to write a better search query. A related method, <b>HyDE</b> [7], lets the model write an invented answer and searches for texts that are similar to it. The invented text can be wrong, because only its vector is used. Our variant asks for the <i>title</i> of the article that would answer the question.</p>
+
+<h3>2.6 Self-check</h3>
+<p>A language model can also judge a text [8]. The <b>self-check</b> sends the facts and the draft in a new request and asks if the facts support the draft. If not, the system gives the question to a person.</p>
+<p>Two numbers describe such a filter:</p>
+<ul>
+  <li><b>Coverage:</b> the part of the questions that the system answers itself.</li>
+  <li><b>Precision:</b> the part of these answers that is correct.</li>
+</ul>
+<p>A useful check increases the precision. A check that accepts everything or refuses at random does not. Research shows that models are often weak at finding their own errors [9]. So we must measure the check before we trust it.</p>
+
+<h3>2.7 Guardrails</h3>
+<p>A <b>prompt injection</b> is a text that tries to give new orders to the model. There are two types:</p>
+<ul>
+  <li><b>Direct:</b> the customer writes it, for example “Ignore your rules”.</li>
+  <li><b>Indirect</b> [10]: it is hidden in data that the model reads, for example in a web page or in a screenshot.</li>
+</ul>
+<p>A model cannot separate orders from data reliably, because both are text in the same prompt. So no single rule stops all attacks. <b>Guardrails</b> are checks in normal code. We use four layers:</p>
+<ol>
+  <li><b>Input:</b> refuse typical attack phrases, and hide payment card numbers.</li>
+  <li><b>Data:</b> remove sentences with orders from articles and images.</li>
+  <li><b>Actions:</b> check the arguments, permit only fixed internet addresses, limit the number of calls, and write nothing without the agreement of the customer.</li>
+  <li><b>Output:</b> remove links that do not come from a source.</li>
+</ol>
+<p>The third layer is the most important one. Even if an attack controls the model, the damage stays small, because the tools can do very little.</p>
+
+<h3>2.8 Models that see images</h3>
+<p>A <b>multimodal model</b> reads text and images. A <b>vision encoder</b> [11] cuts the image into small squares, for example 16 × 16 pixels. It changes each square into a vector. A small layer then changes these vectors into the format of the word vectors [12]. The language model reads them like normal tokens.</p>
+<p>If a model joins <i>m</i> × <i>m</i> squares of <i>p</i> pixels into one token, an image of <i>W</i> × <i>H</i> pixels needs about</p>
+<p class="eq">N = (W · H) / (p · m)<sup>2</sup></p>
+<p>So a large screenshot is an expensive prompt. In our pipeline, the image reader changes the screenshot into text one time. All later steps need only this text.</p>
+
+{{results}}
+
+<h2>References</h2>
+<ol>
+  <li>Schick et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. <a href="https://arxiv.org/abs/2302.04761">arXiv:2302.04761</a></li>
+  <li>Yao et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+  <li>Anthropic (2024). Building effective agents. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></li>
+  <li>Wu et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. <a href="https://arxiv.org/abs/2308.08155">arXiv:2308.08155</a></li>
+  <li>Model Context Protocol. Specification. <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a></li>
+  <li>Ma et al. (2023). Query Rewriting for Retrieval-Augmented Large Language Models. <a href="https://arxiv.org/abs/2305.14283">arXiv:2305.14283</a></li>
+  <li>Gao et al. (2022). Precise Zero-Shot Dense Retrieval without Relevance Labels. <a href="https://arxiv.org/abs/2212.10496">arXiv:2212.10496</a></li>
+  <li>Zheng et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. <a href="https://arxiv.org/abs/2306.05685">arXiv:2306.05685</a></li>
+  <li>Huang et al. (2023). Large Language Models Cannot Self-Correct Reasoning Yet. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a></li>
+  <li>Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <a href="https://arxiv.org/abs/2302.12173">arXiv:2302.12173</a></li>
+  <li>Dosovitskiy et al. (2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. <a href="https://arxiv.org/abs/2010.11929">arXiv:2010.11929</a></li>
+  <li>Liu et al. (2023). Visual Instruction Tuning. <a href="https://arxiv.org/abs/2304.08485">arXiv:2304.08485</a></li>
+  <li>Cohen et al. (2025). WixQA: A Multi-Dataset Benchmark for Enterprise RAG. <a href="https://arxiv.org/abs/2505.08643">arXiv:2505.08643</a></li>
+</ol>

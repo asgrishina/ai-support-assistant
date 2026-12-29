@@ -1,0 +1,1000 @@
+{"config": "dense", "set": "simulated", "question": "Connect my domain to external site", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Connect my domain to external site", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how long will it take to approve my number after I resubmit my registration", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how long will it take to approve my number after I resubmit my registration", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "What should I do if I'm having issues making a payment for a Wix service?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "What should I do if I'm having issues making a payment for a Wix service?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "If I cancel my subscription will I get a refund, like Wordpress does?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "If I cancel my subscription will I get a refund, like Wordpress does?", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can we update both GST rates according to the product in Wix Stores?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can we update both GST rates according to the product in Wix Stores?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how long does it take for my website to go live/be accessible?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how long does it take for my website to go live/be accessible?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I redirect users to the website language based on their geographic location?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I redirect users to the website language based on their geographic location?", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to remove a gap on the mobile site version between the logo and elements below it", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to remove a gap on the mobile site version between the logo and elements below it", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to insert images in a slide", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to insert images in a slide", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "can i temporarily unpublish my website and stop billing, then access it later", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "can i temporarily unpublish my website and stop billing, then access it later", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can you offer me any discounts for Wix hosting?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can you offer me any discounts for Wix hosting?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how can I renew my Premium plan subscription and get a new invoice for a refund error", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I renew my Premium plan subscription and get a new invoice for a refund error", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I find my domain information purchased from Wix", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I find my domain information purchased from Wix", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I reduce the price of a one-time payment plan", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I reduce the price of a one-time payment plan", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how can I rename my existing Wix site", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I rename my existing Wix site", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to delete an entire Wix site", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to delete an entire Wix site", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "need to purchase another email address from Wix", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "need to purchase another email address from Wix", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to disconnect a Google Developer account from a Wix mobile app", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to disconnect a Google Developer account from a Wix mobile app", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How to shorten or narrow a hover box and make a slanted text box horizontal in Wix Editor", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How to shorten or narrow a hover box and make a slanted text box horizontal in Wix Editor", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I save a lightbox for next year?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I save a lightbox for next year?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how do I connect my existing business email to my website", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how do I connect my existing business email to my website", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to take my site off live", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to take my site off live", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I add an MX record to Wix for a domain connected via name servers?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I add an MX record to Wix for a domain connected via name servers?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to change on checkout page the telephone number that customer is putting", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to change on checkout page the telephone number that customer is putting", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to reconnect a domain without affecting email after accidentally changing the CNAME record", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to reconnect a domain without affecting email after accidentally changing the CNAME record", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how do I move the language bar on mobile view", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how do I move the language bar on mobile view", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to double-check that my website is pointing correctly", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to double-check that my website is pointing correctly", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "i want to change my plan", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i want to change my plan", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can I get a refund for the domain I purchased yesterday?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I get a refund for the domain I purchased yesterday?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how can I downgrade my email plan and pay for one email instead of two", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I downgrade my email plan and pay for one email instead of two", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to change DNS configuration in Wix for email forwarding with Squarespace", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to change DNS configuration in Wix for email forwarding with Squarespace", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I change the MX email server in my Wix account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I change the MX email server in my Wix account?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I cancel my Wix Premium Plan - Light and get a refund?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I cancel my Wix Premium Plan - Light and get a refund?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "do I have to give my login to a website designer to work on my site", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "do I have to give my login to a website designer to work on my site", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I delete my shop and cancel my plan", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I delete my shop and cancel my plan", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can we accept payments as a college council that is not a registered business", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can we accept payments as a college council that is not a registered business", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "why are some people who fill out a form listed as subscribe and unsubscribe", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "why are some people who fill out a form listed as subscribe and unsubscribe", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "Can I get a refund for a domain purchased through Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I get a refund for a domain purchased through Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to add animation to all images in a slider", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to add animation to all images in a slider", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Hi I would like to install blog", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Hi I would like to install blog", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I offer free shipping for a sample option of a product while the main product does not have free shipping?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I offer free shipping for a sample option of a product while the main product does not have free shipping?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I cancel my domain renewal plan on Wix", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I cancel my domain renewal plan on Wix", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can I migrate a site from the Wix Editor to the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I migrate a site from the Wix Editor to the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I need to cancel my subscription", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I need to cancel my subscription", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How do I remove the ribbon from one plan on the plan card list?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How do I remove the ribbon from one plan on the plan card list?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I ordered a premium account for the wrong domain. Can I please change it to the right one?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I ordered a premium account for the wrong domain. Can I please change it to the right one?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "I transferred my site to the wrong email address. How do I cancel the transfer?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I transferred my site to the wrong email address. How do I cancel the transfer?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I would like to cancel my domain order and get a refund because I ordered it by mistake.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I would like to cancel my domain order and get a refund because I ordered it by mistake.", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "i am unable to connect my email to my website", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i am unable to connect my email to my website", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "can I request a refund for a Wix domain purchase", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "can I request a refund for a Wix domain purchase", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can I apply a promotion to my existing Core Plan?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I apply a promotion to my existing Core Plan?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "my customer wants to buy a gift card and other products as one purchase. how do they do that?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "my customer wants to buy a gift card and other products as one purchase. how do they do that?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how should I disable text selection and copy paste from my website", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how should I disable text selection and copy paste from my website", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "i want to cancel a business email", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i want to cancel a business email", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I connect my Squarespace domain to Wix", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I connect my Squarespace domain to Wix", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How to make the published changes draft?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How to make the published changes draft?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to remove a payment method", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to remove a payment method", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "where can I find the directory of Wix partners by country location language", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "where can I find the directory of Wix partners by country location language", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How can I ensure my website www.momsroots.com is published on Google and indexed by search engines?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I ensure my website www.momsroots.com is published on Google and indexed by search engines?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I upgrade my Wix plan?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I upgrade my Wix plan?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to delete a picture off the contact page and add a new one, and help with slideshow in the Wix Editor", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to delete a picture off the contact page and add a new one, and help with slideshow in the Wix Editor", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How can I change the font color of the dropdown menu on my desktop site using the Wix Editor?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I change the font color of the dropdown menu on my desktop site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to cancel a payment for a Wix Premium plan", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to cancel a payment for a Wix Premium plan", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to shut down a website", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to shut down a website", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "I would like to delete my webpage and leave Wix.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I would like to delete my webpage and leave Wix.", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How do I make an image smaller on my mobile site when I can't crop it?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How do I make an image smaller on my mobile site when I can't crop it?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I request a refund for Premium or Studio plans", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I request a refund for Premium or Studio plans", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I can't see how to edit my website", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I can't see how to edit my website", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to reorder plan options during checkout in Wix", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to reorder plan options during checkout in Wix", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "What's the difference between 'site sessions' and 'unique visitors'?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "What's the difference between 'site sessions' and 'unique visitors'?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "How do I get notified of purchases", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How do I get notified of purchases", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "show me how to add a make profile public option when signing up", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "show me how to add a make profile public option when signing up", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to remove preset social media icons and a statement from a program section in the Wix Editor", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to remove preset social media icons and a statement from a program section in the Wix Editor", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "I would like a refund on my domain purchase. I do not want this domain. I want it removed from my account and a refund issued.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I would like a refund on my domain purchase. I do not want this domain. I want it removed from my account and a refund issued.", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I have just been charged due to auto-renewal and want to cancel this payment for a Wix site plan", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I have just been charged due to auto-renewal and want to cancel this payment for a Wix site plan", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "can I extend my current contract to be a month longer", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "can I extend my current contract to be a month longer", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "can I buy a premium plan but build my website on other platforms", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "can I buy a premium plan but build my website on other platforms", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to switch my domain connection to pointing from Wix to another host", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to switch my domain connection to pointing from Wix to another host", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to edit the cart page in a Wix store", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to edit the cart page in a Wix store", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "I would like to do a refund on the website", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "I would like to do a refund on the website", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "i wish to cancel a plan", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i wish to cancel a plan", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How can I have the customer's physical address automatically appear on invoices generated from orders?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I have the customer's physical address automatically appear on invoices generated from orders?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how to cancel and request a refund for a renewal purchase", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to cancel and request a refund for a renewal purchase", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Could I get a reimbursement for a plan renewal I have now cancelled?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Could I get a reimbursement for a plan renewal I have now cancelled?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to check if domain is properly connected", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to check if domain is properly connected", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "Can work be saved when a participant is in an online course?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can work be saved when a participant is in an online course?", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to cancel both site plan and domain after already paying", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to cancel both site plan and domain after already paying", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "i cant create a new gallery in my website. it only refers to portfolio templates", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i cant create a new gallery in my website. it only refers to portfolio templates", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how do i cancel my ezchamps VIP Premium plan?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how do i cancel my ezchamps VIP Premium plan?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "i cant see a visual representation of a page on my site in the Wix Editor", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "i cant see a visual representation of a page on my site in the Wix Editor", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how to remove an automatic discount code from a product in a Wix shop", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how to remove an automatic discount code from a product in a Wix shop", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can I migrate a site from the Studio Editor to the Wix Editor?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I migrate a site from the Studio Editor to the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "is there a way to add a consent form under contacts and save it for each person", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "is there a way to add a consent form under contacts and save it for each person", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can I get a refund for the domain I bought by mistake (c-gw-art-studio.com)?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can I get a refund for the domain I bought by mistake (c-gw-art-studio.com)?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can I get my invoices for services paid for at Wix", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I get my invoices for services paid for at Wix", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "how can I cancel my Premium or Studio subscription plan", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can I cancel my Premium or Studio subscription plan", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how can the web hosting be removed from the plan and just keep the domain name plan", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how can the web hosting be removed from the plan and just keep the domain name plan", "in3": false, "in5": true}
+{"config": "dense", "set": "simulated", "question": "Can guests post or upload content on a Wix site without being members?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "Can guests post or upload content on a Wix site without being members?", "in3": true, "in5": true}
+{"config": "dense", "set": "simulated", "question": "how do I connect Wix Stores to Shippo app", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "how do I connect Wix Stores to Shippo app", "in3": false, "in5": false}
+{"config": "dense", "set": "simulated", "question": "How can I disconnect my domain name from Wix?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "simulated", "question": "How can I disconnect my domain name from Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im encountering an error with Wix Payments regarding region or currency.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im encountering an error with Wix Payments regarding region or currency.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I want to customize the email template for my thank you emails in automations.", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to customize the email template for my thank you emails in automations.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "My customers are unable to complete orders with the message \"Sorry, we are not accepting orders.\" I am using cash on delivery as the payment method and do not have a premium plan. If I want to receive manual payments, do I have to buy a plan?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My customers are unable to complete orders with the message \"Sorry, we are not accepting orders.\" I am using cash on delivery as the payment method and do not have a premium plan. If I want to receive manual payments, do I have to buy a plan?", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "My website isnt showing up on Google. I checked if its indexed and nothing showed up. I need help with allowing search engines to index my site and submitting my sitemap to Google.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My website isnt showing up on Google. I checked if its indexed and nothing showed up. I need help with allowing search engines to index my site and submitting my sitemap to Google.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "The user is inquiring about connecting Google Analytics 4 with their Wix site.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "The user is inquiring about connecting Google Analytics 4 with their Wix site.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I am not satisfied with the product and would like to request a refund for my Google Ads campaign.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I am not satisfied with the product and would like to request a refund for my Google Ads campaign.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need assistance with creating custom hours for a staff member in the work schedule.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need assistance with creating custom hours for a staff member in the work schedule.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I'm want to know how much it would cost to upgrade my email plan.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I'm want to know how much it would cost to upgrade my email plan.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I'm interested in customizing the layout of my products in a grid gallery", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I'm interested in customizing the layout of my products in a grid gallery", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know how to do tests with orders in Wix Stores.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know how to do tests with orders in Wix Stores.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know if theres a way to hide a page on my website but still send a link for people to access it.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know if theres a way to hide a page on my website but still send a link for people to access it.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I am unable to open the Wix Editor on Google Chrome, even in incognito mode. This issue persists across different devices.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I am unable to open the Wix Editor on Google Chrome, even in incognito mode. This issue persists across different devices.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know how to go back to the history of my Wix site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know how to go back to the history of my Wix site.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble updating the terms & conditions checkbox at checkout in Wix Stores. I confirmed that I have a \"Products\" section in my sites dashboard.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble updating the terms & conditions checkbox at checkout in Wix Stores. I confirmed that I have a \"Products\" section in my sites dashboard.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "How can I use the Toolbar and Layers Panel in the Wix Editor to adjust the positioning of my images?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "How can I use the Toolbar and Layers Panel in the Wix Editor to adjust the positioning of my images?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im experiencing unwanted gaps at the bottom of my page when I publish it on the desktop version using the Wix Editor.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im experiencing unwanted gaps at the bottom of my page when I publish it on the desktop version using the Wix Editor.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I want to know more about the \"Right Click Protect App\" to prevent visitors from copying my website content.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know more about the \"Right Click Protect App\" to prevent visitors from copying my website content.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having an issue with changing the name of a menu item on my site using the Wix Editor.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having an issue with changing the name of a menu item on my site using the Wix Editor.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need to temporarily remove the quick action button from the mobile view as I have not set it up yet.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need to temporarily remove the quick action button from the mobile view as I have not set it up yet.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know if the Wix store function work for selling services instead of just physical goods", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know if the Wix store function work for selling services instead of just physical goods", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I want to undo the latest change in my site design.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to undo the latest change in my site design.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need help managing the categories my booking services are in on my Wix website.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help managing the categories my booking services are in on my Wix website.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know how to add a subscribe form to my site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know how to add a subscribe form to my site.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "How can I rename web links?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "How can I rename web links?", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I want to create a new domain name and website with Wix.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to create a new domain name and website with Wix.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I need help adding a button with a link in the Wix Editor.", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help adding a button with a link in the Wix Editor.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need help processing a refund for a recurring payment made by one of my customers through Wix Payments.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help processing a refund for a recurring payment made by one of my customers through Wix Payments.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "The picture on my mobile site is dark. Its a standalone image that was carried over from my desktop site. I need guidance on adjusting the image settings for my mobile site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "The picture on my mobile site is dark. Its a standalone image that was carried over from my desktop site. I need guidance on adjusting the image settings for my mobile site.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I am trying to change the order of the items within a CMS collection on my Wix site, but the provided steps did not work for me.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I am trying to change the order of the items within a CMS collection on my Wix site, but the provided steps did not work for me.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble verifying my business Wix Account to receive payments. The error message says my company couldnt be verified based on the Company number I provided. Its asking me to re-enter the Company number and upload a matching company document.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble verifying my business Wix Account to receive payments. The error message says my company couldnt be verified based on the Company number I provided. Its asking me to re-enter the Company number and upload a matching company document.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to change the header background to black when scrolling in Wix Editor.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to change the header background to black when scrolling in Wix Editor.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I am trying to cancel my Premium subscription within the 14-day period, but I cant find the cancel feature.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I am trying to cancel my Premium subscription within the 14-day period, but I cant find the cancel feature.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I have not received my payment in my bank account yet.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I have not received my payment in my bank account yet.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to change the currency for my course.", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to change the currency for my course.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to use pre-set Wix website designs.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to use pre-set Wix website designs.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Im experiencing trouble with the website editor. Theres a stray logo on the published version that doesnt show up in the editor, making it impossible to correct.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im experiencing trouble with the website editor. Theres a stray logo on the published version that doesnt show up in the editor, making it impossible to correct.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I would like to view my invoices.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I would like to view my invoices.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need to grant a developer access to our Wix site to integrate the Beam payment method. Im unsure about the specific permissions I should grant to ensure the sites safety.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need to grant a developer access to our Wix site to integrate the Beam payment method. Im unsure about the specific permissions I should grant to ensure the sites safety.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I need to update the og:image for my entire site to ensure the correct image appears when the link is posted on social media. I also want to know if this will affect the image when the link is posted in an email or on Instagram.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need to update the og:image for my entire site to ensure the correct image appears when the link is posted on social media. I also want to know if this will affect the image when the link is posted in an email or on Instagram.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Hey! I finished the \"Verifying Your Site with Google Search Console\" steps, but my site isn\u2019t showing up in Google searches, even for specific queries, and I\u2019ve checked that it\u2019s indexed and can be crawled. Any ideas on what to do?\n", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Hey! I finished the \"Verifying Your Site with Google Search Console\" steps, but my site isn\u2019t showing up in Google searches, even for specific queries, and I\u2019ve checked that it\u2019s indexed and can be crawled. Any ideas on what to do?\n", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Hey! I finished the \"Verifying Your Site with Google Search Console\" steps, but the \"Connect site to Google Chrome Console\" in the SEO Setup Checklist is still showing as incomplete.  Any ideas on what to do?\n\n\n", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Hey! I finished the \"Verifying Your Site with Google Search Console\" steps, but the \"Connect site to Google Chrome Console\" in the SEO Setup Checklist is still showing as incomplete.  Any ideas on what to do?\n\n\n", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I would like to unpublish my site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I would like to unpublish my site.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I forgot the password for my second Gmail account for business and Im not able to reset it. I have an admin account as well. Can you guide me on how to reset the password for my second Gmail account?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I forgot the password for my second Gmail account for business and Im not able to reset it. I have an admin account as well. Can you guide me on how to reset the password for my second Gmail account?", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I'm trying to copy a gallery page with pictures from one Wix site to another using the Wix Editor. The paste option appears, but the images do not transfer, and I do not get an option to upload the images.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I'm trying to copy a gallery page with pictures from one Wix site to another using the Wix Editor. The paste option appears, but the images do not transfer, and I do not get an option to upload the images.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to unpublish my site on Wix using the Wix Editor.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to unpublish my site on Wix using the Wix Editor.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to update the picture that appears when I share my website link with someone using my editor.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to update the picture that appears when I share my website link with someone using my editor.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I need help with our Google Ads campaign. I cant see our paid ad in the campaign list and Im wondering if it will appear after its been reviewed. Also, I want to know if the payment for our campaign will be automatically deducted from our credit card or if we need to top up the credit.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help with our Google Ads campaign. I cant see our paid ad in the campaign list and Im wondering if it will appear after its been reviewed. Also, I want to know if the payment for our campaign will be automatically deducted from our credit card or if we need to top up the credit.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "My website does not appear in search engine results. I need help with indexing and optimizing my site's SEO to ensure it gets listed.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My website does not appear in search engine results. I need help with indexing and optimizing my site's SEO to ensure it gets listed.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble finding the arrows and the \"Change Slide Background\" option in a full-width slideshow on Wix.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble finding the arrows and the \"Change Slide Background\" option in a full-width slideshow on Wix.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I would like to know how to sell products on my site", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I would like to know how to sell products on my site", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "My site is unable to provide a secure connection.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My site is unable to provide a secure connection.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im unable to access the Google Maps element in the footer of my Wix site. Im having trouble removing it, and I dont know where the overlapping items feature is located.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im unable to access the Google Maps element in the footer of my Wix site. Im having trouble removing it, and I dont know where the overlapping items feature is located.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "My old website pages are still showing on Google despite updating the SEO. I have already tried removing the old URLs and submitting the updated sitemap to Google, but the issue persists.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My old website pages are still showing on Google despite updating the SEO. I have already tried removing the old URLs and submitting the updated sitemap to Google, but the issue persists.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble connecting my Instagram business account to my Wix site. The instructions are saying to clear cookies if there are issues.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble connecting my Instagram business account to my Wix site. The instructions are saying to clear cookies if there are issues.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know how to add or mark a certain item as low in stock in my Wix shoe store.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know how to add or mark a certain item as low in stock in my Wix shoe store.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Can I start accepting payments on my site while my Wix Payments account is still under verification?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Can I start accepting payments on my site while my Wix Payments account is still under verification?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble changing the browser tab title on my live site. I followed the steps provided, but its still not working.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble changing the browser tab title on my live site. I followed the steps provided, but its still not working.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to retry a subscription payment using the same card.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to retry a subscription payment using the same card.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "How do I block off time slots in a staff schedule for a single staff member.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "How do I block off time slots in a staff schedule for a single staff member.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "What are the collection limits in Wix Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "What are the collection limits in Wix Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "My emails sent through Wix Email Marketing are being marked as spam or not received by clients, leading to delivery issues.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My emails sent through Wix Email Marketing are being marked as spam or not received by clients, leading to delivery issues.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I want to create a custom sign-up form that links to the members area on my site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to create a custom sign-up form that links to the members area on my site.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "My website displays correctly on PC and smartphone, but not on a tablet. The words on the page are off the screen.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My website displays correctly on PC and smartphone, but not on a tablet. The words on the page are off the screen.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "How can I set up a flat rate shipping fee in Wix Stores.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "How can I set up a flat rate shipping fee in Wix Stores.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to update the Wix Editor to the new Wix Studio Editor.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to update the Wix Editor to the new Wix Studio Editor.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Im having trouble with my site not being indexed by Google. Ive checked that my site is published and not password protected, but its still not being indexed.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble with my site not being indexed by Google. Ive checked that my site is published and not password protected, but its still not being indexed.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "User is inquiring about setting up the website to require an account for placing orders.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "User is inquiring about setting up the website to require an account for placing orders.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need to add funds to my Wix Payments account in order to issue a refund. Can you guide me on how to do this?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need to add funds to my Wix Payments account in order to issue a refund. Can you guide me on how to do this?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Can you help me understand how to enable guest checkout for my pricing plans on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Can you help me understand how to enable guest checkout for my pricing plans on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im experiencing issues with the mobile view of my site. Elements are misplaced and some are overlapping.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im experiencing issues with the mobile view of my site. Elements are misplaced and some are overlapping.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I'm experiencing slow performance and unresponsive pages in the Wix Editor. How do I open my browser in incognito mode to troubleshoot this issue?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I'm experiencing slow performance and unresponsive pages in the Wix Editor. How do I open my browser in incognito mode to troubleshoot this issue?", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need to know how to prevent an item in my CMS collection from being published to my website before its completed while using the Wix Editor.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need to know how to prevent an item in my CMS collection from being published to my website before its completed while using the Wix Editor.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I'm a sole trader in the UK. What account type is best for me?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I'm a sole trader in the UK. What account type is best for me?", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Im inquiring about the refund policy for canceling my Premium Light account.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im inquiring about the refund policy for canceling my Premium Light account.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I am inquiring about the steps to publish my website in the real world.", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I am inquiring about the steps to publish my website in the real world.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know where to find Marketing Integrations in my sites dashboard to connect tools like Google Tag Manager and Google Analytics.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know where to find Marketing Integrations in my sites dashboard to connect tools like Google Tag Manager and Google Analytics.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "My Premium plan auto-renewed, and Im seeking a refund. The renewal occurred within the last 14 days, so I may be eligible for a refund.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My Premium plan auto-renewed, and Im seeking a refund. The renewal occurred within the last 14 days, so I may be eligible for a refund.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble with the verification process for my Wix Payments account. Specifically, my documents arent being accepted.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble with the verification process for my Wix Payments account. Specifically, my documents arent being accepted.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I would like to download the reports of my website visits from December 15 to January 15.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I would like to download the reports of my website visits from December 15 to January 15.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble resizing the image and adding text to a new section I added to my site on Wix editor.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble resizing the image and adding text to a new section I added to my site on Wix editor.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Im interested in finding a Wix Partner to help redesign and update my existing website.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im interested in finding a Wix Partner to help redesign and update my existing website.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "Can I get information about the 2-step methods verification on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Can I get information about the 2-step methods verification on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Potential clients are unable to book a tour on my website due to the current plan limitations. I received an email stating that I need to upgrade to a Wix Business & eCommerce Premium Plan to enable bookings.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Potential clients are unable to book a tour on my website due to the current plan limitations. I received an email stating that I need to upgrade to a Wix Business & eCommerce Premium Plan to enable bookings.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I accidentally erased something in the Wix Editor and I need to add it back on.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I accidentally erased something in the Wix Editor and I need to add it back on.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I accidentally deleted a photo from the Wix Editor and lost all my work. Im still in the editor and dont know how to undo the deletion.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I accidentally deleted a photo from the Wix Editor and lost all my work. Im still in the editor and dont know how to undo the deletion.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I received a manual payment from the pay button and I am unable to see the payment history.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I received a manual payment from the pay button and I am unable to see the payment history.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need help with setting up two different emails on my website. One for receiving order invoices and the other for general inquiries. Im specifically looking for guidance on how to set the email address for order confirmations in the Business Info section of my sites settings.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help with setting up two different emails on my website. One for receiving order invoices and the other for general inquiries. Im specifically looking for guidance on how to set the email address for order confirmations in the Business Info section of my sites settings.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "I need help with switching my websites template to a new design.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help with switching my websites template to a new design.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I need help enabling customers to purchase multiple quantities of the same product at a discounted rate. For example, \"Buy 3 hats, get 20% off\".", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I need help enabling customers to purchase multiple quantities of the same product at a discounted rate. For example, \"Buy 3 hats, get 20% off\".", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to completely remove the login bar and anything associated with it from my site.", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to completely remove the login bar and anything associated with it from my site.", "in3": false, "in5": false}
+{"config": "dense", "set": "expert", "question": "How can I customize my wishlist page?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "How can I customize my wishlist page?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im inquiring about the duration for Wix payment verification for my account.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im inquiring about the duration for Wix payment verification for my account.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to know how to transfer the edited page from the copy version to my original site without overwriting the original page.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to know how to transfer the edited page from the copy version to my original site without overwriting the original page.", "in3": false, "in5": true}
+{"config": "dense", "set": "expert", "question": "My business email in GMAIL suite is suspended and I dont know why or how to reactivate it. It says \"suspended by reseller.\"", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "My business email in GMAIL suite is suspended and I dont know why or how to reactivate it. It says \"suspended by reseller.\"", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble adding content to a repeater in the Wix Editor. I need assistance with this issue.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble adding content to a repeater in the Wix Editor. I need assistance with this issue.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Im having trouble finding the address section in the rooms of Wix Hotels. Can you help me with this?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Im having trouble finding the address section in the rooms of Wix Hotels. Can you help me with this?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "Hoe can I restore the selection of projects for my Wix collection?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "Hoe can I restore the selection of projects for my Wix collection?", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to add and format text in a Rich Text field in the CMS.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to add and format text in a Rich Text field in the CMS.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "The user is inquiring about how the billing works with Google Ads.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "The user is inquiring about how the billing works with Google Ads.", "in3": true, "in5": true}
+{"config": "dense", "set": "expert", "question": "I want to unfreeze the header on my Wix site.", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "expert", "question": "I want to unfreeze the header on my Wix site.", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I sort items in my CMS collection automatically?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I sort items in my CMS collection automatically?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I display story highlights on my live site using the Instagram Feed app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I display story highlights on my live site using the Instagram Feed app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use the same list library for two different sites in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use the same list library for two different sites in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add links to images in my Wix gallery?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add links to images in my Wix gallery?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I edit the confirmation email subtitle for manual payments in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I edit the confirmation email subtitle for manual payments in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add custom code to my Branded App or integrate it with Velo?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add custom code to my Branded App or integrate it with Velo?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I enable SMS reminders for my clients in Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I enable SMS reminders for my clients in Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to change the scrolling effect to a different transition when linking to an anchored section on the same page?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to change the scrolling effect to a different transition when linking to an anchored section on the same page?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the author of a blog post in Wix Blog?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the author of a blog post in Wix Blog?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I connect to Wix Payments if I am located in a country not listed in the supported locations?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I connect to Wix Payments if I am located in a country not listed in the supported locations?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I restrict access to my Wix store pages using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I restrict access to my Wix store pages using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I sell physical gift cards using the Wix mobile POS?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I sell physical gift cards using the Wix mobile POS?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I upgrade my Wix Hotels site to access additional features?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I upgrade my Wix Hotels site to access additional features?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a poll to a blog post using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a poll to a blog post using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I define an undefined field in my Wix CMS collection?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I define an undefined field in my Wix CMS collection?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can clients book services on Wix without entering an email address?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can clients book services on Wix without entering an email address?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I book and accept payment for new class sessions using the Wix App at a mobile POS?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I book and accept payment for new class sessions using the Wix App at a mobile POS?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I show an element on some pages of my Wix site and not others?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I show an element on some pages of my Wix site and not others?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a filter to a dataset in the Wix Editor to control which items appear on my live site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a filter to a dataset in the Wix Editor to control which items appear on my live site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up SEO for a page in ADI?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up SEO for a page in ADI?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I download Shutterstock files purchased through Wix for use outside of Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I download Shutterstock files purchased through Wix for use outside of Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Rakuten as a payment method through KOMOJU on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Rakuten as a payment method through KOMOJU on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use multiple dialects of the same language in Wix Multilingual?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use multiple dialects of the same language in Wix Multilingual?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to show or hide elements based on their connected collection field values?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to show or hide elements based on their connected collection field values?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to add tax to a dish using Wix Restaurants outside of the US and Canada?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to add tax to a dish using Wix Restaurants outside of the US and Canada?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect iDeal as a payment method through Stripe on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect iDeal as a payment method through Stripe on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a code snippet to a blog post on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a code snippet to a blog post on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I display multiple manual (offline) payment methods to my customers on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I display multiple manual (offline) payment methods to my customers on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I process payment for a service with Custom Pricing or Varied Pricing at a mobile point of sale using Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I process payment for a service with Custom Pricing or Varied Pricing at a mobile point of sale using Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I view Wix app collections in the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I view Wix app collections in the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to delete a Blocks app in Wix Blocks?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to delete a Blocks app in Wix Blocks?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I display 360\u00b0 videos directly using the Single Video Player?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I display 360\u00b0 videos directly using the Single Video Player?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I show or hide products per language in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I show or hide products per language in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is the percentage field type supported in CMS collections?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is the percentage field type supported in CMS collections?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why am I not receiving verification SMS on my business phone number from services like Google or Facebook?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why am I not receiving verification SMS on my business phone number from services like Google or Facebook?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I set up an HP terminal receipt printer for my Wix Retail POS system?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I set up an HP terminal receipt printer for my Wix Retail POS system?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if my customers are experiencing issues with the Strong Customer Authentication process under PSD2?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if my customers are experiencing issues with the Strong Customer Authentication process under PSD2?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I limit access to specific pages on my Wix site to certain member roles using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I limit access to specific pages on my Wix site to certain member roles using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if my Wix site is not displaying correctly on my mobile device?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if my Wix site is not displaying correctly on my mobile device?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I convert plans sold offline to online plans by updating the customer's payment method?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I convert plans sold offline to online plans by updating the customer's payment method?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use checkout.com as a payment provider on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use checkout.com as a payment provider on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a standard automatic discount in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a standard automatic discount in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set the animation distance in pixels (px) in the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set the animation distance in pixels (px) in the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I mark a blog post as 'featured' using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I mark a blog post as 'featured' using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I view and unhide pinned elements in the Wix Mobile Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I view and unhide pinned elements in the Wix Mobile Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the loop setting on my video background in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the loop setting on my video background in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I review and download my invoices from my Wix account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I review and download my invoices from my Wix account?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and manage items in an Accordion element in Editor X?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and manage items in an Accordion element in Editor X?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I add products from Modalyst to my Wix Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I add products from Modalyst to my Wix Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I make only the custom buttons clickable in the Wix Pro Gallery without affecting the gallery items?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I make only the custom buttons clickable in the Wix Pro Gallery without affecting the gallery items?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I view detailed analytics reports for my Branded App, such as the number of downloads from the App Store and Google Play Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I view detailed analytics reports for my Branded App, such as the number of downloads from the App Store and Google Play Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I access a breakdown of all my past logins to Wix Payments, including details like location, device, IP address, and time?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I access a breakdown of all my past logins to Wix Payments, including details like location, device, IP address, and time?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I edit the details of a project in the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I edit the details of a project in the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I display a PayPal button on the Product Page in my Wix Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I display a PayPal button on the Product Page in my Wix Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I manage the apps I've added to my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I manage the apps I've added to my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I hide the number of registered participants for a session in the Wix member apps?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I hide the number of registered participants for a session in the Wix member apps?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I correct a customer's email address after they have made a purchase in Wix Photo Albums?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I correct a customer's email address after they have made a purchase in Wix Photo Albums?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect my thermal printer to the Wix app to print online orders automatically?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect my thermal printer to the Wix app to print online orders automatically?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a site with unlimited content using Wix?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a site with unlimited content using Wix?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I add Wix Chat to my site using the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add Wix Chat to my site using the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I remove 'lightbox' from the URLs of images in my Wix gallery?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I remove 'lightbox' from the URLs of images in my Wix gallery?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I transfer my Swiss (.ch) domain to Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I transfer my Swiss (.ch) domain to Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and set up Wix Donations on my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and set up Wix Donations on my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use Wix's Site Search to find videos or related content in Wix Video?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use Wix's Site Search to find videos or related content in Wix Video?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I upgrade my Universal Analytics to Google Analytics 4?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I upgrade my Universal Analytics to Google Analytics 4?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add an accessibility statement to my website using Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add an accessibility statement to my website using Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why does my mobile app freeze when I'm typing long chat messages?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why does my mobile app freeze when I'm typing long chat messages?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use shortcuts to add cells to the left or top of a section grid in the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use shortcuts to add cells to the left or top of a section grid in the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set a Store Pickup Only option for some products and not others in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set a Store Pickup Only option for some products and not others in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I onboard a new client for the Wix Studio Enterprise plan and earn a revenue share?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I onboard a new client for the Wix Studio Enterprise plan and earn a revenue share?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I view my word credits balance in the Wix Multilingual Dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I view my word credits balance in the Wix Multilingual Dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the guidelines for creating a user name in Google Workspace?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the guidelines for creating a user name in Google Workspace?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can customers pay in installments using the Branded App?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can customers pay in installments using the Branded App?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a color picker to my form using Wix Forms?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a color picker to my form using Wix Forms?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a client kit in Wix Studio and invite my client to access it?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a client kit in Wix Studio and invite my client to access it?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I access my Google Business Profile Insights in my Wix account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I access my Google Business Profile Insights in my Wix account?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I create a logo using the Logo Maker directly from the Wix Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I create a logo using the Logo Maker directly from the Wix Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if my Wix site plan was canceled due to payment issues and I want to repurchase it?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if my Wix site plan was canceled due to payment issues and I want to repurchase it?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are some red flags to watch out for when accepting card payments to prevent fraud?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are some red flags to watch out for when accepting card payments to prevent fraud?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I use the Rabbit SEO app to improve my website's search engine ranking?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I use the Rabbit SEO app to improve my website's search engine ranking?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I create separate events for different languages on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I create separate events for different languages on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if my language is not supported by third-party auto-translation services in Wix Multilingual?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if my language is not supported by third-party auto-translation services in Wix Multilingual?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use Wix services to handle electronic Protected Health Information (ePHI) in compliance with HIPAA?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use Wix services to handle electronic Protected Health Information (ePHI) in compliance with HIPAA?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I organize apps into folders in my Wix Studio workspace?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I organize apps into folders in my Wix Studio workspace?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a new DNS record in my Wix account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a new DNS record in my Wix account?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I ensure my website elements resize properly on different screen sizes using Editor X?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I ensure my website elements resize properly on different screen sizes using Editor X?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I create a member badge in Wix Forum?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a member badge in Wix Forum?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and set up the Wix Music Player on my site using ADI?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and set up the Wix Music Player on my site using ADI?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I place a test order with a 20% discount in my Wix Art Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I place a test order with a 20% discount in my Wix Art Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect my Wix form to contact labels?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect my Wix form to contact labels?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why can't I submit website forms that have conditional signature fields?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why can't I submit website forms that have conditional signature fields?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I change the daily spend of my Google Ads campaign with Wix?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I change the daily spend of my Google Ads campaign with Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a WhatsApp button to my website using the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a WhatsApp button to my website using the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I offer different prices for services based on the staff member's expertise in Wix Bookings?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I offer different prices for services based on the staff member's expertise in Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up and customize the display of a single event using Wix Events in ADI?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up and customize the display of a single event using Wix Events in ADI?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up inventory management for a product in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up inventory management for a product in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add the ProveSource Social Proof App to my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add the ProveSource Social Proof App to my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Does Wix support setting a page to refresh automatically?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Does Wix support setting a page to refresh automatically?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if I encounter an error message saying 'Audio File could not be uploaded due to unsupported sample rate' when uploading an audio file to Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if I encounter an error message saying 'Audio File could not be uploaded due to unsupported sample rate' when uploading an audio file to Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a class using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a class using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I collaborate with my team on a site using Editor X without overriding each other's changes?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I collaborate with my team on a site using Editor X without overriding each other's changes?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I track the PageView event as a server-side event using Meta Pixel?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I track the PageView event as a server-side event using Meta Pixel?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the benefits of selecting Private registration for a domain with Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the benefits of selecting Private registration for a domain with Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I translate my restaurant reservation form and confirmation page using Wix Multilingual?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I translate my restaurant reservation form and confirmation page using Wix Multilingual?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I delete the Wix File Share app from my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I delete the Wix File Share app from my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I take a screenshot on my mobile device?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I take a screenshot on my mobile device?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I set up manual (offline) payments on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I set up manual (offline) payments on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create an email campaign to promote my music using Wix Music?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create an email campaign to promote my music using Wix Music?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I share a link to my service list using Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I share a link to my service list using Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I access the details of a class session in the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I access the details of a class session in the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I offer gift cards for my pricing plan?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I offer gift cards for my pricing plan?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set up price options for Wix Bookings using the Wix app on my mobile device?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set up price options for Wix Bookings using the Wix app on my mobile device?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why am I experiencing issues with multiple Wix services?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why am I experiencing issues with multiple Wix services?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I auto-translate my entire Wix site to a new language?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I auto-translate my entire Wix site to a new language?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I restore my site's SEO settings to their default values on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I restore my site's SEO settings to their default values on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I switch from the old Mobile Action bar to the new Quick Action bar in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I switch from the old Mobile Action bar to the new Quick Action bar in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I switch to a new template for my Wix site and transfer my existing content?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I switch to a new template for my Wix site and transfer my existing content?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a custom button to my Wix Pro Gallery items using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a custom button to my Wix Pro Gallery items using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up a spam word filter in my Wix Forum to block posts containing certain words?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up a spam word filter in my Wix Forum to block posts containing certain words?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect my existing .es domain to my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect my existing .es domain to my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I view my Customer Care ticket log in Wix Studio?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I view my Customer Care ticket log in Wix Studio?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I approve a guest writer's blog post on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I approve a guest writer's blog post on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a Pro Gallery to my site using the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a Pro Gallery to my site using the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a certificate of completion for my online program participants?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a certificate of completion for my online program participants?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I use the 'Submit' click action to save user input to my CMS collection?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I use the 'Submit' click action to save user input to my CMS collection?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Payguru as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Payguru as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add video conferencing to my event using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add video conferencing to my event using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I share a Wix blog post on social media directly from my live site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I share a Wix blog post on social media directly from my live site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add multiple lines of text on a button in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add multiple lines of text on a button in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to notify collaborators when they are removed from a site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to notify collaborators when they are removed from a site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a coupon for my Wix form to offer a discount to users?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a coupon for my Wix form to offer a discount to users?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Afterpay as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Afterpay as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I create product subcategories and sub-subcategories in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I create product subcategories and sub-subcategories in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and set up a text & icon button in Wix Editor?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and set up a text & icon button in Wix Editor?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I purchase Shutterstock media through the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I purchase Shutterstock media through the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a dedicated page for legal notices on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a dedicated page for legal notices on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I freeze the footer on my Wix site so that it remains visible while scrolling?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I freeze the footer on my Wix site so that it remains visible while scrolling?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I check my site's global availability using the Uptime & Security dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I check my site's global availability using the Uptime & Security dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I order branded merchandise using the Wix Logo Maker?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I order branded merchandise using the Wix Logo Maker?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I find and delete the old Cookie Alert app from my site if it's not visible in the editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I find and delete the old Cookie Alert app from my site if it's not visible in the editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the currency and payment terms for my Wix invoices and price quotes?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the currency and payment terms for my Wix invoices and price quotes?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I connect Pagsmile as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I connect Pagsmile as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Does Wix Invoices support automatically generating invoices for services in Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Does Wix Invoices support automatically generating invoices for services in Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I move multiple elements at once in the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I move multiple elements at once in the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the theme of my email marketing campaign using Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the theme of my email marketing campaign using Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use the Wix Mobile POS to sell pricing plans outside of the US and Canada?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use the Wix Mobile POS to sell pricing plans outside of the US and Canada?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I import all the details from previous events in one action in Wix Events?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I import all the details from previous events in one action in Wix Events?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I schedule a live stream in advance using Wix Video?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I schedule a live stream in advance using Wix Video?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a multi-action automation in Wix Automations?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a multi-action automation in Wix Automations?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I get my Facebook ad campaign approved if it was rejected for featuring COVID-19 related products?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I get my Facebook ad campaign approved if it was rejected for featuring COVID-19 related products?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use Global Payments as a payment provider on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use Global Payments as a payment provider on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add my EU VAT ID when making a purchase on Wix to avoid being charged VAT?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add my EU VAT ID when making a purchase on Wix to avoid being charged VAT?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I track user activity on my site using the HubSpot app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I track user activity on my site using the HubSpot app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a Photo Store to an older version of a Wix Photo Album?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a Photo Store to an older version of a Wix Photo Album?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I ensure that my Wix Store is compliant with local tax regulations using Avalara?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I ensure that my Wix Store is compliant with local tax regulations using Avalara?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the layout of a horizontal menu in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the layout of a horizontal menu in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add tags to my videos in Wix Video?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add tags to my videos in Wix Video?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What happens if I change my page URL after updating my site URLs, and how can I manage redirects?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What happens if I change my page URL after updating my site URLs, and how can I manage redirects?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up an automatic response for incoming orders on my Wix Restaurants site using the original Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up an automatic response for incoming orders on my Wix Restaurants site using the original Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I make my referral program available to my customers through the Branded App by Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I make my referral program available to my customers through the Branded App by Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I create a Google Ads Performance Max Shopping campaign with Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I create a Google Ads Performance Max Shopping campaign with Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a branded app for an existing client site using Wix Studio?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a branded app for an existing client site using Wix Studio?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add dish options to my menu in Wix Restaurants?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add dish options to my menu in Wix Restaurants?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set the 'Join this site's community' checkbox to be selected by default for new site members on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set the 'Join this site's community' checkbox to be selected by default for new site members on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I purchase Wix services using PayU Net Banking in India?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I purchase Wix services using PayU Net Banking in India?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I show different registration questions based on the ticket type in Wix Events?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I show different registration questions based on the ticket type in Wix Events?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I invite people to collaborate on my site using Editor X?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I invite people to collaborate on my site using Editor X?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I add the Wix Portfolio app to my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add the Wix Portfolio app to my site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I upload 360 images to the Wix 360 Images app and enable auto-rotation?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I upload 360 images to the Wix 360 Images app and enable auto-rotation?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I transfer my Wix word credits to another site or account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I transfer my Wix word credits to another site or account?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I move cells in a section using arrow buttons or keyboard arrow keys in the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I move cells in a section using arrow buttons or keyboard arrow keys in the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect a pricing plan to my Wix video channel?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect a pricing plan to my Wix video channel?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a loyalty program for my business using Wix Bookings?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a loyalty program for my business using Wix Bookings?", "in3": false, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the privacy permissions of my Wix photo album?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the privacy permissions of my Wix photo album?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I embed a video from YouTube onto my Wix site?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I embed a video from YouTube onto my Wix site?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "How can I set up an index for my collection in the CMS to improve data search speed?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up an index for my collection in the CMS to improve data search speed?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a preset interaction to an element in Editor X?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a preset interaction to an element in Editor X?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect my Gmail account to Wix Inbox?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect my Gmail account to Wix Inbox?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I connect my Wix store with Rakuten Ichiba to sell my products?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I connect my Wix store with Rakuten Ichiba to sell my products?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I hide or reorder fields in my CMS collection view?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I hide or reorder fields in my CMS collection view?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Fondy as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Fondy as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the settings of my quick action bar in the Wix Editor to display text labels?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the settings of my quick action bar in the Wix Editor to display text labels?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I archive a pricing plan on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I archive a pricing plan on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a cancellation and no-show fee to my Wix booking policy?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a cancellation and no-show fee to my Wix booking policy?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a new coupon for my online programs using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a new coupon for my online programs using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I change the font color of translated product descriptions in the Wix Multilingual dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I change the font color of translated product descriptions in the Wix Multilingual dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the benefits of choosing a classic ad format for my Facebook Ads campaign?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the benefits of choosing a classic ad format for my Facebook Ads campaign?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect a text element to the dataset item count in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect a text element to the dataset item count in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if my ADI site is not displaying correctly on my mobile device?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if my ADI site is not displaying correctly on my mobile device?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I archive an email campaign in the Wix App?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I archive an email campaign in the Wix App?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I transfer ownership of my .com.au domain purchased at Wix to another business?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I transfer ownership of my .com.au domain purchased at Wix to another business?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the limitations of using a collection with a single item in a CMS?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the limitations of using a collection with a single item in a CMS?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I check the renewal cost of my Wix domain?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I check the renewal cost of my Wix domain?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Grow by Meshulam as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Grow by Meshulam as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set a gallery as a background in the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set a gallery as a background in the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a form to the Cart Page in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a form to the Cart Page in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I remove a page from Google search results if it still appears after adding a 'noindex' tag?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I remove a page from Google search results if it still appears after adding a 'noindex' tag?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set my default business hours using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set my default business hours using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the different statuses a transaction can have in the Wix Payments table, and what do they mean?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the different statuses a transaction can have in the Wix Payments table, and what do they mean?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the steps to set up Facebook Ads with Wix for a campaign aimed at getting more store orders?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the steps to set up Facebook Ads with Wix for a campaign aimed at getting more store orders?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a single audio track to my Wix site using the Wix Audio Player?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a single audio track to my Wix site using the Wix Audio Player?", "in3": false, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I apply a coupon to only the first payment(s) of a subscription in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I apply a coupon to only the first payment(s) of a subscription in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add an event to my restaurant's business hours using the original Wix Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add an event to my restaurant's business hours using the original Wix Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a hyperlink to the text of a gallery item's description in Wix Pro Gallery?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a hyperlink to the text of a gallery item's description in Wix Pro Gallery?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the keyboard shortcuts for auto-translating a field and saving translations in the Wix Multilingual Translation Manager on a Windows computer?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the keyboard shortcuts for auto-translating a field and saving translations in the Wix Multilingual Translation Manager on a Windows computer?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a percentage discount coupon in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a percentage discount coupon in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I tag store products in a Facebook post using Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I tag store products in a Facebook post using Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I keep CMS database collections hidden from a site builder who installed my app in Wix Blocks?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I keep CMS database collections hidden from a site builder who installed my app in Wix Blocks?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect seQura as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect seQura as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I view and chat with live site visitors using Wix Chat?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I view and chat with live site visitors using Wix Chat?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I use Wix to live stream from my Android or iOS device?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I use Wix to live stream from my Android or iOS device?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add or edit my business information on Wix invoices and price quotes?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add or edit my business information on Wix invoices and price quotes?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I tell if a Printful order has been fulfilled in my Wix dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I tell if a Printful order has been fulfilled in my Wix dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a signature field to a form using the Studio Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a signature field to a form using the Studio Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set up CitrusPay as a new payment provider for my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set up CitrusPay as a new payment provider for my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can a site member make their profile public after signing up?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can a site member make their profile public after signing up?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I customize the design of the password window on a password protected page?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I customize the design of the password window on a password protected page?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set Fit by Wix as the default member app for my fitness business?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set Fit by Wix as the default member app for my fitness business?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I create templates from email campaigns I've previously designed?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I create templates from email campaigns I've previously designed?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set the exposure of a test site to change automatically?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set the exposure of a test site to change automatically?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I enable search engines to index my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I enable search engines to index my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I reconnect my Fat Zebra account to Wix if I disconnect it?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I reconnect my Fat Zebra account to Wix if I disconnect it?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I connect my Apple and Google Developer accounts for my branded app?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I connect my Apple and Google Developer accounts for my branded app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I change the direction of a dropdown menu in Wix Editor without repositioning it on the page?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I change the direction of a dropdown menu in Wix Editor without repositioning it on the page?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add custom notes to tickets in Wix Events that staff can view when scanning with the Check-in app or Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add custom notes to tickets in Wix Events that staff can view when scanning with the Check-in app or Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I sync my Wix Hotels reservation calendar with an external calendar service like Google Calendar or Airbnb?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I sync my Wix Hotels reservation calendar with an external calendar service like Google Calendar or Airbnb?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I hide folders from members without access permissions in the Wix File Share App?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I hide folders from members without access permissions in the Wix File Share App?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I customize the Booking Form in Wix Bookings to collect specific information from clients?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I customize the Booking Form in Wix Bookings to collect specific information from clients?", "in3": false, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why am I being asked to upgrade my Wix site when I already have a Premium or Studio site plan?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why am I being asked to upgrade my Wix site when I already have a Premium or Studio site plan?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a new item to a list section in ADI?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a new item to a list section in ADI?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I hide the Event Details page for RSVP events in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I hide the Event Details page for RSVP events in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is the mouse-over zoom feature available for galleries in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is the mouse-over zoom feature available for galleries in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a new site in Wix Studio for enterprise?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a new site in Wix Studio for enterprise?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I automatically assign badges to site members using Wix Automations?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I automatically assign badges to site members using Wix Automations?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What is the format of the URL for my email campaign if I am on the Core plan and have connected a domain?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What is the format of the URL for my email campaign if I am on the Core plan and have connected a domain?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I upload a thumbnail image of a patterned material for product options in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I upload a thumbnail image of a patterned material for product options in Wix Stores?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a form using the new Wix Forms in Editor X?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a form using the new Wix Forms in Editor X?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is there a dedicated tool in Wix Blocks to help with QAing widgets?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is there a dedicated tool in Wix Blocks to help with QAing widgets?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I update my restaurant's business hours using the Wix Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I update my restaurant's business hours using the Wix Restaurants Orders app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What features and apps can be translated using Wix Multilingual?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What features and apps can be translated using Wix Multilingual?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I invite participants to join my online program using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I invite participants to join my online program using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I customize the registration form for an RSVP event in Wix Events?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I customize the registration form for an RSVP event in Wix Events?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I attach a repeater onto another repeater in the CMS?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I attach a repeater onto another repeater in the CMS?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I connect an external printer to a mobile point of sale to print receipts as a Pricing Plans user?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I connect an external printer to a mobile point of sale to print receipts as a Pricing Plans user?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set different tax rates for different services in Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set different tax rates for different services in Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a Facebook Share button to my Wix site and customize it for specific pages?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a Facebook Share button to my Wix site and customize it for specific pages?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why doesn't my button do anything when I click it on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why doesn't my button do anything when I click it on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a price quote in Wix Studio?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a price quote in Wix Studio?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What apps can I use to allow visitors to chat with me directly on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What apps can I use to allow visitors to chat with me directly on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a DKIM (TXT) record to my domain in Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a DKIM (TXT) record to my domain in Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Pay Now by Klarna through Wix Payments to accept EUR payments?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Pay Now by Klarna through Wix Payments to accept EUR payments?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I restore translations when using Backups to restore CMS content?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I restore translations when using Backups to restore CMS content?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the order of my blog posts on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the order of my blog posts on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and set up an 'Add to Cart' button on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and set up an 'Add to Cart' button on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add a WebView element to my branded app using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add a WebView element to my branded app using the Wix dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I personalize my free Wix URL and what are the limitations?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I personalize my free Wix URL and what are the limitations?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I preview how my Wix page looks in Google search results using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I preview how my Wix page looks in Google search results using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I customize the member login form in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I customize the member login form in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up payment methods for selling my music on Wix Music?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up payment methods for selling my music on Wix Music?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I sort files in a case-insensitive manner in the Wix Media Manager?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I sort files in a case-insensitive manner in the Wix Media Manager?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What is the purpose of TTL in DNS records and should I change the default TTL value?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What is the purpose of TTL in DNS records and should I change the default TTL value?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add a template social link page to my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add a template social link page to my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I add or reply to comments in my Instagram Feed app on my live site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I add or reply to comments in my Instagram Feed app on my live site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I edit my Link in Bio page using Hopp by Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I edit my Link in Bio page using Hopp by Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I remove a form from my Wix site using the new Wix Forms?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I remove a form from my Wix site using the new Wix Forms?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I sell event tickets using the Wix Mobile POS on my phone?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I sell event tickets using the Wix Mobile POS on my phone?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set the Cart Icon to open the Mini Cart in my Wix Store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set the Cart Icon to open the Mini Cart in my Wix Store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I hide and unhide elements in the Wix Mobile Editor?", "in3": false, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I hide and unhide elements in the Wix Mobile Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I translate text, buttons, and links on my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I translate text, buttons, and links on my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is it possible to limit the checkout to certain days of the week in Wix Stores, such as making checkout unavailable on weekends?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is it possible to limit the checkout to certain days of the week in Wix Stores, such as making checkout unavailable on weekends?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How do I customize the breadcrumbs layout on my Wix site?", "in3": false, "in5": false}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How do I customize the breadcrumbs layout on my Wix site?", "in3": false, "in5": false}
+{"config": "dense", "set": "synthetic", "question": "Can I upload additional file types to the File Share app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I upload additional file types to the File Share app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I change an element's color in the Studio Editor when a visitor scrolls on the page?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I change an element's color in the Studio Editor when a visitor scrolls on the page?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I import reservations from an external calendar to Wix Hotels using iCal?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I import reservations from an external calendar to Wix Hotels using iCal?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I set up conditional product options in Wix Stores to sell certain option combinations?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I set up conditional product options in Wix Stores to sell certain option combinations?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I change the text size of my Wix blog posts specifically for mobile devices?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I change the text size of my Wix blog posts specifically for mobile devices?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I improve the accessibility of my Wix site using the provided checklist?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I improve the accessibility of my Wix site using the provided checklist?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I delete multiple messages at once in Wix Inbox?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I delete multiple messages at once in Wix Inbox?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What are the requirements to use the Mailchimp Integration by PoCo on my website?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What are the requirements to use the Mailchimp Integration by PoCo on my website?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I sell gift cards using the Wix Mobile POS?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I sell gift cards using the Wix Mobile POS?", "in3": false, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I preview my branded app on a mobile device using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I preview my branded app on a mobile device using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I export my contacts from my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I export my contacts from my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set a purchase price for my videos on Wix and decide if viewers can download them?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set a purchase price for my videos on Wix and decide if viewers can download them?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "What should I do if I receive an email from Wix about changes to my payment method settings that I did not authorize?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "What should I do if I receive an email from Wix about changes to my payment method settings that I did not authorize?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create a new topic for my Wix group using the dashboard?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create a new topic for my Wix group using the dashboard?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I require visitors to sign up before watching a free video on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I require visitors to sign up before watching a free video on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I save versions of my Pro Gallery in my site history on Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I save versions of my Pro Gallery in my site history on Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Is there a vacation mode feature in Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Is there a vacation mode feature in Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Why can't I connect PayPal to my Wix Hotels account?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Why can't I connect PayPal to my Wix Hotels account?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I search, filter, and sort my invoices or price quotes in Wix?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I search, filter, and sort my invoices or price quotes in Wix?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I merge duplicate contacts in my Wix contact list?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I merge duplicate contacts in my Wix contact list?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect Peach Payments as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect Peach Payments as a payment provider on my Wix site?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I customize the overlay of my video background in Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I customize the overlay of my video background in Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I manage event orders using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I manage event orders using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "Can I edit the tags that display in the dropdown for Wix Video?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "Can I edit the tags that display in the dropdown for Wix Video?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I create and send an email marketing campaign using the Wix app?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I create and send an email marketing campaign using the Wix app?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I uninstall the Zoom app from Wix Bookings?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I uninstall the Zoom app from Wix Bookings?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I set up Wix Shipping for my online store?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I set up Wix Shipping for my online store?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I connect my Instagram personal account to my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I connect my Instagram personal account to my Wix site using the Wix Editor?", "in3": true, "in5": true}
+{"config": "dense", "set": "synthetic", "question": "How can I add and set up a Product Widget in Wix Stores?", "in3": true, "in5": true}
+{"config": "hybrid+rerank10", "set": "synthetic", "question": "How can I add and set up a Product Widget in Wix Stores?", "in3": true, "in5": true}

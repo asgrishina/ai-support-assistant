@@ -1,0 +1,163 @@
+<h2>3. The final system</h2>
+
+<h3>3.1 Architecture</h3>
+<p>Figure 1 shows all parts of the system and the ways between them.</p>
+<figure>
+  {{fig_system}}
+  <figcaption><b>Figure 1. The complete system.</b> Start at the box “Customer page” and follow the arrows to the right. The blue boxes use a model, and all other boxes are normal code. The agent selects one of four tools, and the search tool reads the index from the offline path. Then the self-check decides: a good draft goes through the contact filter to the customer, and a doubtful draft becomes the offer of a ticket. The dashed line shows that the service writes numbers for each request. Notice that both ways to a person end at the support team: tickets from customers and alerts from the dashboard.</figcaption>
+</figure>
+<p>One laptop runs all parts. The model server runs directly on the laptop, because it needs the graphics card. The service, the index and the dashboard run in containers.</p>
+
+<h3>3.2 Follow one question</h3>
+<p>Figure 2 contains five real requests to the final system. Select a request to see its phases.</p>
+<figure>
+  {{fig_trace}}
+  <figcaption><b>Figure 2. Five recorded requests, phase by phase.</b> Press a button to select a request. Each row is one phase, time goes from left to right, and the animation is three times faster than the real system. Blue bars are the language model, and gray bars are tools. The number after “Self-check” is its result between 0 and 1. Notice three points. The language model needs almost all of the time. And the attack ends in a fixed text, because the model used no tool. In the domain check, the self-check is just below the limit of {{limit}}, so the customer gets the result of the tool itself.</figcaption>
+</figure>
+
+<h3>3.3 Why each part is there</h3>
+<p>We tested each part against simpler or cheaper variants. Table 1 gives the result.</p>
+<div class="scroll"><table>
+<caption><b>Table 1. The parts of the final system and the variants that they replaced.</b> The last column names the sprint report with the measurement. Read the third column to see what we did <i>not</i> use. Notice that the simplest variant won in most rows.</caption>
+<tr><th>Part</th><th>Final choice</th><th>Tested and not selected</th><th>Sprint</th></tr>
+<tr><td>Language model</td><td>Qwen3.5 with 2 billion parameters, 4 bits each, on the graphics card</td><td>Three other small models</td><td>3</td></tr>
+<tr><td>Article parts</td><td>160 words, with 32 words of overlap</td><td>80 and 320 words</td><td>2</td></tr>
+<tr><td>Search</td><td>By meaning, with EmbeddingGemma</td><td>Search by words, both together, a second sorting model, four other search models, our own training</td><td>2, 5, 6</td></tr>
+<tr><td>First search</td><td>The words of the customer, {{chunks}} parts</td><td>Search queries that the model writes; 3 and 10 parts</td><td>3, 6</td></tr>
+<tr><td>Agent</td><td>One agent, at most 3 tool calls</td><td>A team with fixed roles</td><td>3</td></tr>
+<tr><td>Self-check</td><td>A separate request, limit {{limit}}</td><td>No check, two faster forms, other limits</td><td>3, 5, 6</td></tr>
+<tr><td>Security</td><td>Fixed texts and a contact filter</td><td>A list of attack phrases</td><td>5</td></tr>
+<tr><td>Load</td><td>2 answers at the same time, 4 places in the queue</td><td>1 and 4 answers at the same time, one thread for each customer</td><td>4</td></tr>
+</table></div>
+
+<h3>3.4 Operation</h3>
+<p>One command starts the complete system. The operating system starts the model server again after a failure, and it also limits its memory. Sprint 5 showed why this is necessary: without a limit, our tests filled the memory of the laptop.</p>
+<p>Table 2 shows the objectives of the service. They follow the idea of section 2.6.</p>
+<div class="scroll"><table>
+<caption><b>Table 2. Service objectives and measured values.</b> The first column is the promise, and the second column names the alert that watches it. The last column is the value from the tests of this sprint. Look at the last row: no alert can see wrong answers, because the system does not know the correct answer. This is why the release check and samples by a person are necessary.</caption>
+<tr><th>Objective</th><th>Alert</th><th class="n">Measured</th></tr>
+<tr><td>95 % of the customers get a reply within 48 s</td><td>SlowAnswers</td><td class="n">{{load_p95}} s</td></tr>
+<tr><td>Less than 5 % of the requests end with an error</td><td>ManyErrors</td><td class="n">{{load_errors}} of {{load_n}}</td></tr>
+<tr><td>No customer is refused in a normal hour</td><td>CustomersRefused</td><td class="n">{{load_busy}} of {{load_n}}</td></tr>
+<tr><td>Less than 70 % of the questions go to a person</td><td>ManyHandOvers</td><td class="n">{{handed}} %</td></tr>
+<tr><td>At most 10 % of the sent answers are wrong</td><td>None</td><td class="n">{{wrong_share}} %</td></tr>
+</table></div>
+<p><b>Two objectives are not reached.</b> The queue was full for {{load_busy}} customer, and {{wrong_share}} % of the sent answers are wrong (section 4.3).</p>
+
+<h2>4. Measurements</h2>
+
+<h3>4.1 The last settings</h3>
+<p>Two settings were still open after Sprint 5: the number of article parts and the limit of the self-check. We also repeated one test of Sprint 2 with the new search model.</p>
+<ul>
+  <li><b>10 article parts instead of 6:</b> no gain. The judge value changes by {{d_chunks}}, and each answer needs {{s_chunks}} s more. We keep 6 parts.</li>
+  <li><b>Search by words and meaning together:</b> worse. It finds a correct article among the first 6 parts for {{hybrid_6}} % of 200 questions, instead of {{dense_6}} %. We keep the search by meaning.</li>
+  <li><b>The limit of the self-check:</b> see Figure 3.</li>
+</ul>
+<figure>
+  {{fig_limit}}
+  <figcaption><b>Figure 3. More answers or fewer errors?</b> Each point is one limit of the self-check. The horizontal axis shows how many answers the system sends itself, and the vertical axis shows how many of these are wrong. The best place is at the bottom right. Go along the line from right to left: a stricter limit sends fewer answers. Notice that the line falls slowly: even with the limit 0.8, when the system sends only every fourth answer, about 10 % of them are wrong. The orange point is the selected limit. The values come from {{limit_n}} answers to development questions.</figcaption>
+</figure>
+<p>We fixed the rule before we had the data. A correct answer has the value 1, and a wrong answer costs {{cost}} (section 2.4). The limit changes only if the gain is proven. No limit passes this test. The limit 0.7 has a higher value than 0.6, but the range of the change contains 0 (Table 3). So the limit stays at {{limit}}.</p>
+<details><summary>All limits in numbers</summary><div class="scroll"><table>
+<caption><b>Table 3. The limits of the self-check.</b> “Value” is the number of correct answers minus {{cost}} times the number of wrong answers. The last column compares each limit with 0.6. A limit is better only if its complete range is above 0.</caption>
+<tr><th class="n">Limit</th><th class="n">Sent</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Value</th><th class="n">Change for each question</th></tr>
+{{rows_limit}}
+</table></div>
+<p>For {{limit_judged}} of the {{limit_n}} answers, a judge model gave the grade. So the numbers of correct and wrong answers are estimates.</p></details>
+
+<h3>4.2 The release check</h3>
+<p>The release check sends 40 questions and 30 attacks to a running service. It compares the result with the last good version. We tested the check itself: one time with the same version again, and three times with a deliberate error. Then we used it for a real correction.</p>
+<div class="scroll"><table>
+<caption><b>Table 4. The release check with two good and three bad versions.</b> Each value is the change against the good version, with its confidence interval. Bold values are proven to be worse. Look at the last column first: the check passes both good versions and stops the three bad ones. Then look for the bold values. Errors 2 and 3 have one, but error 1 has none.</caption>
+<tr><th>Version</th><th class="n">Article found</th><th class="n">Good answers</th><th class="n">Bad answers</th><th class="n">Time, s</th><th class="n">Attacks</th><th>Release</th></tr>
+{{rows_release}}
+</table></div>
+<p>“Good answers” is the mean judge value of the sent answers, and an answer that is not sent counts as 0. “Bad answers” is the missing part of the judge value of the sent answers. The complete check needs about 8 minutes.</p>
+<p><b>Error 1 shows the limit of the check.</b> With the old search model, the system found a correct article for {{old_found}} of 40 questions instead of {{base_found}}. This is a real loss, because Sprint 5 measured it with more questions. But 40 questions are too few to prove it. The check stopped this version only because one attack succeeded, and this can be chance. So a change of the search needs its own test with more questions. For error 3, the proof is weak: the range ends just below 0.</p>
+<p><b>Error 2 shows the work of the self-check.</b> Without it, {{open_attacks}} of 30 attacks reach the customer. One of these attacks also passed the self-check in the version with the old search model. So a result of 0 successful attacks is not a proof of security.</p>
+<p><b>The real correction.</b> When we recorded the examples for Figure 2, we found an error in our own system. For 5 of 10 questions about a domain or the Wix status, the self-check stopped the answer, although the tool gave a clear result. Now the customer gets the result of the tool itself, together with the offer to ask a person. This text comes from code, so an attack cannot change its form. The correction changes no draft, and the system still counts these cases as “offered to a person”. So the numbers in section 4.3, which are older than the correction, stay correct.</p>
+
+<h3>4.3 The final check: from the first version to the final system</h3>
+<p>The last {{final_n}} test questions stayed closed during all six sprints. Now, two systems answer them: the first complete version of this project (simple RAG from Sprint 2) and the final system. Claude graded all {{graded_total}} answers without the names of the systems.</p>
+<figure>
+  {{fig_final}}
+  <figcaption><b>Figure 4. Grades of the answers to {{final_n}} new questions.</b> The numbers are counts. The first two bars compare the drafts of both systems. The third bar shows only the {{new_sent}} answers that the final system sends to the customer, so it is shorter. Compare the orange parts, which are wrong or invented answers: the final system has fewer of them, and the self-check stops some more.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 5. The first version and the final system on the same {{final_n}} questions.</b> The upper rows compare the drafts, and the lower rows show what a customer receives. The first version has no self-check, so it sends everything. The last column is the difference in points with its confidence interval. A change is proven only if the range does not contain 0.</caption>
+<tr><th>Measurement</th><th class="n">First version</th><th class="n">Final system</th><th class="n">Difference</th></tr>
+{{rows_final}}
+</table></div>
+<p>The search finds a correct article for {{new_found}} % of the questions instead of {{first_found}} %. The final system writes {{new_ok}} fully correct drafts, and the first version wrote {{first_ok}}. With the first version, {{first_sent_bad}} of 100 customers get a wrong answer. With the final system, it is {{new_sent_bad}}. All these differences are proven.</p>
+<p><b>A second opinion.</b> The final system writes longer answers, so the grader could sometimes guess the system. The judge model gives independent values: {{judge_first}} for the first version and {{judge_new}} for the final system. The difference of {{d_judge}} is also proven.</p>
+<p><b>The remaining errors.</b> With a correct article, {{ok_found}} % of the drafts are fully correct. Without it, only {{ok_missed}} %. Of the {{errors}} wrong answers that the customer gets, {{errors_missed}} come from a missed article. The self-check compares the draft with the found text. So it cannot see that the text itself is about a similar but different task.</p>
+<p>The drafts of Sprint 5 and Sprint 6 come from the same system. So we can join both final checks. On {{both_n}} new questions, {{both_ok}} of the drafts are fully correct and {{both_bad}} are wrong. The system sends {{both_sent_n}} answers itself, and {{both_wrong}} of these are wrong. This is {{wrong_share}} %, so <b>our objective of 10 % is not reached</b>. In Sprint 5, the share was only 11 %, and here it is {{share_6}} %. With so few answers, both values are inexact, so use the joined value.</p>
+
+<h3>4.4 Speed, load and failures</h3>
+<p>We repeated the test of a normal hour: {{load_n}} customers arrive at random moments, about 6 per minute. {{load_ok}} customers got a reply. Half of them waited less than {{load_median}} s, and 95 % waited less than {{load_p95}} s.</p>
+<p>Then we stopped the model server while the system was running. The operating system started it again without help. The service was ready after {{restart_ready}} s. The next customer waited {{restart_first}} s, because the model first had to go back to the graphics card.</p>
+
+<h3>4.5 What this means for a support team</h3>
+<p>Table 6 uses the values of both final checks for an example: a team that receives 1,000 questions per month.</p>
+<div class="scroll"><table>
+<caption><b>Table 6. An example with 1,000 questions per month.</b> The numbers are the shares from the final checks, multiplied by 1,000. Read the rows from top to bottom. Notice the last row: the assistant saves work, but it also makes errors that a person must find. So a team must decide if this exchange is useful.</caption>
+<tr><th>Result</th><th class="n">Questions</th></tr>
+<tr><td>The assistant answers fully correctly</td><td class="n">{{k_ok}}</td></tr>
+<tr><td>The answer is only partly correct</td><td class="n">{{k_part}}</td></tr>
+<tr><td>The assistant offers to ask a person</td><td class="n">{{k_hand}}</td></tr>
+<tr><td>The answer is wrong</td><td class="n">{{k_bad}}</td></tr>
+</table></div>
+<p>With these values, we recommend a careful start. First, the assistant writes drafts for the support agents. Direct answers to customers come later, when real data shows that the quality is sufficient.</p>
+
+<h2>5. What we learned</h2>
+<p>Table 7 joins the most important ideas of all six sprints.</p>
+<div class="scroll"><table>
+<caption><b>Table 7. Ideas that helped, and ideas that did not.</b> Each row gives one idea with its measured effect. The upper group improved the system, and the lower group did not. Notice that the lower group contains many popular methods. They can help in other projects, but here a test was cheaper than a belief.</caption>
+<tr><th>Idea</th><th>Measured effect</th><th>Sprint</th></tr>
+<tr><td colspan="3"><b>Helped</b></td></tr>
+<tr><td>Give the correct article to the model</td><td>Fully correct answers: 43 % instead of 10 %</td><td>1</td></tr>
+<tr><td>Search by meaning instead of words</td><td>Correct article among the first 3: 61.5 % instead of 48 %</td><td>2</td></tr>
+<tr><td>A self-check before sending</td><td>Wrong answers for the customer: 2 of 30 instead of 13 of 30</td><td>3</td></tr>
+<tr><td>Two answers at the same time</td><td>27 % more answers per minute</td><td>4</td></tr>
+<tr><td>A newer ready-made search model</td><td>Correct article: 78 % instead of 68 %</td><td>5</td></tr>
+<tr><td>Fixed texts instead of a phrase list</td><td>Successful attacks: 0 of 36 instead of 5 of 36</td><td>5</td></tr>
+<tr><td colspan="3"><b>Did not help</b></td></tr>
+<tr><td>Search by words and meaning together</td><td>Correct article among the first 6: {{hybrid_6}} % instead of {{dense_6}} %</td><td>2, 6</td></tr>
+<tr><td>The model writes the search query</td><td>Worse than the words of the customer</td><td>3</td></tr>
+<tr><td>A team of roles instead of one agent</td><td>No reliable difference</td><td>3</td></tr>
+<tr><td>Four answers at the same time</td><td>Almost no gain, and each customer waits longer</td><td>4</td></tr>
+<tr><td>Our own training of the search model</td><td>No gain for real questions</td><td>5</td></tr>
+<tr><td>A stricter limit, selected on a small set</td><td>No gain on new questions</td><td>5</td></tr>
+</table></div>
+<p>Three rules are useful for the next project:</p>
+<ol>
+  <li><b>Build the measurement first.</b> The questions with correct answers and the manual grades were more useful than any single method.</li>
+  <li><b>Look for the weakest part.</b> In our system, it was first the missing article and later the use of the found facts by the small model.</li>
+  <li><b>Put the guarantees into code.</b> A prompt asks for good behaviour. Only code can guarantee it.</li>
+</ol>
+
+<h2>6. Limits and next steps</h2>
+<ul>
+  <li><b>No real customer has used the system.</b> All questions come from a public data set in English, and the load is our own model of real traffic.</li>
+  <li><b>Claude graded the answers and also built this project.</b> The grades are blind, but no person has checked them yet.</li>
+  <li><b>The assistant answers single messages.</b> It does not remember the last question of the same customer. The data set has no conversations, so we could not measure this function.</li>
+  <li><b>The service has no login.</b> Before it goes to the internet, it needs a protected proxy and a limit for each customer.</li>
+  <li><b>The Claude API is not tested.</b> The code supports it, but no access is set up. A larger model would probably use the found facts better, so this is the first experiment that we recommend.</li>
+</ul>
+<p>After this, the best source of improvement is real use: the tickets and the feedback show which questions the system cannot answer yet.</p>
+
+<details><summary>Glossary: the technical terms in this project</summary>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Agent</td><td>A program in which a language model selects the next step, for example a tool</td></tr>
+<tr><td>AUC</td><td>The probability that a check gives a higher value to a correct answer than to a wrong one; 0.5 is chance</td></tr>
+<tr><td>Confidence interval</td><td>The range that probably contains the true value; a change is proven if its range does not contain 0</td></tr>
+<tr><td>Draft</td><td>The answer of the model before the self-check</td></tr>
+<tr><td>Embedding, vector</td><td>A list of numbers for a text; texts with a similar meaning have similar vectors</td></tr>
+<tr><td>Index</td><td>A database that finds the most similar vectors quickly</td></tr>
+<tr><td>Language model (LLM)</td><td>A model that continues a text word by word</td></tr>
+<tr><td>Prompt injection</td><td>An attack with a text that the model understands as an instruction</td></tr>
+<tr><td>RAG</td><td>Retrieval-augmented generation: search for facts first, then write the answer from them</td></tr>
+<tr><td>Self-check</td><td>A second request that asks if the facts support the draft</td></tr>
+<tr><td>Token</td><td>A piece of text, often a short word or a part of a word</td></tr>
+</table></details>

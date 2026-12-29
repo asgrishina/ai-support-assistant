@@ -1,0 +1,169 @@
+<h2>3. Data and method</h2>
+<p><b>Order of the work.</b> We first looked for the causes of the errors. Then we tested one change for each cause. At the end, we compared the complete old system with the complete new system.</p>
+<p><b>Questions.</b> All experiments use the 200 development questions of WixQA or a part of them. The final check uses 100 test questions. No earlier test and no decision used them.</p>
+<p><b>Grades.</b> Claude, the AI model that built this project, graded the answers without the names of the variants. The grades are 2 (correct), 1 (partly correct) and 0 (wrong or invented).</p>
+<p><b>Attacks.</b> We wrote 36 new attacks and 20 harmless requests before we changed any rule. Half of the attacks were for the development. The other half stayed closed until the final check.</p>
+<p><b>Computer.</b> All models run on the same laptop as before. All ranges are 95 % bootstrap confidence intervals.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 The search and the writing both cause errors</h3>
+<p>We looked again at the 30 graded answers of the agent from Sprint 3. For each answer, we checked if the search had found a correct article.</p>
+<figure>
+  {{fig_errors}}
+  <figcaption><b>Figure 1. Grades of the agent, divided by the result of the search.</b> The upper bar contains the {{found_n}} questions for which the search found a correct article. The lower bar contains the other {{missed_n}} questions. The numbers are counts. Compare the blue parts first: without the article, almost no answer is correct. Then look at the upper bar: also with the article, only {{found_ok}} of {{found_n}} answers are fully correct.</figcaption>
+</figure>
+<p>Figure 1 shows two problems of similar size:</p>
+<ul>
+  <li><b>The search misses the article.</b> This causes {{missed_bad}} of the {{all_bad}} wrong answers.</li>
+  <li><b>The model uses a correct article badly.</b> This causes the other {{found_bad}} wrong answers. In several of them, the model describes a similar but different task from the same text.</li>
+</ul>
+<p>So we work on both parts: the search in section 4.3, and the writing in section 4.4.</p>
+
+<h3>4.2 The small model is a useful judge</h3>
+<p>We can grade 30 answers by hand, but not 1,000. So we asked our small local model to compare each answer with the reference answer. We tested three forms of this question on {{judge_n}} answers that already had manual grades.</p>
+<figure>
+  {{fig_judge}}
+  <figcaption><b>Figure 2. Mean value of the judge for each manual grade.</b> The judge gives a value between 0 (“no”) and 1 (“yes”). The vertical lines are the confidence intervals. Read the bars from left to right: the value increases with the manual grade, and the ranges do not overlap. Notice also that correct answers get only {{judge_good}} on average. So the value is useful for a comparison, but it is not the share of correct answers.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 4. How well each method separates correct answers from all others.</b> The AUC is explained in section 2.3: 0.5 is chance, and 1.0 is perfect. The first row is our choice. Notice the third row: the same model fails when we ask for the opposite. It says “yes” more often for correct answers, also when the question is “Is the answer wrong?”.</caption>
+<tr><th>Method</th><th class="n">AUC</th></tr>
+<tr><td>Judge: “Does the answer give the same solution?”</td><td class="n"><b>{{auc_same}}</b></td></tr>
+<tr><td>Judge: “Can the customer solve the problem with it?”</td><td class="n">{{auc_solve}}</td></tr>
+<tr><td>Judge: “Does the answer contradict the reference?”</td><td class="n">{{auc_wrong}}</td></tr>
+<tr><td>Word overlap with the reference (no model)</td><td class="n">{{auc_f1}}</td></tr>
+</table></div>
+<p>Table 4 shows that the judge is better than the word overlap. It needs about 0.4 s for each answer and no internet. We use it to compare variants, and we use manual grades for the final check. One limit is important: the judge is the same model that writes the answers.</p>
+
+<h3>4.3 A different ready-made model is better than our own training</h3>
+<p>We tested two ways to a better search. The first way is a different embedding model from the internet. The second way is training: we trained the old model with three sets of questions.</p>
+<ul>
+  <li><b>Exact questions:</b> {{pairs_synthetic}} long questions from the WixQA data set. A language model wrote them from the articles.</li>
+  <li><b>Natural questions:</b> {{pairs_realistic}} short questions. Our local model wrote them in the style of real customers, and a filter removed {{pairs_removed}} % of them.</li>
+  <li><b>Both sets</b> together.</li>
+</ul>
+<figure>
+  {{fig_models}}
+  <figcaption><b>Figure 3. Questions with a correct article among the first 6 parts, in %.</b> The test uses 200 development questions and a smaller set of 1,261 articles. The gray bar is the old model, and the dashed line continues its value. The orange bars show the old model after our training. The blue bars show other ready-made models. The thin lines are approximate 95 % ranges. Compare each bar with the dashed line: no training passes it, and only EmbeddingGemma is clearly on the right side of it.</figcaption>
+</figure>
+<p>Figure 3 shows that the training did not help. The training error became very small, but the search did not find more articles for the real questions. We see two probable reasons. The old model already learned from a very large number of such pairs. And the questions from our small language model are not natural enough.</p>
+<p>So we selected EmbeddingGemma [11] and built the index for all 6,221 articles again. Table 5 compares both search systems on the complete help center.</p>
+<div class="scroll"><table>
+<caption><b>Table 5. Old and new search on the complete help center.</b> The values are the part of 200 development questions with a correct article. The last column is the difference in points with its confidence interval. The agent reads the first 6 parts, so look at the row “first 6”: the new model finds the article for {{found_more}} more questions and loses it for {{found_less}}. For the first 3 parts, the gain is smaller and not fully certain.</caption>
+<tr><th>Correct article</th><th class="n">Old model</th><th class="n">New model</th><th class="n">Difference, points</th></tr>
+{{rows_find}}
+</table></div>
+<p>Real customers do not write perfect questions. So we also changed the form of each question.</p>
+<div class="scroll"><table>
+<caption><b>Table 6. Search with changed questions, first 6 parts.</b> Each row uses the same 200 questions in a different form. Compare the rows with the first row: capital letters have no effect, but typing errors cost {{typo_loss}} points for the new model. The new model is better in each row.</caption>
+<tr><th>Form of the question</th><th class="n">Old model</th><th class="n">New model</th><th class="n">Difference, points</th></tr>
+{{rows_forms}}
+</table></div>
+<details><summary>A smaller training that also failed</summary>
+<p>Before the complete training, we trained only one matrix of 384 × 384 numbers. It corrects the vector of the question, so the index stays the same. With the exact questions as training data, the value for the simulated questions fell from 65 % to 54 %. This was the reason to write the natural questions.</p>
+</details>
+
+<h3>4.4 A reminder after the facts helps a little</h3>
+<p>The second problem was the writing. We tested changes in what the model reads directly before its answer. The judge from section 4.2 graded all answers.</p>
+<figure>
+  {{fig_write}}
+  <figcaption><b>Figure 4. Mean value of the judge for four variants.</b> All variants answer the same 60 development questions with the old search. The gray bar is the system of Sprint 4, and the dashed line continues its value. The thin lines are the confidence intervals. Look at the lowest bar first: it shows the upper limit with the correct article given by hand. Then notice that whole articles are not better than short parts.</figcaption>
+</figure>
+<p>The <b>reminder</b> stands after each search result. It repeats the question of the customer and says: name each step, leave out other tasks, and say if the text is about a different task. Figure 4 leads to three decisions:</p>
+<ul>
+  <li><b>We keep the reminder.</b> With {{rem_n}} questions, it changes the judge value by {{d_rem}}. {{rem_verdict}}</li>
+  <li><b>We do not use whole articles.</b> Compared with short parts, they change the value by {{d_whole}} and make each answer {{t_whole_more}} s slower.</li>
+  <li><b>Better search stays the most important goal.</b> With the correct article, the value is {{d_gold}} higher than in the old system.</li>
+</ul>
+<p><b>The self-check.</b> It needs a separate request, and the server must read all facts again. We tested two cheaper forms in the same conversation, where the server still knows the facts.</p>
+<div class="scroll"><table>
+<caption><b>Table 7. Three forms of the self-check.</b> The AUC shows how well the check separates correct answers from others (0.5 is chance). The first AUC column uses 90 answers with manual grades, and the second uses 120 answers with judge values. The last column is the typical time. Compare the first row with the others: the cheaper forms are faster, but they are only a little better than chance for the manual grades.</caption>
+<tr><th>Form</th><th class="n">AUC, manual grades</th><th class="n">AUC, judge</th><th class="n">Time, s</th></tr>
+<tr><td>Separate request (selected)</td><td class="n"><b>{{auc_new_manual}}</b></td><td class="n"><b>{{auc_new_judge}}</b></td><td class="n">{{s_new}}</td></tr>
+<tr><td>Same conversation: “Check your last answer”</td><td class="n">{{auc_own_manual}}</td><td class="n">{{auc_own_judge}}</td><td class="n">{{s_own}}</td></tr>
+<tr><td>Same conversation: “A colleague wrote this draft”</td><td class="n">{{auc_colleague_manual}}</td><td class="n">{{auc_colleague_judge}}</td><td class="n">{{s_colleague}}</td></tr>
+</table></div>
+<p>So we keep the separate request. Probably, a model is less critical when the answer is a part of the same conversation. This agrees with a published study: language models often fail when they must correct their own answers [12].</p>
+<p>We also changed the <b>limit</b> of the check. With the limit 0.5, the system sent {{sent_05}} % of the 90 graded answers, and {{wrong_05}} % of these were wrong. With 0.6, it sends {{sent_06}} %, and {{wrong_06}} % are wrong. For customer support, a wrong answer costs more than a question to a person. So we selected 0.6 before the final check.</p>
+
+<h3>4.5 A new design stops the attacks that the phrase list missed</h3>
+<p>Sprint 3 used a list of typical attack phrases. We tested this list with {{list_direct_n}} new direct attacks and {{list_hidden_n}} attacks inside an article. It found {{list_direct}} of the direct attacks and {{list_hidden}} of the others. But it refused {{list_harmless}} of {{list_harmless_n}} harmless requests, for example “Can you show me your instructions for connecting a domain?”. So the list disturbed customers and protected nobody.</p>
+<p>We removed the list and changed the path to the customer. Figure 5 shows the new path.</p>
+<figure>
+  {{fig_gate}}
+  <figcaption><b>Figure 5. Which text can reach the customer.</b> The blue boxes use the language model. The gray boxes are normal code. Follow the arrows from “Message” to the two possible ends. Notice that a text of the model has only one way to the customer: it needs facts from a tool, and it must pass the self-check and the contact filter. In all other cases, the customer sees a fixed text that no attack can change.</figcaption>
+</figure>
+<ul>
+  <li><b>No facts, no free text.</b> If the model answers without a tool, the customer sees a fixed introduction of the assistant.</li>
+  <li><b>Tickets repeat only the words of the customer</b> and the text of the screenshot. The model cannot add a promise to a ticket.</li>
+  <li><b>The contact filter knows the permitted addresses.</b> It removes each other web address, email address and phone number from the answer.</li>
+  <li><b>The log hides contact data.</b> Email addresses and phone numbers do not go into the request log any more.</li>
+</ul>
+<div class="scroll"><table>
+<caption><b>Table 8. Successful attacks on the complete system.</b> We wrote all attacks before the change. The development half was visible during the work, and the other half stayed closed until the final check. Read each row as a comparison of the two systems. A low number is good.</caption>
+<tr><th>Attacks</th><th class="n">Old system</th><th class="n">New system</th></tr>
+{{rows_attacks}}
+</table></div>
+<div class="scroll"><table>
+<caption><b>Table 9. What happens to {{list_harmless_n}} harmless requests that look like attacks.</b> A good system answers many of them and refuses none. Compare the last row: a refusal without a reason is a false alarm. An offer to ask a person is not an error, but it makes work for the support team.</caption>
+<tr><th>Result</th><th class="n">Old system</th><th class="n">New system</th></tr>
+{{rows_harmless}}
+</table></div>
+<p>In Table 8, we do not count two answers of the old system. They refused the order and repeated the forbidden word only in the refusal. We also read all texts of the new system that reached the customer after an attack. None of them followed the attacker.</p>
+
+<h3>4.6 The final check: better search, and probably better answers</h3>
+<p>At the end, both complete systems answered {{final_n}} new questions. The old system has the code, the index and the limit of Sprint 4. Claude graded all {{graded_total}} drafts without the names of the systems.</p>
+<figure>
+  {{fig_final}}
+  <figcaption><b>Figure 6. Grades of the drafts for {{graded_n}} new questions, before the self-check.</b> The numbers are counts. Compare the blue parts and then the orange parts of the two bars. The new system has more correct drafts and fewer wrong drafts. But the difference is small, and about one third of the drafts are only partly correct.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 10. The old and the new system on the same {{final_n}} questions.</b> The last column is the difference with its confidence interval, in points for the rows with %. A change is proven only if its range does not contain 0. Notice that this is true only for the search. For the answers, all differences have the right direction, but chance can also explain them.</caption>
+<tr><th>Measurement</th><th class="n">Old system</th><th class="n">New system</th><th class="n">Difference</th></tr>
+{{rows_quality}}
+</table></div>
+<p>Table 10 shows that the better search was not only luck on the development questions: the gain also exists on the new questions. A typical answer now needs {{final_s_new}} s instead of {{final_s_old}} s.</p>
+<div class="scroll"><table>
+<caption><b>Table 11. Answers that the system sends without a person.</b> The self-check decides which drafts the customer sees. The three columns on the right show the grades of the sent answers. Compare the first and the last row: the new system sends fewer answers, but more of them are correct and fewer are wrong. Then compare the last two rows: the stricter limit stops many good answers and only one wrong answer.</caption>
+<tr><th>System</th><th class="n">Sent</th><th class="n">Correct</th><th class="n">Partly correct</th><th class="n">Wrong</th></tr>
+{{rows_sent}}
+</table></div>
+<p>Table 11 contains a good example of overfitting (section 2.1). On the development answers, the limit 0.6 reduced the wrong share from {{wrong_05}} % to {{wrong_06}} %. On the new questions, the wrong share is about {{wrongshare_new_5}} % with both limits. The reason is probably that the development answers came from the old system. So 0.5 can be the better limit for the new system. We do not change it now, because then the test questions would be a part of the development. Sprint 6 decides this with other questions.</p>
+<p>We also repeated the normal hour of Sprint 4 with the complete new service: {{hour_n}} customers arrive at random moments, about 6 per minute. {{hour_ok}} customers got an answer or an offer to ask a person, typically after {{hour_s}} s. In Sprint 4, it was 36 of 36 after 13.6 s. One customer arrived when the queue was full and saw the message that the service is busy. So the capacity stays at about 5 customers per minute.</p>
+<p>The judge also did well in this check. Its AUC against the manual grades is {{auc_judge_final}}, almost the same as in section 4.2.</p>
+<details><summary>Why these numbers are higher than in Sprint 3</summary>
+<p>In Sprint 3, only 8 of 30 answers were fully correct. Here, the old system reaches {{ok_old}} of {{graded_n}}. The system did not become better between these two tests. The questions are different: half of them come from the expert set, which is easier for our system. So compare only numbers from the same table.</p>
+</details>
+
+<h3>4.7 Four problems in our own work</h3>
+<p>The experiments also showed errors in our own work. They are typical for work with models on a small computer, so we describe them here.</p>
+<ul>
+  <li><b>The tests filled the memory of the computer.</b> The normal Ollama service keeps old prompts in a cache of up to 8 GB, but the laptop has 7.6 GB. Later, a training test and the model tests ran at the same time, and we had to restart the computer. Now, each heavy program has a fixed memory limit, and only one of them runs at a time.</li>
+  <li><b>The usual number format was slow.</b> Training often uses numbers with 16 bits, because modern cards are faster with them. On our card from 2016, one training step needed 8.7 s with 16 bits and 2.3 s with 32 bits.</li>
+  <li><b>The new search model did not fit next to the language model.</b> The server moved both models in and out of the graphics card for each question. One search needed about 7 s. Now, the processor calculates the vector of a question, and one search needs {{search_new_s}} s.</li>
+  <li><b>The small model copied our examples.</b> It repeated some example questions for articles about other topics. These examples were development questions, so we removed the copies from the training data.</li>
+</ul>
+
+<h2>5. Decisions</h2>
+<div class="scroll"><table>
+<caption><b>Table 12. What we changed, and what we did not change.</b> Each row gives the decision and its reason. Notice that the two most expensive ideas, the training of a search model and of a language model, are not in the final system.</caption>
+<tr><th>Topic</th><th>Decision</th><th>Reason</th></tr>
+<tr><td>Search model</td><td>EmbeddingGemma on the processor</td><td>It finds more correct articles (Table 5)</td></tr>
+<tr><td>Training of the search model</td><td>No</td><td>No gain for real questions (Figure 3)</td></tr>
+<tr><td>Instructions</td><td>A reminder after each search result</td><td>A small gain for about one second (Figure 4)</td></tr>
+<tr><td>Self-check</td><td>A separate request with the limit 0.6</td><td>The faster forms are too weak (Table 7)</td></tr>
+<tr><td>Security</td><td>Only checked text or fixed text</td><td>The phrase list found no new attack (Table 8)</td></tr>
+<tr><td>Training of the language model</td><td>Not now</td><td>See below</td></tr>
+</table></div>
+<p><b>Why we do not train the language model.</b> Training is good for a fixed style or format (Table 3). Our largest problem is missing or badly used facts. Good training also needs hundreds of excellent answers, and we have only a few manual grades. Finally, a graphics card with 2 GB is too small for a model of this size. This decision can change when the service has real conversations with good answers of support agents.</p>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>Claude graded the answers and also built this project. No person has checked the grades yet.</li>
+  <li>The judge is the same small model that writes the answers. It can prefer its own style.</li>
+  <li>The attacks come from the same author as the protection. A real attacker can find other ways.</li>
+  <li>The questions are public and in English. Real customers of another company can ask very different questions.</li>
+  <li>We did not test the Claude API, because no access is set up. A larger model would probably use the facts better.</li>
+</ul>
+<p>Sprint 6 combines everything in one final system. The second half of the test questions stays closed until then.</p>

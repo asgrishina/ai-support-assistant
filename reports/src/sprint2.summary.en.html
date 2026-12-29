@@ -1,0 +1,9 @@
+<h2>Key results</h2>
+<ul>
+  <li><b>The complete system is not good enough yet.</b> It gives a fully correct answer in {{okp_rag3}} % of the cases. With an article that a person selects, the value is {{okp_given}} %. Without an article, it is {{okp_none}} %, and our small test does not show a reliable gain over this.</li>
+  <li><b>The search causes most of the loss.</b> When it finds the article, there is no reliable difference to the selected article. When it misses the article, only {{ok_missed_rag3}} of {{n_missed}} answers is fully correct.</li>
+  <li><b>Embeddings beat keywords.</b> A correct article is among the first 3 for {{full_hit3}} % of the questions, but only for {{bm25_hit3}} % with BM25.</li>
+  <li><b>Many popular choices had no reliable effect:</b> a larger embedding model, a different chunk size, hybrid search and an approximate index.</li>
+  <li><b>One good result was not confirmed.</b> A reranker looked better in the first test. A second test with new questions did not confirm it.</li>
+</ul>
+<p>The system is not ready to answer customers alone. The next improvement must be in the search.</p>

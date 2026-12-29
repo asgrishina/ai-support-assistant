@@ -1,0 +1,29 @@
+# Each alert names the effect for the customer and the first thing to check.
+groups:
+  - name: assistant
+    rules:
+      - alert: AssistantDown
+        expr: up{job="assistant"} == 0
+        for: 1m
+        annotations: {summary: "The service does not reply. Check: docker compose logs app"}
+      - alert: AssistantNotReady
+        expr: support_ready == 0
+        for: 1m
+        annotations: {summary: "The model server or the database does not reply. Check: curl localhost:8080/health"}
+      - alert: ManyErrors
+        expr: sum(increase(support_requests_total{outcome="error"}[10m])) / sum(increase(support_requests_total[10m])) > 0.05
+        for: 2m
+        annotations: {summary: "More than 5 % of the requests fail. Check: the lines with the event error in the request log"}
+      - alert: CustomersRefused
+        expr: sum(increase(support_requests_total{outcome="busy"}[5m])) > 0
+        for: 2m
+        annotations: {summary: "The queue is full and customers are refused. Check: the load, and the time of each phase"}
+      - alert: SlowAnswers
+        expr: histogram_quantile(0.95, sum by (le) (rate(support_request_seconds_bucket[10m]))) > 48
+        for: 5m
+        annotations: {summary: "5 % of the customers wait more than 48 s. Check: the queue, and the time of each phase"}
+      - alert: ManyHandOvers
+        expr: >
+          sum(increase(support_requests_total{outcome="not supported"}[6h])) / sum(increase(support_requests_total[6h])) > 0.7
+          and sum(increase(support_requests_total[6h])) > 20
+        annotations: {summary: "The self-check stops more than 70 % of the answers (normal: 35 to 45 %). Check: new topics, the search index"}

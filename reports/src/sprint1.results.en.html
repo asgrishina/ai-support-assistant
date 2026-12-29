@@ -1,0 +1,79 @@
+<h2>4. Results</h2>
+
+<h3>4.1 The correct article matters more than the model</h3>
+<p>We compared three variants on the same {{n}} questions. A reviewer compared each answer with the reference answer. The model names were hidden, and the order was random.</p>
+<figure>
+  {{fig_review}}
+  <figcaption><b>Figure 3. Blind review of 90 answers.</b> Each bar is one variant, and its parts add up to {{n}} questions. Blue is correct, grey is partly correct, and orange is wrong or invented. Compare the first bar with the last bar: the same model changes from {{rev2_none}} to {{rev2_large}} correct answers when it gets the article. The two lower bars are similar, so the size of the model matters less here.</figcaption>
+</figure>
+<p>On the scale from 0 to 2, the article adds {{diff_rev_article}} points for the larger model. The range is fully above zero, so the effect is reliable. The larger model gains {{diff_rev_model}} points over the smaller model. This range includes zero, so {{n}} questions do not show which model is better.</p>
+<p>The reviewer was Claude, the AI assistant that built this project. A person should check a sample of these grades. The file <code>results/sprint1/review.json</code> contains them.</p>
+
+<h3>4.2 The word metric agrees only in part</h3>
+<figure>
+  {{fig_context}}
+  <figcaption><b>Figure 4. Token F1 for three types of context.</b> Higher is better. The thin vertical lines show the 95 % confidence interval, and the dashed line shows the value for an answer to a different question. The correct article increases F1 for both models. Four additional wrong articles decrease it again, most clearly for the 0.5B model. Notice that all bars stay far below 1, also for correct answers, because the metric compares words.</figcaption>
+</figure>
+<p>The change from extra articles is {{diff_small_noise}} for the 0.5B model and {{diff_large_noise}} for the 1.5B model. Only the first range is fully below zero. The 0.5B model also reached the length limit in {{cut_small_noise}} of {{n}} answers, because it did not follow the rule “at most three sentences”.</p>
+<p>The metric has a serious limit. A wrong answer got up to {{f1_wrong_max}}, and a correct answer got as little as {{f1_right_min}}. The examples below show the reason.</p>
+{{examples}}
+<p>In the first example, all three answers say that billing stops. This is false and could cost the customer money. Token F1 does not detect it.</p>
+
+<h3>4.3 The position of a fact had no effect at 4,000 tokens</h3>
+<p>We hid a five-digit code in about 4,000 tokens of help articles, at five positions from the start to the end. The models found it in {{needle1_small}} % (0.5B) and {{needle1_large}} % (1.5B) of the cases.</p>
+<p>Then we made the test harder, with five similar codes in one context. The result was {{needle_small}} % (0.5B) and {{needle_large}} % (1.5B), with 100 questions for each model.</p>
+<p>This test does not show the “lost in the middle” effect. It does not disprove the effect either: our context is short, and the question repeats the words of the fact. Section 4.2 shows a different problem of long contexts. Similar but wrong articles decrease the quality of real answers.</p>
+
+<h3>4.4 A high temperature decreases quality and repeatability</h3>
+<figure>
+  {{fig_temp}}
+  <figcaption><b>Figure 5. Effect of the temperature.</b> The blue bars show the quality against the reference answer. The orange bars show how similar three answers to the same question are (1 means the same words). Read the figure from left to right. The agreement decreases strongly at each step, but the quality decreases only at T = 1.3. The values come from {{n_temp}} questions with 3 runs each, so small differences are not reliable.</figcaption>
+</figure>
+<p>For support, T = 0 is the best choice: the quality is the same as at 0.7, and the answers repeat better. But T = 0 does not guarantee the same text. Only {{same_0}} of {{n_temp}} questions gave three identical answers. A probable cause is rounding: the server divides the calculation differently when a part of the prompt is in the cache.</p>
+
+<h3>4.5 Speed depends on the prompt length and on the queue</h3>
+<figure>
+  {{fig_ttft}}
+  <figcaption><b>Figure 6. Prompt length and waiting time.</b> Each point is one answer. The horizontal axis is the prompt length, and the vertical axis is the time to the first token. The points of each model lie near a straight line, so the waiting time grows in proportion to the prompt. The line of the 1.5B model is about three times steeper, because this model has three times more parameters and the GPU holds only a part of it.</figcaption>
+</figure>
+<p>A full answer with the correct article takes {{time_small_gold}} s with the 0.5B model and {{time_large_gold}} s with the 1.5B model (median). With four extra articles, it takes {{time_small_noise}} s and {{time_large_noise}} s.</p>
+<p>Each 1,000 prompt tokens add {{slope_small}} s for the 0.5B model and {{slope_large}} s for the 1.5B model. The writing speed is {{speed_small}} and {{speed_large}} tokens per second.</p>
+<figure>
+  {{fig_load}}
+  <figcaption><b>Figure 7. Waiting time with several users.</b> Each bar is the median time for a full answer (1.5B model, 4 requests for each load). The horizontal axis is the number of requests at the same time. The time almost doubles from 1 to 2 requests. The local server processes the requests one after another, so additional users only make the queue longer.</figcaption>
+</figure>
+<p>The total speed did not increase with more users: it was {{rate_1}}, {{rate_2}} and {{rate_4}} tokens per second for 1, 2 and 4 requests. A production server uses continuous batching (section 2.5) to avoid this.</p>
+
+<h3>4.6 Cost</h3>
+<div class="scroll"><table>
+<caption><b>Table 3. Estimated API cost for 1,000 answers with the correct article.</b> The estimate uses the mean of our requests: {{tok_in}} input and {{tok_out}} output tokens. Compare the rows: the price changes by a factor of 40 between the models. The real cost will be higher, because the estimate does not include thinking tokens, and Claude counts tokens in a different way.</caption>
+<tr><th>Model</th><th class="n">Input, $ per 1M tokens</th><th class="n">Output, $ per 1M tokens</th><th class="n">1,000 answers, $</th></tr>
+<tr><td>Claude Opus 5.6</td><td class="n">4.00</td><td class="n">20.00</td><td class="n">{{cost_opus}}</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td class="n">2.00</td><td class="n">10.00</td><td class="n">{{cost_sonnet}}</td></tr>
+<tr><td>Claude Haiku 5.5</td><td class="n">0.10</td><td class="n">0.50</td><td class="n">{{cost_haiku}}</td></tr>
+<tr><td>Local Qwen2.5</td><td class="n">0</td><td class="n">0</td><td class="n">0, plus hardware and electricity</td></tr>
+</table></div>
+
+<h3>4.7 A lesson from operation: the cache filled the memory</h3>
+<p>The first long run stopped with an error, and the laptop almost stopped for 17 minutes. The cause was not the model. The server kept the KV cache of 43 old prompts in memory, with a total of 3.4 GB. Its limit was 8 GB, but the laptop has only 7.6 GB.</p>
+<p>The experiment script now checks the free memory before each request. It unloads the model when less than 2 GB is free. The lesson for production: set the cache limit from the real memory of the machine, and monitor the memory. We repeated the answers with false times.</p>
+
+<h2>5. Selected settings</h2>
+<div class="scroll"><table>
+<caption><b>Table 4. Settings for the next sprints.</b> Each row gives one decision and the measurement that supports it. The first row has the weakest support: the models are equal within the uncertainty, so this choice is a precaution.</caption>
+<tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+<tr><td>Local model</td><td>Qwen2.5-1.5B</td><td>RAG gives several articles. Only the 0.5B model lost quality reliably in this condition (Figure 4).</td></tr>
+<tr><td>Temperature</td><td>0</td><td>Same quality as 0.7, better agreement (Figure 5)</td></tr>
+<tr><td>max_tokens</td><td>250</td><td>The limit of 160 cut {{cut_large_gold}} of {{n}} answers</td></tr>
+<tr><td>Context</td><td>As few articles as possible</td><td>Extra articles cost quality and time (Figures 4 and 6)</td></tr>
+<tr><td>Human check</td><td>Always</td><td>Only {{revp_large}} % of the answers are fully correct (Figure 3)</td></tr>
+</table></div>
+
+<h2>6. Limits and next step</h2>
+<ul>
+  <li>The sample is small: {{n}} questions, and {{n_temp}} in the temperature test. Small differences are not reliable.</li>
+  <li>One AI reviewer graded the answers. No person has checked the grades yet.</li>
+  <li>The speed values are valid only for this laptop.</li>
+  <li>The Claude measurements are missing. They will show how much a stronger model improves the {{revp_large}} %.</li>
+</ul>
+<p>In Sprint 2, the system must find the correct article itself among {{kb_n}} articles. Figure 3 shows why this is the most important next step.</p>
