@@ -23,7 +23,7 @@
 - **Ни одна тестовая атака не удалась** (0 из 36). Это хороший знак, но не доказательство безопасности.
 - **Она работает на одном старом ноутбуке** с видеокартой на 2 ГБ и обслуживает около 5 клиентов в минуту.
 
-[Финальный отчёт](reports/sprint6_ru.html) объясняет устройство, теорию и все измерения. Ответы оценивал Claude, и ни один человек эти оценки ещё не проверил.
+**Прочитайте [полный отчёт](https://asgrishina.github.io/ai-support-assistant/reports/report_ru.html).** Он объясняет теорию от первого токена до работающего сервиса, методы и все главные результаты. Ответы оценивал Claude, и ни один человек эти оценки ещё не проверил.
 
 ## Состояние
 
@@ -38,14 +38,15 @@
 
 ## Отчёты
 
-Скачайте файл и откройте его в браузере.
+- **Полный отчёт с подробной теорией:** [английский](https://asgrishina.github.io/ai-support-assistant/reports/report_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/report_ru.html)
+- Спринт 1: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint1_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint1_ru.html)
+- Спринт 2: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint2_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint2_ru.html)
+- Спринт 3: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint3_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint3_ru.html)
+- Спринт 4: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint4_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint4_ru.html)
+- Спринт 5: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint5_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint5_ru.html)
+- Спринт 6, итоговая система: [английский](https://asgrishina.github.io/ai-support-assistant/reports/sprint6_en.html), [русский](https://asgrishina.github.io/ai-support-assistant/reports/sprint6_ru.html)
 
-- Спринт 1: [английский](reports/sprint1_en.html), [русский](reports/sprint1_ru.html)
-- Спринт 2: [английский](reports/sprint2_en.html), [русский](reports/sprint2_ru.html)
-- Спринт 3: [английский](reports/sprint3_en.html), [русский](reports/sprint3_ru.html)
-- Спринт 4: [английский](reports/sprint4_en.html), [русский](reports/sprint4_ru.html)
-- Спринт 5: [английский](reports/sprint5_en.html), [русский](reports/sprint5_ru.html)
-- **Спринт 6, финальный отчёт:** [английский](reports/sprint6_en.html), [русский](reports/sprint6_ru.html)
+Те же файлы лежат в папке `reports/`. GitHub показывает их только как код, поэтому пользуйтесь ссылками или открывайте файлы в браузере.
 
 ## Запуск
 
@@ -193,13 +194,20 @@ for v in "old search" "no self-check" "short instructions"; do run release "$v" 
 uv run python reports/build_sprint6.py
 ```
 
+Полный отчёт использует результаты всех спринтов. Примеры близости и веса слов для него вычисляет один короткий скрипт:
+
+```bash
+uv run python experiments/theory.py
+uv run python reports/build_report.py
+```
+
 ## Структура
 
 | Путь | Содержание |
 |---|---|
 | `src/support_assistant/` | Модели, поиск, RAG, инструменты, агент, защита и веб-сервис |
 | `deploy/` | Сервер модели, метрики, оповещения и панель |
-| `experiments/` | Один скрипт на каждый спринт |
+| `experiments/` | Один скрипт на каждый спринт и `theory.py` для примеров полного отчёта |
 | `results/` | Исходные ответы и измерения |
-| `reports/` | Отчёты и скрипт, который их собирает |
+| `reports/` | Отчёты и скрипты, которые их собирают |
 | `tests/` | Автоматические тесты |

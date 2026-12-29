@@ -23,7 +23,7 @@ The first version (simple RAG, Sprint 2) and the final system answered the same 
 - **No test attack succeeded** (0 of 36). This is a good sign, but not a proof of security.
 - **It runs on one old laptop** with a 2 GB graphics card, and serves about 5 customers per minute.
 
-The [final report](reports/sprint6_en.html) explains the design, the theory and all measurements. Claude graded the answers, and no person has checked the grades yet.
+**Read the [complete report](https://asgrishina.github.io/ai-support-assistant/reports/report_en.html).** It explains the theory from the first token to the running service, the methods and all main results. Claude graded the answers, and no person has checked the grades yet.
 
 ## Status
 
@@ -38,14 +38,15 @@ The [final report](reports/sprint6_en.html) explains the design, the theory and 
 
 ## Reports
 
-Download a file and open it in a browser.
+- **Complete report with detailed theory:** [English](https://asgrishina.github.io/ai-support-assistant/reports/report_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/report_ru.html)
+- Sprint 1: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint1_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint1_ru.html)
+- Sprint 2: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint2_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint2_ru.html)
+- Sprint 3: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint3_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint3_ru.html)
+- Sprint 4: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint4_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint4_ru.html)
+- Sprint 5: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint5_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint5_ru.html)
+- Sprint 6, final system: [English](https://asgrishina.github.io/ai-support-assistant/reports/sprint6_en.html), [Russian](https://asgrishina.github.io/ai-support-assistant/reports/sprint6_ru.html)
 
-- Sprint 1: [English](reports/sprint1_en.html), [Russian](reports/sprint1_ru.html)
-- Sprint 2: [English](reports/sprint2_en.html), [Russian](reports/sprint2_ru.html)
-- Sprint 3: [English](reports/sprint3_en.html), [Russian](reports/sprint3_ru.html)
-- Sprint 4: [English](reports/sprint4_en.html), [Russian](reports/sprint4_ru.html)
-- Sprint 5: [English](reports/sprint5_en.html), [Russian](reports/sprint5_ru.html)
-- **Sprint 6, final report:** [English](reports/sprint6_en.html), [Russian](reports/sprint6_ru.html)
+The same files are in the folder `reports/`. GitHub shows them only as code, so use the links or open the files in a browser.
 
 ## Start
 
@@ -193,13 +194,20 @@ for v in "old search" "no self-check" "short instructions"; do run release "$v" 
 uv run python reports/build_sprint6.py
 ```
 
+The complete report uses the results of all sprints. Its examples of similarity and word weights come from one short script:
+
+```bash
+uv run python experiments/theory.py
+uv run python reports/build_report.py
+```
+
 ## Structure
 
 | Path | Content |
 |---|---|
 | `src/support_assistant/` | Models, search, RAG, tools, agent, guardrails and the web service |
 | `deploy/` | Model server, metrics, alerts and dashboard |
-| `experiments/` | One script for each sprint |
+| `experiments/` | One script for each sprint, and `theory.py` for the examples in the complete report |
 | `results/` | Raw answers and measurements |
-| `reports/` | Reports and the script that builds them |
+| `reports/` | Reports and the scripts that build them |
 | `tests/` | Automatic tests |

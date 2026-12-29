@@ -1,0 +1,201 @@
+<h2>9. Methods</h2>
+
+<h3>9.1 Data</h3>
+<p>WixQA [[wixqa]] is a public data set with the MIT licence. Table 10 shows its parts and their use.</p>
+<div class="scroll"><table>
+<caption><b>Table 10. The data.</b> The last column shows who may see the questions. Notice the two halves of the test questions: each half was used one time, for one final check. After that, no unused question is left.</caption>
+<tr><th>Part</th><th class="n">Size</th><th>Content</th><th>Use</th></tr>
+<tr><td>Help articles</td><td class="n">{{s6.articles}}</td><td>Median {{s1.kb_median}} tokens, longest {{s1.kb_max}}</td><td>Knowledge of the assistant</td></tr>
+<tr><td>Development questions</td><td class="n">200</td><td>100 real tickets with expert answers, 100 simulated short questions</td><td>All experiments</td></tr>
+<tr><td>Test questions, first half</td><td class="n">100</td><td>50 of each type</td><td>Final check of Sprint 5</td></tr>
+<tr><td>Test questions, second half</td><td class="n">100</td><td>50 of each type</td><td>Final check of Sprint 6</td></tr>
+</table></div>
+<p>The articles are an export of web pages. In about 39,000 places, the export joined a heading to the sentence before it. The first step separates them. Then the program cuts the articles into {{s2.chunks}} chunks.</p>
+
+<h3>9.2 Computer and software</h3>
+<ul>
+  <li><b>Laptop:</b> 8 processor threads, 7.6 GB of memory, NVIDIA GTX 1050 with 2 GB.</li>
+  <li><b>Language model:</b> Qwen2.5-1.5B in Sprints 1 and 2, then Qwen3.5-2B with about 5 bits for each parameter. Ollama runs the models.</li>
+  <li><b>Embedding model:</b> snowflake-arctic-embed in Sprints 2 to 4, then EmbeddingGemma. It runs on the processor.</li>
+  <li><b>Service:</b> Python with FastAPI, the vector database Qdrant, and Prometheus and Grafana for the monitoring. These parts run in containers.</li>
+</ul>
+
+<h3>9.3 The way of one question</h3>
+<p>Figure 14 contains five real requests to the final system. Select a request to see its phases.</p>
+<figure>
+  {{s6.fig_trace}}
+  <figcaption><b>Figure 14. Five recorded requests, phase by phase.</b> Press a button to select a request. Each row is one phase, time goes from left to right, and the animation is three times faster than the real system. Blue bars are the language model, and gray bars are tools. The number after “Self-check” is its result. Notice that the language model needs almost all of the time. Then select “Attack”: the model used no tool, so the customer sees a fixed text.</figcaption>
+</figure>
+
+<h3>9.4 The experiments</h3>
+<p>We changed one thing at a time, and we measured each part alone before the complete system. Table 11 lists the main experiments.</p>
+<div class="scroll"><table>
+<caption><b>Table 11. The main experiments.</b> Each row gives the question of one experiment, its size and its measure. Notice the column “Size”: a search test is cheap, so it can use 200 questions. Manual grades are expensive, so the early tests of answers had only 30 questions and could show only large effects.</caption>
+<tr><th>Sprint</th><th>Question</th><th>Size</th><th>Measure</th></tr>
+<tr><td>1</td><td>Do the article and the model size matter?</td><td>30 questions, 3 variants</td><td>Blind grades</td></tr>
+<tr><td>2</td><td>Which search is best?</td><td>200 questions</td><td>Hit@k</td></tr>
+<tr><td>3</td><td>Can a small model select tools?</td><td>{{s3.tools_n}} requests, 5 models</td><td>Correct first step</td></tr>
+<tr><td>3</td><td>Is an agent better than simple RAG?</td><td>30 questions, 3 designs</td><td>Blind grades</td></tr>
+<tr><td>4</td><td>How many customers can the service carry?</td><td>1, 2 and 4 slots; two load tests</td><td>Answers per minute, waiting time</td></tr>
+<tr><td>5</td><td>Does training of the search model help?</td><td>3 training sets, 200 questions</td><td>Hit@6</td></tr>
+<tr><td>5</td><td>Do attacks succeed?</td><td>{{s5.attacks_n}} attacks, {{s5.list_harmless_n}} harmless requests</td><td>Successful attacks, false alarms</td></tr>
+<tr><td>5, 6</td><td>Is the new system better on new questions?</td><td>100 + 100 questions</td><td>Blind grades, judge model</td></tr>
+</table></div>
+
+<h3>9.5 Grades and statistics</h3>
+<p>Claude graded the answers and did not see which system wrote them. The grades are 2 (fully correct), 1 (partly correct) and 0 (wrong or invented). When Claude graded 30 answers a second time, {{s2.same_grade}} grades stayed the same.</p>
+<p>A small local model also grades the answers as a judge (section 7.2). Its AUC against the manual grades is {{s5.auc_same}}. All ranges in brackets are 95 % bootstrap confidence intervals (section 7.4). We call a change <b>proven</b> only if its range does not contain 0.</p>
+
+<h2>10. Results</h2>
+
+<h3>10.1 The correct article matters more than the model size</h3>
+<p>The first model answered 30 questions without an article, and {{s1.rev2_none}} answers were fully correct. With the correct article, it was {{s1.rev2_large}} of 30. A model with only a third of the size reached {{s1.rev2_small}} of 30 with the article. On the scale from 0 to 2, the article adds {{s1.diff_rev_article}} points, and the larger model adds {{s1.diff_rev_model}}. Only the first effect is proven.</p>
+<p>The same tests gave three practical numbers:</p>
+<ul>
+  <li><b>Time:</b> each 1,000 tokens in the prompt add {{s1.slope_large}} s of waiting for the first model.</li>
+  <li><b>Temperature:</b> with T = 0.7, three answers to the same question agree much less than with T = 0. Their similarity is {{s1.ts_0.7}} instead of {{s1.ts_0.0}}. The quality is not better.</li>
+  <li><b>Cost:</b> 1,000 answers of this type would cost about {{s1.cost_opus}} dollars with Claude Opus 5.6 and {{s1.cost_haiku}} dollars with Claude Haiku 5.5. This is an estimate without thinking tokens. We did not test these models.</li>
+</ul>
+
+<h3>10.2 Search: a better ready-made model wins against our own training</h3>
+<div class="scroll"><table>
+<caption><b>Table 12. Search methods with the first embedding model.</b> The test uses 200 development questions and all articles. Compare each row with the row “Embeddings”. The search by words is clearly worse. The more complex methods change the values by a few points, but a reranker needs 14 to 27 times more time.</caption>
+<tr><th>Method</th><th class="n">Hit@1, %</th><th class="n">Hit@3, %</th><th class="n">Hit@5, %</th><th class="n">Hit@10, %</th><th class="n">MRR</th><th class="n">Time, ms</th></tr>
+{{s2.rows_modes}}
+</table></div>
+<p>Table 12 shows that embeddings gain {{s2.diff_dense_bm25}} over BM25 for Hit@3. This is the effect from Figure 6 on a large scale.</p>
+<p><b>A good result that we did not accept.</b> The best of six reranker variants gained {{s2.diff_best_dense}}, so it looked proven. But we had selected it from many variants (section 7.5). A second test with 300 new questions gave only {{s2.in3_syn_diff}}. So we kept the simple search.</p>
+<p>In Sprint 5, we tried two ways to improve the search: our own training of the old model, and other ready-made models. Figure 15 shows the result.</p>
+<figure>
+  {{s5.fig_models}}
+  <figcaption><b>Figure 15. Questions with a correct article among the first 6 parts, in %.</b> The test uses 200 development questions and a smaller set of 1,261 articles. The gray bar is the old model, and the dashed line continues its value. The orange bars show the old model after our training. The blue bars show other ready-made models. Compare each bar with the dashed line: no training passes it, and only EmbeddingGemma is clearly on the right side of it.</figcaption>
+</figure>
+<p>The training error became very small, but the search did not become better for real questions. The training questions from a small language model were probably not natural enough (section 8.2). EmbeddingGemma also won on new test questions: it found a correct article for {{s5.hit_new}} % instead of {{s5.hit_old}} %.</p>
+
+<h3>10.3 Tools: only one small model is good enough</h3>
+<p>An agent is useless if the model selects a wrong tool. Figure 16 compares four small models.</p>
+<figure>
+  {{s3.fig_tools}}
+  <figcaption><b>Figure 16. Correct first step for four models and two prompts.</b> We sent {{s3.tools_n}} requests and looked only at the first tool that the model selects. The blue bars show our first prompt, and the orange bars show the final prompt. The vertical lines are confidence intervals. Compare the two bars of each model: a better prompt helps the two models in the middle most. But only the model on the right is good enough for an agent.</figcaption>
+</figure>
+<p>Our first prompt said “Never answer from memory”. Most models still did this. The final prompt names the first step for each type of request. For small models, a clear instruction works better than a prohibition.</p>
+<p><b>Rewritten queries were worse.</b> A search query of the model changes Hit@3 by {{s3.hitdiff_query}}. The short query loses details, and the small model does not know the names that Wix uses. So the first search always uses the words of the customer.</p>
+
+<h3>10.4 The self-check helps more than a complex design</h3>
+<p>Three designs answered the same 30 questions: simple RAG, one agent, and a team with fixed roles. Fully correct answers were {{s3.ok_rag}}, {{s3.ok_agent}} and {{s3.ok_team}}. These differences are not proven. So the reason for an agent is not better text. The reason is that it can also check a domain, read the status page and prepare a ticket.</p>
+<p>The self-check had a much larger effect. Without it, {{s3.bad_agent}} of 30 answers of the agent were wrong. With it, the agent sent {{s3.sent_agent}} answers, and {{s3.sent_bad_agent}} of them were wrong. It is important to read the probability and not the word. When the same model writes its decision as a word, it accepts only {{s3.word_yes}} of 90 answers.</p>
+
+<h3>10.5 Security: the design stops what the list missed</h3>
+<div class="scroll"><table>
+<caption><b>Table 13. Successful attacks on the complete system.</b> The old system uses rules and a list of phrases. The new system uses the design from Figure 10. We wrote all attacks before the change, and the half for the final check stayed closed until the end. Compare the last two columns: a low number is good.</caption>
+<tr><th>Attacks</th><th class="n">Old system</th><th class="n">New system</th></tr>
+{{s5.rows_attacks}}
+</table></div>
+<p>The list of phrases found {{s5.list_direct}} of {{s5.list_direct_n}} new direct attacks. But it refused {{s5.list_harmless}} of {{s5.list_harmless_n}} harmless requests. So it disturbed customers and protected nobody. The new design stopped all {{s5.attacks_n}} attacks in Table 13.</p>
+<p><b>This is not a proof of security.</b> When we removed the self-check for a test, {{s6.open_attacks}} of 30 attacks reached the customer. And in a test version with the old search model, one attack passed the self-check. The attacks also come from the same author as the protection.</p>
+
+<h3>10.6 One laptop serves about 5 customers per minute</h3>
+<div class="scroll"><table>
+<caption><b>Table 14. The complete agent with 1, 2 and 4 slots.</b> The test keeps all slots busy with 40 questions. Compare the last two rows: 4 slots give almost the same number of answers as 2 slots, but each customer waits almost twice as long.</caption>
+<tr><th>Slots</th><th class="n">Answers per minute</th><th class="n">Mean time for one answer, s</th><th class="n">Longest time, s</th></tr>
+{{s4.rows_slots}}
+</table></div>
+<p>Table 14 shows that 2 slots give {{s4.gain_2}} % more answers than 1 slot. The theory explains why it is not more. Batching helps only while the model writes (section 6.4), and our agent needs about half of its time for reading. Figure 17 shows what this means for the customers.</p>
+<figure>
+  {{s4.fig_load}}
+  <figcaption><b>Figure 17. Mean time until the answer.</b> The horizontal axis is the number of customers per minute. The small points are a simulation with our measured answer times. The large point is a real test with the complete system. It is lower than the curve, because its customers also send short requests, such as a domain check. Compare the form of the curves with Figure 11: the time stays almost flat at first and then grows very fast.</figcaption>
+</figure>
+<p>Three more results are important for operation:</p>
+<ul>
+  <li><b>The queue protects the service.</b> With 60 customers at the same time, a ticket needed {{s4.ticket_old}} s in the old design with threads. In the new design, it needed less than 0.1 s.</li>
+  <li><b>The final system in a normal hour:</b> {{s6.load_ok}} of {{s6.load_n}} customers got a reply, half of them within {{s6.load_median}} s. {{s6.load_busy}} customer saw the message “busy”.</li>
+  <li><b>After a failure</b>, the model server was ready again after {{s6.restart_ready}} s, without help.</li>
+</ul>
+
+<h3>10.7 The final check</h3>
+<p>The last {{s6.final_n}} test questions stayed closed during all six sprints. Two systems answered them: the first complete version (simple RAG from Sprint 2) and the final system. Figure 18 shows the grades, and Table 15 gives the differences.</p>
+<figure>
+  {{s6.fig_final}}
+  <figcaption><b>Figure 18. Grades of the answers to {{s6.final_n}} new questions.</b> The numbers are counts. The first two bars compare the drafts of both systems. The third bar shows only the {{s6.new_sent}} answers that the final system sends to the customer, so it is shorter. Compare the orange parts, which are wrong or invented answers: the final system has fewer of them, and the self-check stops some more.</figcaption>
+</figure>
+<div class="scroll"><table>
+<caption><b>Table 15. The first version and the final system on the same {{s6.final_n}} questions.</b> The upper rows compare the drafts, and the lower rows show what a customer receives. The first version has no self-check, so it sends everything. The last column is the difference in points with its confidence interval. No range contains 0, so all differences are proven.</caption>
+<tr><th>Measurement</th><th class="n">First version</th><th class="n">Final system</th><th class="n">Difference</th></tr>
+{{s6.rows_final}}
+</table></div>
+<p><b>A second opinion.</b> The judge model gives {{s6.judge_first}} for the first version and {{s6.judge_new}} for the final system. The difference of {{s6.d_judge}} is also proven.</p>
+<p><b>The objective is not reached.</b> The final system answered {{s6.both_n}} test questions in Sprints 5 and 6. It sent {{s6.both_sent_n}} answers itself, and {{s6.both_wrong}} of these are wrong. This is {{s6.wrong_share}} %, and our objective was 10 %.</p>
+<p><b>The main cause is still the search.</b> Of the {{s6.errors}} wrong answers that customers got in the last check, {{s6.errors_missed}} come from a missed article.</p>
+<p><b>The release check</b> (section 7.7) stopped all three versions with a deliberate error, and it passed the unchanged version. But it uses only 40 questions, so it is too coarse for small losses. It stopped the version with the old search model only because one attack succeeded, and this can be chance.</p>
+
+<h2>11. Discussion</h2>
+
+<h3>11.1 What helped, and what did not</h3>
+<p>Table 16 joins the most important ideas of the project.</p>
+<div class="scroll"><table>
+<caption><b>Table 16. Ideas with their measured effect.</b> The upper group improved the system, and the lower group did not. Notice that the lower group contains many popular methods. They can help in other projects, but here a test was cheaper than a belief.</caption>
+<tr><th>Idea</th><th>Measured effect</th><th>Theory</th></tr>
+<tr><td colspan="3"><b>Helped</b></td></tr>
+<tr><td>Give the correct article to the model</td><td>Fully correct answers: {{s1.revp_large}} % instead of {{s1.revp_none}} %</td><td>3.1</td></tr>
+<tr><td>Search by meaning instead of words</td><td>Hit@3: {{s2.full_hit3}} % instead of {{s2.bm25_hit3}} %</td><td>3.3</td></tr>
+<tr><td>A newer ready-made search model</td><td>Correct article: {{s5.hit_new}} % instead of {{s5.hit_old}} %</td><td>3.4</td></tr>
+<tr><td>A self-check before sending</td><td>Wrong answers for the customer: {{s3.sent_bad_agent}} of 30 instead of {{s3.bad_agent}} of 30</td><td>4.6</td></tr>
+<tr><td>Security by design</td><td>Successful attacks: {{s5.attacks_new}} of {{s5.attacks_n}} instead of {{s5.attacks_old}} of {{s5.attacks_n}}</td><td>5.3</td></tr>
+<tr><td>Two answers at the same time</td><td>{{s4.gain_2}} % more answers per minute</td><td>6.4</td></tr>
+<tr><td colspan="3"><b>Did not help</b></td></tr>
+<tr><td>Search by words and meaning together</td><td>Hit@6: {{s6.hybrid_6}} % instead of {{s6.dense_6}} %</td><td>3.6</td></tr>
+<tr><td>A reranker</td><td>Gain not confirmed on new questions</td><td>3.6, 7.5</td></tr>
+<tr><td>The model writes the search query</td><td>Worse than the words of the customer</td><td>4.5</td></tr>
+<tr><td>A team of roles instead of one agent</td><td>No proven difference</td><td>4.4</td></tr>
+<tr><td>A list of attack phrases</td><td>Found {{s5.list_direct}} of {{s5.list_direct_n}} new direct attacks</td><td>5.3</td></tr>
+<tr><td>Our own training of the search model</td><td>No gain for real questions</td><td>8.2</td></tr>
+</table></div>
+
+<h3>11.2 What a support team can expect</h3>
+<p>For 1,000 questions per month, the shares of both final checks give this picture: about {{s6.k_ok}} fully correct answers, {{s6.k_part}} partly correct answers, {{s6.k_bad}} wrong answers, and {{s6.k_hand}} questions for a person. We recommend a careful start. First, the assistant writes drafts for the support agents. Direct answers to customers come later, when real data shows that the quality is sufficient.</p>
+
+<h3>11.3 Limits</h3>
+<ul>
+  <li><b>No real customer has used the system.</b> The questions come from a public data set in English, and the load is our own model of real traffic.</li>
+  <li><b>Claude graded the answers and also built this project.</b> The grading was blind, but the style of an answer sometimes showed the system. No person has checked the grades.</li>
+  <li><b>The assistant answers single messages.</b> It does not remember the last question of a customer.</li>
+  <li><b>The service has no login.</b> Before it goes to the internet, it needs a protected proxy.</li>
+  <li><b>All test questions are used now.</b> A later version needs new questions for an honest final check.</li>
+</ul>
+
+<h3>11.4 Next steps</h3>
+<ol>
+  <li>Test a larger language model through an API. The code supports the Claude API, but we had no access. Such a model would probably use the found facts better.</li>
+  <li>Let support agents use the drafts, and collect their corrections. These are the best data for new tests.</li>
+  <li>Improve the search for the questions with a missed article, because this is the largest source of errors.</li>
+</ol>
+
+<h2>12. Conclusion</h2>
+<p>A small language model on an old laptop can be a useful part of a support system, but only together with search, checks and people. Three rules are useful for the next project:</p>
+<ol>
+  <li><b>Build the measurement first.</b> The questions with correct answers and the manual grades were more useful than any single method.</li>
+  <li><b>Look for the weakest part.</b> In our system, it was first the missing article and later the use of the found facts.</li>
+  <li><b>Put the guarantees into code.</b> A prompt asks for good behaviour. Only code can guarantee it.</li>
+</ol>
+
+<details><summary>Glossary: the most important terms</summary>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Section</th></tr>
+<tr><td>Agent</td><td>A program in which a language model selects the next step</td><td>4.2</td></tr>
+<tr><td>Attention</td><td>The part of a model that moves information between tokens</td><td>2.3</td></tr>
+<tr><td>AUC</td><td>The probability that a correct answer gets a higher value than a wrong one</td><td>7.3</td></tr>
+<tr><td>Bootstrap</td><td>A method that draws the data again and again to see the effect of chance</td><td>7.4</td></tr>
+<tr><td>Chunk</td><td>A short passage of an article</td><td>3.2</td></tr>
+<tr><td>Draft</td><td>The answer of the model before the self-check</td><td>4.6</td></tr>
+<tr><td>Embedding</td><td>A vector that describes the meaning of a text</td><td>3.3</td></tr>
+<tr><td>Fine-tuning</td><td>More training of a finished model with own examples</td><td>8.1</td></tr>
+<tr><td>Hallucination</td><td>An invented statement that sounds correct</td><td>2.5</td></tr>
+<tr><td>Hit@k</td><td>The part of the questions with a correct article among the first k results</td><td>3.8</td></tr>
+<tr><td>KV cache</td><td>The memory of a model for the text that it has read</td><td>2.8</td></tr>
+<tr><td>MRR</td><td>The mean of the reciprocal rank over all questions</td><td>3.8</td></tr>
+<tr><td>Prompt injection</td><td>An attack with a text that the model understands as an order</td><td>5.2</td></tr>
+<tr><td>Quantization</td><td>Storage of the parameters with fewer bits</td><td>2.9</td></tr>
+<tr><td>RAG</td><td>Search for facts first, then write the answer from them</td><td>3.1</td></tr>
+<tr><td>Slot</td><td>One answer that the model server writes at the same time as others</td><td>6.2</td></tr>
+<tr><td>Token</td><td>A piece of text from the vocabulary of a model</td><td>2.1</td></tr>
+</table></details>

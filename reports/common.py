@@ -116,12 +116,13 @@ def number_format(lang: str):
     return num, big, ci
 
 
-def build_page(sprint: int, lang: str, values: dict) -> str:
-    """Fill the page frame and the text of one sprint with the values."""
-    values = values | FRAME[lang] | {"lang": lang, "other_file": f"sprint{sprint}_{'ru' if lang == 'en' else 'en'}.html"}
-    page = (SRC / "page.html").read_text().replace("{{body}}", (SRC / f"sprint{sprint}.{lang}.html").read_text())
+def build_page(sprint: int | str, lang: str, values: dict) -> str:
+    """Fill the page frame and the text of one sprint, or of the complete report ("report"), with the values."""
+    name = sprint if isinstance(sprint, str) else f"sprint{sprint}"
+    values = values | FRAME[lang] | {"lang": lang, "other_file": f"{name}_{'ru' if lang == 'en' else 'en'}.html"}
+    page = (SRC / "page.html").read_text().replace("{{body}}", (SRC / f"{name}.{lang}.html").read_text())
     for part in ("summary", "results"):
-        page = page.replace("{{%s}}" % part, (SRC / f"sprint{sprint}.{part}.{lang}.html").read_text())
+        page = page.replace("{{%s}}" % part, (SRC / f"{name}.{part}.{lang}.html").read_text())
     page = re.sub(r"\{\{(\w[\w.]*)\}\}", lambda m: str(values[m[1]]), page)
     if lang == "ru":  # number format in the figures
         page = re.sub(r">(\d+),(\d{3})</text>", ">\\1\u00a0\\2</text>", page)

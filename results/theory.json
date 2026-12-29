@@ -1,0 +1,116 @@
+{
+ "questions": [
+  "Can I get my money back?",
+  "My web address shows an empty page.",
+  "How can my colleague change the pages too?",
+  "I want to write to all my customers."
+ ],
+ "articles": [
+  "Didn't Receive Refund After Request Was Approved",
+  "Domain is Connected to Your Wix Site, but the Site is Not Live",
+  "Roles & Permissions: Inviting People to Collaborate on Your Site",
+  "Email Marketing: Sending Your Email Campaign"
+ ],
+ "similarity": [
+  [
+   0.3574100522079204,
+   0.10297632792348888,
+   0.09085124465996515,
+   0.1023266458918903
+  ],
+  [
+   0.13687897862051415,
+   0.355724780957771,
+   0.20624882111824394,
+   0.14207145963354448
+  ],
+  [
+   0.05172896751368935,
+   0.13586328451834018,
+   0.4692176513538245,
+   0.15480503971653423
+  ],
+  [
+   0.11221407370761491,
+   0.11158790441301504,
+   0.28607588948198565,
+   0.3599755180431407
+  ]
+ ],
+ "shared": [
+  [
+   [],
+   [],
+   [
+    "get"
+   ],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "address"
+   ],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "change"
+   ],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "want"
+   ],
+   []
+  ]
+ ],
+ "dimensions": 768,
+ "bm25": {
+  "question": "How do I add MX records to my domain?",
+  "article": "Adding or Updating MX Records in Your Wix Account",
+  "length": 94,
+  "mean_length": 90.18675109595713,
+  "chunks": 20530,
+  "words": [
+   {
+    "word": "add",
+    "chunks": 8210,
+    "idf": 0.9165221161008722,
+    "count": 1,
+    "part": 0.9829970431717773,
+    "score": 0.9009385301286977
+   },
+   {
+    "word": "mx",
+    "chunks": 52,
+    "idf": 5.968878048435187,
+    "count": 5,
+    "part": 1.7633705692800092,
+    "score": 10.525343882232105
+   },
+   {
+    "word": "record",
+    "chunks": 330,
+    "idf": 4.129084558741023,
+    "count": 8,
+    "part": 1.9051632411085082,
+    "score": 7.8665801207421415
+   },
+   {
+    "word": "domain",
+    "chunks": 942,
+    "idf": 3.0811552987105983,
+    "count": 6,
+    "part": 1.823694719835214,
+    "score": 5.61908664925081
+   }
+  ]
+ }
+}
